@@ -1,0 +1,42 @@
+---
+# SABnzbd: Usenet (NZB) downloader with a web UI.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/linuxserver/sabnzbd
+  tag: 5.2.0-ls288
+linuxserver: true
+service:
+  ports:
+    http: {port: 8080}
+ingress:
+  enabled: true
+# SABnzbd rejects unknown Host headers; whitelist the ingress host.
+initContainers:
+  - name: host-whitelist
+    image: docker.io/library/busybox:1.38.0
+    command:
+      - sh
+      - -ec
+      - |
+        HOST='{{ .Values.ingress.host | default (printf "%s.%s" .Release.Name .Values.global.domain) }}'
+        INI=/config/sabnzbd.ini
+        if [ ! -f "$INI" ]; then
+          printf '[misc]\nhost_whitelist = %s,\n' "$HOST" > "$INI"
+          chown 1000:1000 "$INI"
+        elif ! grep -q "host_whitelist.*$HOST" "$INI"; then
+          sed -i "s|^host_whitelist = |host_whitelist = $HOST, |" "$INI"
+        fi
+    volumeMounts:
+      - name: config
+        mountPath: /config
+persistence:
+  config:
+    mountPath: /config
+    size: 1Gi
+  data:
+    type: existingClaim
+    existingClaim: media-data
+    mountPath: /data
+resources:
+  requests: {cpu: 50m, memory: 128Mi}
+  limits: {memory: 2Gi}

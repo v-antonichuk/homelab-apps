@@ -1,0 +1,19 @@
+apiVersion: v2
+name: sonarr
+description: "TV series manager: monitors, downloads and organises episodes via Usenet and torrents."
+type: application
+version: 0.1.0
+appVersion: "4.0.20.3014"
+home: https://sonarr.tv
+icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/sonarr.svg
+sources:
+  - https://github.com/Sonarr/Sonarr
+keywords: [arr, tv]
+dependencies:
+  - name: common
+    version: 0.1.0
+    repository: file://../../library/common
+annotations:
+  homelab-apps/display-name: Sonarr
+  homelab-apps/category: Media Management
+  homelab-apps/tier: curated

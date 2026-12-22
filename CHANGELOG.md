@@ -1,0 +1,16 @@
+# Changelog
+
+## [v0.2.0] - 22 Dec 2026
+
+### Added
+- Release workflow publishes a classic Helm repo (`index.yaml`) to GitHub Pages, for Portainer and
+  `helm repo add`, alongside the GHCR OCI push.
+
+## [v0.1.0] - 22 Dec 2026
+
+### Added
+- `common` library chart: Deployment, Service, Ingress, PVCs, probes, hardening defaults.
+- Base values schema with `x-ui` hints for the App Store; `tools/sync.py` keeps charts in step.
+- Curated charts: Prowlarr, Radarr, Sonarr, Lidarr, Bazarr, FlareSolverr, Seerr, Jellyfin,
+  qBittorrent, SABnzbd.
+- `clusters/homelab` settings, `scripts/install.sh`, `scripts/lint.sh`, CI lint and release workflows.

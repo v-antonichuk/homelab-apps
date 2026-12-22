@@ -1,0 +1,19 @@
+apiVersion: v2
+name: flaresolverr
+description: "Solves Cloudflare challenges for Prowlarr indexers (internal, http://flaresolverr:8191)."
+type: application
+version: 0.1.0
+appVersion: "3.5.2"
+home: https://github.com/FlareSolverr/FlareSolverr
+icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/flaresolverr.svg
+sources:
+  - https://github.com/FlareSolverr/FlareSolverr
+keywords: [arr, proxy]
+dependencies:
+  - name: common
+    version: 0.1.0
+    repository: file://../../library/common
+annotations:
+  homelab-apps/display-name: FlareSolverr
+  homelab-apps/category: Media Management
+  homelab-apps/tier: curated

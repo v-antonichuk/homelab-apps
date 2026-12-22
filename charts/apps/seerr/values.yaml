@@ -1,0 +1,25 @@
+---
+# Seerr: Request page for movies and TV shows, integrated with Jellyfin, Radarr and Sonarr.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/seerr-team/seerr
+  tag: v3.5.2
+env:
+  LOG_LEVEL: info
+service:
+  ports:
+    http: {port: 5055}
+ingress:
+  enabled: true
+probes:
+  type: http
+  path: /api/v1/status
+podSecurityContext:
+  fsGroup: 1000
+persistence:
+  config:
+    mountPath: /app/config
+    size: 1Gi
+resources:
+  requests: {cpu: 50m, memory: 256Mi}
+  limits: {memory: 1Gi}

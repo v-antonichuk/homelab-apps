@@ -1,0 +1,19 @@
+apiVersion: v2
+name: prowlarr
+description: "Indexer manager that syncs Usenet and torrent indexers to the other *arr apps."
+type: application
+version: 0.1.0
+appVersion: "3.2.1.5871"
+home: https://prowlarr.com
+icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/prowlarr.svg
+sources:
+  - https://github.com/Prowlarr/Prowlarr
+keywords: [arr, indexer]
+dependencies:
+  - name: common
+    version: 0.1.0
+    repository: file://../../library/common
+annotations:
+  homelab-apps/display-name: Prowlarr
+  homelab-apps/category: Media Management
+  homelab-apps/tier: curated

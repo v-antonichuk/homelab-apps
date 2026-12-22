@@ -1,0 +1,23 @@
+---
+# Bazarr: Subtitle manager for Sonarr and Radarr libraries.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/linuxserver/bazarr
+  tag: v1.6.3-ls377
+linuxserver: true
+service:
+  ports:
+    http: {port: 6767}
+ingress:
+  enabled: true
+persistence:
+  config:
+    mountPath: /config
+    size: 1Gi
+  data:
+    type: existingClaim
+    existingClaim: media-data
+    mountPath: /data
+resources:
+  requests: {cpu: 50m, memory: 128Mi}
+  limits: {memory: 1Gi}

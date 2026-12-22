@@ -1,0 +1,33 @@
+---
+# Jellyfin: Free media server: streams your movies, TV and music to TVs, phones and browsers.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: docker.io/jellyfin/jellyfin
+  tag: "12.4"
+service:
+  ports:
+    http: {port: 8096}
+ingress:
+  enabled: true
+probes:
+  type: http
+  path: /health
+podSecurityContext:
+  runAsUser: 1000
+  runAsGroup: 1000
+  fsGroup: 1000
+persistence:
+  config:
+    mountPath: /config
+    size: 5Gi
+  cache:
+    mountPath: /cache
+    size: 20Gi
+  data:
+    type: existingClaim
+    existingClaim: media-data
+    mountPath: /data
+    readOnly: true
+resources:
+  requests: {cpu: 200m, memory: 512Mi}
+  limits: {memory: 4Gi}

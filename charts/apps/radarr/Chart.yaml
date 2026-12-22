@@ -1,0 +1,19 @@
+apiVersion: v2
+name: radarr
+description: "Movie collection manager: finds, downloads and organises movies via Usenet and torrents."
+type: application
+version: 0.1.0
+appVersion: "7.0.3.10918"
+home: https://radarr.video
+icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/radarr.svg
+sources:
+  - https://github.com/Radarr/Radarr
+keywords: [arr, movies]
+dependencies:
+  - name: common
+    version: 0.1.0
+    repository: file://../../library/common
+annotations:
+  homelab-apps/display-name: Radarr
+  homelab-apps/category: Media Management
+  homelab-apps/tier: curated

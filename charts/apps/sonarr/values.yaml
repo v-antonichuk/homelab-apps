@@ -1,0 +1,26 @@
+---
+# Sonarr: TV series manager: monitors, downloads and organises episodes via Usenet and torrents.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/linuxserver/sonarr
+  tag: 4.0.20.3014-ls10
+linuxserver: true
+service:
+  ports:
+    http: {port: 8989}
+ingress:
+  enabled: true
+probes:
+  type: http
+  path: /ping
+persistence:
+  config:
+    mountPath: /config
+    size: 2Gi
+  data:
+    type: existingClaim
+    existingClaim: media-data
+    mountPath: /data
+resources:
+  requests: {cpu: 50m, memory: 256Mi}
+  limits: {memory: 1Gi}

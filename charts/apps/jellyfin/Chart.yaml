@@ -1,0 +1,19 @@
+apiVersion: v2
+name: jellyfin
+description: "Free media server: streams your movies, TV and music to TVs, phones and browsers."
+type: application
+version: 0.1.0
+appVersion: "12.4"
+home: https://jellyfin.org
+icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/jellyfin.svg
+sources:
+  - https://github.com/jellyfin/jellyfin
+keywords: [media, streaming]
+dependencies:
+  - name: common
+    version: 0.1.0
+    repository: file://../../library/common
+annotations:
+  homelab-apps/display-name: Jellyfin
+  homelab-apps/category: Media Servers
+  homelab-apps/tier: curated

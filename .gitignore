@@ -1,0 +1,4 @@
+charts/*/*/charts/
+*.tgz
+.DS_Store
+__pycache__/

@@ -1,0 +1,8 @@
+---
+# Settings shared by every app on the homelab Talos cluster. No secrets here.
+global:
+  domain: avpit.net
+  timezone: America/New_York
+  puid: 1000
+  pgid: 1000
+  storageClass: fast

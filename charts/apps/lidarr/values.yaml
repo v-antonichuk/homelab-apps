@@ -1,0 +1,26 @@
+---
+# Lidarr: Music collection manager for Usenet and torrents.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/linuxserver/lidarr
+  tag: 3.1.6.5079-ls53
+linuxserver: true
+service:
+  ports:
+    http: {port: 8686}
+ingress:
+  enabled: true
+probes:
+  type: http
+  path: /ping
+persistence:
+  config:
+    mountPath: /config
+    size: 2Gi
+  data:
+    type: existingClaim
+    existingClaim: media-data
+    mountPath: /data
+resources:
+  requests: {cpu: 50m, memory: 256Mi}
+  limits: {memory: 1Gi}

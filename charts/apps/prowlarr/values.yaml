@@ -1,0 +1,22 @@
+---
+# Prowlarr: Indexer manager that syncs Usenet and torrent indexers to the other *arr apps.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/linuxserver/prowlarr
+  tag: 3.2.1.5871-ls174
+linuxserver: true
+service:
+  ports:
+    http: {port: 9696}
+ingress:
+  enabled: true
+probes:
+  type: http
+  path: /ping
+persistence:
+  config:
+    mountPath: /config
+    size: 1Gi
+resources:
+  requests: {cpu: 50m, memory: 128Mi}
+  limits: {memory: 512Mi}

@@ -1,0 +1,80 @@
+name: release
+
+# Tag vX.Y.Z -> every chart is packaged and published twice:
+#   OCI:  oci://ghcr.io/<owner>/homelab-apps/<chart>:<chart version>
+#   HTTP: https://<owner>.github.io/<repo>/index.yaml  (gh-pages branch; Portainer, classic `helm repo add`)
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+  packages: write
+
+# Two releases must not race on the gh-pages branch.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/setup-helm@v4
+        with:
+          version: v4.3.3
+      - name: Package charts
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          for chart in charts/apps/*/ catalog/generated/*/; do
+            [ -f "$chart/Chart.yaml" ] || continue
+            helm dependency build "$chart"
+            helm package "$chart" -d dist
+          done
+      - name: Push charts to GHCR
+        env:
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          set -euo pipefail
+          echo "${{ secrets.GITHUB_TOKEN }}" | helm registry login ghcr.io -u "${{ github.actor }}" --password-stdin
+          repo="oci://ghcr.io/${OWNER,,}/homelab-apps"
+          for pkg in dist/*.tgz; do
+            helm push "$pkg" "$repo"
+          done
+      - name: Publish Helm repo index to gh-pages
+        env:
+          OWNER: ${{ github.repository_owner }}
+          REPO: ${{ github.event.repository.name }}
+        run: |
+          set -euo pipefail
+          url="https://${OWNER,,}.github.io/${REPO}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch --depth 1 origin gh-pages; then
+            git worktree add --detach pages FETCH_HEAD
+          else
+            git worktree add --detach pages
+            git -C pages checkout --orphan gh-pages
+            git -C pages rm -rf --quiet .
+          fi
+          # A published chart version is immutable: only versions not yet on gh-pages are added,
+          # and only they are indexed, so existing entries keep their digest and created date.
+          mkdir new
+          for pkg in dist/*.tgz; do
+            [ -e "pages/$(basename "$pkg")" ] || cp "$pkg" new/
+          done
+          if [ -z "$(ls -A new)" ]; then
+            echo "no new chart versions; gh-pages unchanged"
+            exit 0
+          fi
+          merge=()
+          [ -f pages/index.yaml ] && merge=(--merge pages/index.yaml)
+          helm repo index new --url "$url" "${merge[@]}"
+          mv new/* pages/
+          touch pages/.nojekyll
+          git -C pages add -A
+          git -C pages commit --quiet -m "chore: publish charts for ${GITHUB_REF_NAME}"
+          git -C pages push origin HEAD:gh-pages
+          echo "Helm repo: $url"

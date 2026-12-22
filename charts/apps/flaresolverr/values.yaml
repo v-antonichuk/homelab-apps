@@ -1,0 +1,15 @@
+---
+# FlareSolverr: Proxy that solves Cloudflare challenges for Prowlarr indexers. Internal only: use
+# http://flaresolverr:8191 in Prowlarr.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/flaresolverr/flaresolverr
+  tag: v3.5.2
+env:
+  LOG_LEVEL: info
+service:
+  ports:
+    http: {port: 8191}
+resources:
+  requests: {cpu: 50m, memory: 256Mi}
+  limits: {memory: 1Gi}

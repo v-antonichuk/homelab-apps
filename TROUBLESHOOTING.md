@@ -1,0 +1,38 @@
+# Troubleshooting
+
+## Problem: chart changes to `common` have no effect
+**Symptom**: edits in `charts/library/common/` don't show up in `helm template` output.
+**Cause**: each app bundles a packaged copy of the library in `charts/apps/<app>/charts/`.
+**Fix**: `helm dependency build charts/apps/<app>` (`scripts/install.sh` and `scripts/lint.sh` do this).
+
+## Problem: SABnzbd shows "Access denied - Hostname verification failed"
+**Symptom**: the web UI refuses `https://sabnzbd.<domain>`.
+**Cause**: SABnzbd only accepts host names listed in `host_whitelist`.
+**Fix**: the chart's init container adds the ingress host on every start; restart the pod
+(`kubectl -n media rollout restart deploy/sabnzbd`). A custom `ingress.host` is picked up too.
+
+## Problem: qBittorrent login fails on first start
+**Symptom**: `admin` / `adminadmin` is rejected.
+**Cause**: current qBittorrent generates a temporary password on first start.
+**Fix**: `kubectl -n media logs deploy/qbittorrent | grep -i password`, log in, set your own.
+
+## Problem: pod stuck in Pending with "unbound immediate PersistentVolumeClaims"
+**Symptom**: media apps don't start; `kubectl describe pod` mentions `media-data`.
+**Cause**: the shared `media-data` PVC doesn't exist in that namespace.
+**Fix**: create it first (cluster-specific; see README "Requirements on the cluster").
+
+## Problem: `helm lint` fails with "values don't meet the specifications of the schema"
+**Symptom**: install or lint fails naming a values path.
+**Cause**: `values.schema.json` rejects the value (e.g. `size: 10G` instead of `10Gi`).
+**Fix**: correct the value; the error names the exact path and the expected pattern.
+
+## Problem: Portainer or `helm repo add` gets 404 for the Helm repo
+**Symptom**: `https://<owner>.github.io/homelab-apps/index.yaml` returns 404 after a release.
+**Cause**: GitHub Pages isn't enabled for the `gh-pages` branch (the release only pushes the branch).
+**Fix**: `gh api repos/<owner>/homelab-apps/pages -X POST -f 'source[branch]=gh-pages' -f 'source[path]=/'`;
+on a private repo, Pages needs a paid plan.
+
+## Problem: a chart change doesn't appear in the published Helm repo
+**Symptom**: after a new tag, Portainer still installs the old chart contents.
+**Cause**: a published chart version is immutable on gh-pages; an unchanged `version:` keeps the old package.
+**Fix**: bump `version` in the chart's `Chart.yaml`, then tag a new release.

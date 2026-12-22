@@ -1,0 +1,19 @@
+apiVersion: v2
+name: seerr
+description: "Request page for movies and TV shows, integrated with Jellyfin, Radarr and Sonarr."
+type: application
+version: 0.1.0
+appVersion: "3.5.2"
+home: https://github.com/seerr-team/seerr
+icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/seerr.svg
+sources:
+  - https://github.com/seerr-team/seerr
+keywords: [arr, requests]
+dependencies:
+  - name: common
+    version: 0.1.0
+    repository: file://../../library/common
+annotations:
+  homelab-apps/display-name: Seerr
+  homelab-apps/category: Media Management
+  homelab-apps/tier: curated

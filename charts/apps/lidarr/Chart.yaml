@@ -1,0 +1,19 @@
+apiVersion: v2
+name: lidarr
+description: "Music collection manager for Usenet and torrents."
+type: application
+version: 0.1.0
+appVersion: "3.1.6.5079"
+home: https://lidarr.audio
+icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/lidarr.svg
+sources:
+  - https://github.com/Lidarr/Lidarr
+keywords: [arr, music]
+dependencies:
+  - name: common
+    version: 0.1.0
+    repository: file://../../library/common
+annotations:
+  homelab-apps/display-name: Lidarr
+  homelab-apps/category: Media Management
+  homelab-apps/tier: curated
