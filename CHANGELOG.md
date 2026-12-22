@@ -1,5 +1,10 @@
 # Changelog
 
+## [v0.2.1] - 22 Dec 2026
+
+### Fixed
+- Release workflow retries `helm push` when GHCR returns 404 on the tag step (Helm 4 read-after-write race).
+
 ## [v0.2.0] - 22 Dec 2026
 
 ### Added

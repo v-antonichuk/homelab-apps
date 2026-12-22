@@ -42,3 +42,8 @@ on a private repo, Pages needs a paid plan.
 **Cause**: since chart 0.2.0 their ingress is off by default, because both start without a login.
 **Fix**: set a login via `kubectl -n media port-forward deploy/<app> <port>`, then reinstall with
 `--set ingress.enabled=true` (or `ingress.enabled: true` in `clusters/<cluster>/<app>.yaml`).
+
+## Problem: release fails with `failed to perform "Tag" on destination: sha256:…: not found`
+**Symptom**: "Push charts to GHCR" fails after `Login Succeeded`; the manifest shows up untagged in GHCR.
+**Cause**: GHCR sometimes 404s the read-back of a manifest it just accepted; Helm 4 doesn't retry 404s.
+**Fix**: the workflow retries that error up to 5 times. If it still fails, re-run the job (`gh run rerun <id>`).

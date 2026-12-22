@@ -40,8 +40,21 @@ jobs:
           set -euo pipefail
           echo "${{ secrets.GITHUB_TOKEN }}" | helm registry login ghcr.io -u "${{ github.actor }}" --password-stdin
           repo="oci://ghcr.io/${OWNER,,}/homelab-apps"
+          # GHCR sometimes answers 404 when helm tags a manifest it accepted moments before, and helm
+          # doesn't retry 404s. Re-pushing the same package is idempotent, so retry only that error.
+          push() {
+            local out attempt
+            for attempt in 1 2 3 4 5; do
+              if out=$(helm push "$1" "$repo" 2>&1); then echo "$out"; return 0; fi
+              echo "$out" >&2
+              grep -q 'failed to perform "Tag" on destination: .*not found' <<<"$out" || return 1
+              echo "GHCR tag race on $1, retry $attempt in $((attempt * 5))s" >&2
+              sleep $((attempt * 5))
+            done
+            return 1
+          }
           for pkg in dist/*.tgz; do
-            helm push "$pkg" "$repo"
+            push "$pkg"
           done
       - name: Publish Helm repo index to gh-pages
         env:
