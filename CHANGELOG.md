@@ -1,6 +1,11 @@
 # Changelog
 
-## [Unreleased]
+## [v0.3.0] - 22 Dec 2026
+
+### Fixed
+- `common` 0.1.1: `volumes`/`volumeMounts` omitted when empty (server-side apply read the empty keys as removals);
+  FlareSolverr chart 0.1.1. Other charts render unchanged.
+- Release workflow skips chart versions already in GHCR, so a published version is never overwritten.
 
 ### Changed
 - TROUBLESHOOTING: handing CLI-installed releases over to Portainer (field-manager conflicts).

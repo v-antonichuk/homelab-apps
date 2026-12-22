@@ -11,7 +11,7 @@ sources:
 keywords: [media, streaming]
 dependencies:
   - name: common
-    version: 0.1.0
+    version: 0.1.1
     repository: file://../../library/common
 annotations:
   homelab-apps/display-name: Jellyfin

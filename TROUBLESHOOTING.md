@@ -52,7 +52,8 @@ on a private repo, Pages needs a paid plan.
 **Symptom**: Portainer → Helm upgrade returns 500; the release is marked `failed`; the app keeps running the old version.
 **Cause**: Helm 4 CLI (`scripts/install.sh`) applies server-side as field manager `helm`; Portainer applies as `portainer`
 without forcing conflicts. Version upgrades conflict on labels and checksums; even the same version conflicts when
-the chart renders an empty field (FlareSolverr's `volumes:`), since an empty value in an apply means "remove".
+the chart renders an empty field (FlareSolverr chart 0.1.0 `volumes:`, fixed in 0.1.1), since an empty value in
+an apply means "remove".
 **Fix**: hand the objects to Portainer, run the upgrade in Portainer, then drop the CLI's entries (emptying
 `managedFields` does not work: the API server then reports `before-first-apply` conflicts):
 1. `helm template <app> homelab-apps/<app> --version <ver> -n media -f clusters/<cluster>/global.yaml | kubectl -n media apply --server-side --field-manager=portainer --force-conflicts -f -`

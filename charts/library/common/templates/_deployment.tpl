@@ -1,6 +1,13 @@
 {{- define "common.deployment" -}}
 {{- $v := fromYaml (include "common.values" .) -}}
 {{- $ctx := . -}}
+{{- /* Empty volumes/volumeMounts are omitted: an empty key in a server-side apply means "remove the field". */ -}}
+{{- $hasVolumes := false -}}
+{{- range $name, $_ := $v.persistence -}}
+{{- if (fromYaml (include "common.volume" (dict "v" $v "name" $name "ctx" $ctx))).enabled -}}
+{{- $hasVolumes = true -}}
+{{- end -}}
+{{- end -}}
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -81,6 +88,7 @@ spec:
           {{- with $v.resources }}
           resources: {{- toYaml . | nindent 12 }}
           {{- end }}
+          {{- if $hasVolumes }}
           volumeMounts:
             {{- range $name, $_ := $v.persistence }}
             {{- $vol := fromYaml (include "common.volume" (dict "v" $v "name" $name "ctx" $ctx)) }}
@@ -93,6 +101,8 @@ spec:
               readOnly: {{ $vol.readOnly }}
             {{- end }}
             {{- end }}
+          {{- end }}
+      {{- if $hasVolumes }}
       volumes:
         {{- range $name, $_ := $v.persistence }}
         {{- $vol := fromYaml (include "common.volume" (dict "v" $v "name" $name "ctx" $ctx)) }}
@@ -112,6 +122,7 @@ spec:
           {{- end }}
         {{- end }}
         {{- end }}
+      {{- end }}
 {{- end -}}
 
 {{- define "common.probe" -}}
