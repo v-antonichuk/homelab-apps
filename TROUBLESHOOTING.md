@@ -47,3 +47,16 @@ on a private repo, Pages needs a paid plan.
 **Symptom**: "Push charts to GHCR" fails after `Login Succeeded`; the manifest shows up untagged in GHCR.
 **Cause**: GHCR sometimes 404s the read-back of a manifest it just accepted; Helm 4 doesn't retry 404s.
 **Fix**: the workflow retries that error up to 5 times. If it still fails, re-run the job (`gh run rerun <id>`).
+
+## Problem: Portainer upgrade of a CLI-installed release fails with "Apply failed with N conflicts: conflict with \"helm\""
+**Symptom**: Portainer → Helm upgrade returns 500; the release is marked `failed`; the app keeps running the old version.
+**Cause**: Helm 4 CLI (`scripts/install.sh`) applies server-side as field manager `helm`; Portainer applies as `portainer`
+without forcing conflicts. Version upgrades conflict on labels and checksums; even the same version conflicts when
+the chart renders an empty field (FlareSolverr's `volumes:`), since an empty value in an apply means "remove".
+**Fix**: hand the objects to Portainer, run the upgrade in Portainer, then drop the CLI's entries (emptying
+`managedFields` does not work: the API server then reports `before-first-apply` conflicts):
+1. `helm template <app> homelab-apps/<app> --version <ver> -n media -f clusters/<cluster>/global.yaml | kubectl -n media apply --server-side --field-manager=portainer --force-conflicts -f -`
+   (`<ver>` = the running version for a plain handover, which restarts nothing; omit objects a new version removes)
+2. Portainer → Helm → upgrade `<app>` (same chart, version and values).
+3. Remove the `manager: helm` entries: `kubectl -n media get <obj> --show-managed-fields -o json`, then
+   `kubectl -n media patch <obj> --type=json -p '[{"op":"remove","path":"/metadata/managedFields/<index>"}]'`.

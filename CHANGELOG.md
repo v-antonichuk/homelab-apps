@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+- TROUBLESHOOTING: handing CLI-installed releases over to Portainer (field-manager conflicts).
+
 ## [v0.2.1] - 22 Dec 2026
 
 ### Fixed
