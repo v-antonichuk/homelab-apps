@@ -19,7 +19,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from render import Meta, chart_yaml, values_yaml  # noqa: E402
+from render import Meta, category, chart_yaml, values_yaml  # noqa: E402
 from translate import translate  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -92,6 +92,13 @@ def write_charts(rows: list[dict], commit: str) -> int:
     return removed
 
 
+HEADINGS = {"Ai": "AI"}
+
+
+def _anchor(heading: str) -> str:
+    return re.sub(r"[^a-z0-9 -]", "", heading.lower()).replace(" ", "-")
+
+
 def write_doc(rows: list[dict], commit: str) -> None:
     count = {s: sum(r["status"] == s for r in rows) for s in ("generated", "curated", "blocked")}
     lines = [
@@ -106,16 +113,25 @@ def write_doc(rows: list[dict], commit: str) -> None:
         "Deploy: `scripts/install.sh <app> [namespace]`, `helm install <app> homelab-apps/<app>`, or Portainer",
         "→ Helm. Generated apps start with ingress off; see the comments at the top of their `values.yaml`.",
         "",
-        "| App | Name | Train | Category | Deploy | Notes |",
-        "|---|---|---|---|---|---|",
     ]
     label = {"generated": "chart (unverified)", "curated": "chart (curated)", "blocked": "no"}
-    for r in sorted(rows, key=lambda r: r["meta"].name):
-        m = r["meta"]
-        notes = "; ".join(r["notes"]).replace("|", "\\|")
-        title = m.title.replace("|", "\\|")
-        lines.append(f"| {title} | `{m.name}` | {m.train} | {', '.join(m.categories)} | "
-                     f"{label[r['status']]} | {notes} |")
+    groups: dict[str, list[dict]] = {}
+    for r in rows:
+        # Display only: the chart annotation keeps category() as published.
+        groups.setdefault(HEADINGS.get(category(r["meta"]), category(r["meta"])), []).append(r)
+    lines += ["| Category | Apps | Deployable |", "|---|---|---|"]
+    for cat in sorted(groups):
+        ok = sum(r["status"] != "blocked" for r in groups[cat])
+        lines.append(f"| [{cat}](#{_anchor(cat)}) | {len(groups[cat])} | {ok} |")
+    for cat in sorted(groups):
+        lines += ["", f"## {cat}", "", "| App | Name | Train | Also in | Deploy | Notes |",
+                  "|---|---|---|---|---|---|"]
+        for r in sorted(groups[cat], key=lambda r: r["meta"].name):
+            m = r["meta"]
+            notes = "; ".join(r["notes"]).replace("|", "\\|")
+            title = m.title.replace("|", "\\|")
+            also = ", ".join(m.categories[1:])
+            lines.append(f"| {title} | `{m.name}` | {m.train} | {also} | {label[r['status']]} | {notes} |")
     DOC.parent.mkdir(parents=True, exist_ok=True)
     DOC.write_text("\n".join(lines) + "\n")
 

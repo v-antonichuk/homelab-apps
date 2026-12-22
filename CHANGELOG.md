@@ -1,5 +1,10 @@
 # Changelog
 
+## [v0.5.0] - 22 Dec 2026
+
+### Changed
+- `docs/catalog/truenas.md` grouped by category, with a per-category count of deployable apps.
+
 ## [v0.4.0] - 22 Dec 2026
 
 ### Added
