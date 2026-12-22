@@ -6,6 +6,9 @@
 - Release workflow publishes a classic Helm repo (`index.yaml`) to GitHub Pages, for Portainer and
   `helm repo add`, alongside the GHCR OCI push.
 
+### Security
+- Bazarr and SABnzbd charts (0.2.0): ingress off by default, since both start without a login.
+
 ## [v0.1.0] - 22 Dec 2026
 
 ### Added

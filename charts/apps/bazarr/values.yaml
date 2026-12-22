@@ -9,7 +9,11 @@ service:
   ports:
     http: {port: 6767}
 ingress:
-  enabled: true
+  # Off by default: Bazarr has no login until you set one in its settings. Enable only after
+  # turning on authentication, or put an auth middleware in front, e.g. on Traefik:
+  #   annotations:
+  #     traefik.ingress.kubernetes.io/router.middlewares: <namespace>-<middleware>@kubernetescrd
+  enabled: false
 persistence:
   config:
     mountPath: /config

@@ -9,7 +9,11 @@ service:
   ports:
     http: {port: 8080}
 ingress:
-  enabled: true
+  # Off by default: SABnzbd has no login until you set one in its settings. Enable only after
+  # turning on authentication, or put an auth middleware in front, e.g. on Traefik:
+  #   annotations:
+  #     traefik.ingress.kubernetes.io/router.middlewares: <namespace>-<middleware>@kubernetescrd
+  enabled: false
 # SABnzbd rejects unknown Host headers; whitelist the ingress host.
 initContainers:
   - name: host-whitelist

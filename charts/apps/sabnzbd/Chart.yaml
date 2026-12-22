@@ -2,7 +2,7 @@ apiVersion: v2
 name: sabnzbd
 description: "Usenet (NZB) downloader with a web UI."
 type: application
-version: 0.1.0
+version: 0.2.0
 appVersion: "5.2.0"
 home: https://sabnzbd.org
 icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/sabnzbd.svg

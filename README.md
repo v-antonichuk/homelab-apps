@@ -87,6 +87,18 @@ gh api repos/<owner>/homelab-apps/pages -X POST -f 'source[branch]=gh-pages' -f 
 The repository must be public for GitHub Pages on a free plan, and the GHCR packages must be made
 public for anonymous `helm pull`.
 
+## Securing web access
+
+Bazarr and SABnzbd start without a login, so their ingress is off by default. To publish one,
+set a username and password in the app first (port-forward:
+`kubectl -n media port-forward deploy/bazarr 6767`), then install with
+`--set ingress.enabled=true`. Or put an auth middleware in front of any app with
+`ingress.annotations`, e.g. Traefik:
+`traefik.ingress.kubernetes.io/router.middlewares: <namespace>-<middleware>@kubernetescrd`.
+
+Jellyfin and Seerr give admin rights to whoever completes their setup wizard first: finish it
+right after installing.
+
 ## Adding an app
 
 1. Create `charts/apps/<app>/Chart.yaml` and `values.yaml` (copy a similar app).
@@ -101,11 +113,11 @@ public for anonymous `helm pull`.
 |---|---|---|---|
 | Prowlarr | Media Management | yes | indexers; add FlareSolverr as a proxy |
 | Radarr / Sonarr / Lidarr | Media Management | yes | movies / TV / music |
-| Bazarr | Media Management | yes | subtitles |
+| Bazarr | Media Management | opt-in | subtitles; no login by default, so ingress is off |
 | FlareSolverr | Media Management | no | internal: `http://flaresolverr:8191` |
 | Seerr | Media Management | yes | requests |
 | Jellyfin | Media Servers | yes | reads `/data` read-only |
 | qBittorrent | Downloaders | yes | temporary password in the pod log on first start |
-| SABnzbd | Downloaders | yes | ingress host is whitelisted automatically |
+| SABnzbd | Downloaders | opt-in | no login by default, so ingress is off; host is whitelisted automatically |
 
 See [TROUBLESHOOTING.md](TROUBLESHOOTING.md) and [docs/adr/](docs/adr/).

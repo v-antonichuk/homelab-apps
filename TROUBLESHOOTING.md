@@ -36,3 +36,9 @@ on a private repo, Pages needs a paid plan.
 **Symptom**: after a new tag, Portainer still installs the old chart contents.
 **Cause**: a published chart version is immutable on gh-pages; an unchanged `version:` keeps the old package.
 **Fix**: bump `version` in the chart's `Chart.yaml`, then tag a new release.
+
+## Problem: Bazarr or SABnzbd has no `https://<app>.<domain>` address
+**Symptom**: the host returns 404 after installing; no Ingress exists for the app.
+**Cause**: since chart 0.2.0 their ingress is off by default, because both start without a login.
+**Fix**: set a login via `kubectl -n media port-forward deploy/<app> <port>`, then reinstall with
+`--set ingress.enabled=true` (or `ingress.enabled: true` in `clusters/<cluster>/<app>.yaml`).
