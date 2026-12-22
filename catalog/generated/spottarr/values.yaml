@@ -1,0 +1,45 @@
+---
+# Spottarr: generated from the TrueNAS apps catalog
+# (community/spottarr 1.1.22, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/spottarr/spottarr
+  tag: 1.21.0@sha256:e7a39df82dc3790cbe2ef75cae5e0f01576493b4207ed09d73733239f5d635ee
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  ASPNETCORE_HTTP_PORTS: '30151'
+  USENET__HOSTNAME: ''
+  USENET__USERNAME: ''
+  USENET__PASSWORD: ''
+  USENET__PORT: '563'
+  USENET__USETLS: 'true'
+  USENET__MAXCONNECTIONS: '10'
+  SPOTNET__RETRIEVEAFTER: '2024-10-01T00:00:00Z'
+service:
+  ports:
+    http:
+      port: 30151
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /data
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: homer
+description: Homer is a dead simple static HOMepage for your servER to keep your services on hand, from
+  a simple yaml configuration file.
+type: application
+version: 2.3.22
+appVersion: v26.11.2
+home: https://github.com/bastienwirtz/homer
+icon: https://media.sys.truenas.net/apps/homer/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/homer
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Homer
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

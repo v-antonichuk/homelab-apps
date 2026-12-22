@@ -8,3 +8,4 @@ ignore: |
   charts/apps/*/templates/
   catalog/generated/*/templates/
   charts/*/*/charts/
+  tools/truenas/testdata/

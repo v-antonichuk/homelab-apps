@@ -1,0 +1,49 @@
+---
+# MineOS: generated from the TrueNAS apps catalog
+# (community/mineos 1.3.14, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+# Not carried over from TrueNAS (set these yourself if the app needs them):
+#   - TrueNAS sets GROUP_NAME from a setting that cannot be read; add it if needed.
+#   - TrueNAS sets USER_NAME from a setting that cannot be read; add it if needed.
+#   - TrueNAS sets USER_PASSWORD from a setting that cannot be read; add it if needed.
+#   - TrueNAS sets USE_HTTPS from a setting that cannot be read; add it if needed.
+image:
+  repository: hexparrot/mineos
+  tag: latest@sha256:247be835fbdc48932e92dc3dee9e2a9fcee5fa877ce5cbb0edf7abda6f0323f5
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  USER_UID: '568'
+  GROUP_GID: '568'
+  SERVER_PORT: '30052'
+service:
+  ports:
+    http:
+      port: 30052
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /var/games/minecraft
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+securityContext:
+  capabilities:
+    drop:
+      - ALL
+    add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETGID
+      - SETUID

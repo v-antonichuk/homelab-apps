@@ -1,0 +1,65 @@
+---
+# NeoDesk: generated from the TrueNAS apps catalog
+# (community/neodesk 1.0.1, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+# Not carried over from TrueNAS (set these yourself if the app needs them):
+#   - TrueNAS sets HBBS_API_URL from a setting that cannot be read; add it if needed.
+#   - TrueNAS sets NEODESK_API_URL from a setting that cannot be read; add it if needed.
+#   - TrueNAS sets RELAY_SERVERS from a setting that cannot be read; add it if needed.
+image:
+  repository: ghcr.io/neodeskapp/neodesk
+  tag: v4.0.0@sha256:a241c47bbeec4c3e843539ae15cdd7bde5aaae287ac72c0d5440300d861266f8
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  SERVER_TIMEZONE: Etc/UTC
+  CONSOLE_PORT: '30637'
+  SIGNAL_PORT: '21116'
+  RELAY_PORT: '21117'
+  GO_API_PORT: '21121'
+  CDAP_PORT: '21122'
+  NODE_CONTROL_PORT: '21123'
+  DATA_DIR: /app/data
+  RUSTDESK_PATH: /opt/neodesk/data
+  KEYS_PATH: /opt/neodesk/data
+  DB_PATH: /opt/neodesk/data/db_v2.sqlite3
+  PUB_KEY_PATH: /opt/neodesk/data/id_ed25519.pub
+  API_KEY_PATH: /opt/neodesk/data/.api_key
+  AUTH_DB_PATH: /app/data/auth.db
+  AGENT_ARTIFACT_DIR: /app/data/agent-builds
+service:
+  ports:
+    http:
+      port: 30637
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /opt/neodesk/data
+    size: 5Gi
+  console:
+    mountPath: /app/data
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL
+    add:
+      - CHOWN
+      - FOWNER
+      - KILL
+      - SETGID
+      - SETUID

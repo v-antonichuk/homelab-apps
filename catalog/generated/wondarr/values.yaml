@@ -1,0 +1,50 @@
+---
+# Wondarr: generated from the TrueNAS apps catalog
+# (community/wondarr 1.0.10, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/wulfftech/wondarr
+  tag: 0.1.25@sha256:26078f0100851b1db1d397af0b3711323b1426c3b9aad4e6390d4ee2c78ff2e4
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  APP__SERVER__PORT: '30560'
+  APP__SERVER__BIND_ADDRESS: '*'
+  APP__SOULSEEK__LISTEN_PORT: '30561'
+service:
+  ports:
+    http:
+      port: 30560
+ingress:
+  enabled: false
+persistence:
+  config:
+    mountPath: /config
+    size: 5Gi
+  data:
+    mountPath: /data
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL
+    add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - KILL
+      - SETGID
+      - SETUID

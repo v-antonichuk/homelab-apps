@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: termix
+description: Termix is a web-based server management platform with SSH terminal, tunneling, and file editing
+  capabilities.
+type: application
+version: 1.2.46
+appVersion: 26.12.2
+home: https://termix.site/
+icon: https://media.sys.truenas.net/apps/termix/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/termix
+keywords:
+  - networking
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Termix
+  homelab-apps/category: Networking
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: bichon
+description: Bichon - A lightweight, high-performance Rust email archiver with WebUI
+type: application
+version: 1.1.51
+appVersion: 2.4.10
+home: https://github.com/rustmailer/bichon
+icon: https://media.sys.truenas.net/apps/bichon/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/bichon
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Bichon
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

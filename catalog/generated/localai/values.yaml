@@ -1,0 +1,54 @@
+---
+# LocalAI: generated from the TrueNAS apps catalog
+# (community/localai 1.1.54, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+# Not carried over from TrueNAS (set these yourself if the app needs them):
+#   - TrueNAS sets LOCALAI_DISABLE_WEBUI from a setting that cannot be read; add it if needed.
+image:
+  repository: quay.io/go-skynet/local-ai
+  tag: v5.3.0
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  LOCALAI_BACKENDS_PATH: /backends
+  LOCALAI_MODELS_PATH: /models
+  LOCALAI_CONFIG_DIR: /configuration
+  LOCALAI_DATA_PATH: /data
+  LOCALAI_DOWNLOAD_STAGING_PATH: /data/downloading
+  LOCALAI_ADDRESS: :30286
+service:
+  ports:
+    http:
+      port: 30286
+ingress:
+  enabled: false
+persistence:
+  backends:
+    mountPath: /backends
+    size: 5Gi
+  models:
+    mountPath: /models
+    size: 5Gi
+  config:
+    mountPath: /configuration
+    size: 5Gi
+  data:
+    mountPath: /data
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: spotify-to-plex
+description: A web application that synchronizes Spotify playlists with Plex and can download missing
+  tracks through supported integrations.
+type: application
+version: 1.0.16
+appVersion: 1.0.116
+home: https://jjdenhertog.github.io/spotify-to-plex/
+icon: https://media.sys.truenas.net/apps/spotify-to-plex/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/spotify-to-plex
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Spotify to Plex
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

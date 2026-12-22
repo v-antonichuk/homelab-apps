@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: yuvomi
+description: Self-hosted family planner - tasks, calendars, shopping, meals, budget. Your data, your server.
+type: application
+version: 1.0.116
+appVersion: 2.100.0
+home: https://github.com/ulsklyc/yuvomi
+icon: https://media.sys.truenas.net/apps/yuvomi/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/yuvomi
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Yuvomi
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

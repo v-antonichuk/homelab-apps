@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: wondarr
+description: An *arr for single songs. Finds each song on Soulseek, YouTube Music, torrents and usenet,
+  checks it is the right recording and files it into your music library.
+type: application
+version: 1.0.10
+appVersion: 0.1.25
+home: https://wulfftech.github.io/wondarr/
+icon: https://media.sys.truenas.net/apps/wondarr/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/wondarr
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Wondarr
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

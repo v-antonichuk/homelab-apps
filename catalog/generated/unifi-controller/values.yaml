@@ -1,0 +1,44 @@
+---
+# Unifi Controller: generated from the TrueNAS apps catalog
+# (community/unifi-controller 2.1.26, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+# Not carried over from TrueNAS (set these yourself if the app needs them):
+#   - TrueNAS sets DB_MONGO_LOCAL from a setting that cannot be read; add it if needed.
+#   - TrueNAS sets RUN_CHOWN from a setting that cannot be read; add it if needed.
+#   - TrueNAS sets RUNAS_UID0 from a setting that cannot be read; add it if needed.
+image:
+  repository: ghcr.io/goofball222/unifi
+  tag: 10.6.109@sha256:9d6da2229fb802074010928cf9dcbc3df49a5f82548e8871041e1e5646d31bb0
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  UNIFI_STUN_PORT: '3478'
+  UNIFI_HTTP_PORT: '30073'
+  UNIFI_HTTPS_PORT: '30072'
+  UNIFI_THROUGHPUT_PORT: '30023'
+  PORTAL_HTTP_PORT: '30075'
+  PORTAL_HTTPS_PORT: '30074'
+service:
+  ports:
+    http:
+      port: 10001
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /usr/lib/unifi/data
+    size: 5Gi
+  usr-lib-unifi-logs:
+    type: emptyDir
+    mountPath: /usr/lib/unifi/logs
+podSecurityContext:
+  fsGroup: 999
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 999
+  runAsGroup: 999
+securityContext:
+  capabilities:
+    drop:
+      - ALL

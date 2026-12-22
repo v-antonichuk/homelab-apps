@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: pocket-id
+description: Pocket ID is a simple and easy-to-use OIDC provider that allows users to authenticate with
+  their passkeys to your services.
+type: application
+version: 1.1.39
+appVersion: v3.3.0
+home: https://pocket-id.org
+icon: https://media.sys.truenas.net/apps/pocket-id/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/pocket-id
+keywords:
+  - authentication
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Pocket ID
+  homelab-apps/category: Authentication
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

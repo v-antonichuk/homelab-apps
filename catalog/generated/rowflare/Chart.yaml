@@ -1,0 +1,24 @@
+---
+apiVersion: v2
+name: rowflare
+description: Rowflare is an open-source Airtable alternative. Grid, kanban, calendar, timeline, gallery
+  and form views, Airtable-compatible formulas, automations, a REST API and an MCP server, with one SQLite
+  database per base.
+type: application
+version: 1.0.5
+appVersion: 0.1.0
+home: https://rowflare.com
+icon: https://media.sys.truenas.net/apps/rowflare/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/rowflare
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Rowflare
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

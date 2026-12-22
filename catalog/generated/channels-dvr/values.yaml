@@ -1,0 +1,42 @@
+---
+# Channels DVR: generated from the TrueNAS apps catalog
+# (community/channels-dvr 1.1.17, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: fancybits/channels-dvr
+  tag: latest@sha256:8b430c5865c95378750226f0198c49332d084c276485053146c8ebfc020f0abf
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+service:
+  ports:
+    http:
+      port: 8089
+ingress:
+  enabled: false
+persistence:
+  config:
+    mountPath: /channels-dvr
+    size: 5Gi
+  recordings:
+    mountPath: /shares/DVR
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL
+    add:
+      - SYS_CHROOT

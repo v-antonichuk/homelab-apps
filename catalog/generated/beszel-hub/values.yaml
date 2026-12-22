@@ -1,0 +1,40 @@
+---
+# Beszel Hub: generated from the TrueNAS apps catalog
+# (community/beszel-hub 1.1.26, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/henrygd/beszel/beszel
+  tag: 0.21.2@sha256:b0be90bd4aee2993fde763032a5098ce4386fba43cfe5031ec017b8d9e8c97a2
+args:
+  - serve
+  - --http=:30333
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+service:
+  ports:
+    http:
+      port: 30333
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /beszel_data
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

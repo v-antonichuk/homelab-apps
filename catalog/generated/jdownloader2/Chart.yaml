@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: jdownloader2
+description: JDownloader is a free, open-source download management tool with a huge community that makes
+  downloading as easy and fast as it should be.
+type: application
+version: 1.1.18
+appVersion: 2.3.0
+home: https://github.com/jaymoulin/docker-jdownloader
+icon: https://media.sys.truenas.net/apps/jdownloader2/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/jdownloader2
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: JDownloader2
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

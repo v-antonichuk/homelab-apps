@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: nextpvr
+description: NextPVR is a personal video recorder application, with the goal making it easy to watch or
+  record live TV
+type: application
+version: 1.1.17
+appVersion: stable
+icon: https://media.sys.truenas.net/apps/nextpvr/icons/icon.webp
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/nextpvr
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: NextPVR
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

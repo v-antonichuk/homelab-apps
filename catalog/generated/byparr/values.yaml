@@ -1,0 +1,27 @@
+---
+# Byparr: generated from the TrueNAS apps catalog
+# (community/byparr 1.1.20, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/thephaseless/byparr
+  tag: 3.1.1@sha256:c66fa161187b8fa527bfad7eefa2647ea1c553f77df68cbffd6fe83366d1787b
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PORT: '30230'
+service:
+  ports:
+    http:
+      port: 30230
+ingress:
+  enabled: false
+persistence:
+  screenshots:
+    mountPath: /app/screenshots
+    size: 5Gi
+securityContext:
+  capabilities:
+    drop:
+      - ALL

@@ -1,0 +1,39 @@
+---
+# SickGear: generated from the TrueNAS apps catalog
+# (community/sickgear 1.1.20, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: sickgear/sickgear
+  tag: latest@sha256:d7a2cb03ef03496c44b5bf8c455654ce27d9fa3547000673c9c37d9217a73033
+args:
+  - sickgear.py
+  - --port
+  - '30199'
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  APP_UID: '0'
+  APP_GID: '0'
+  APP_DATA: /data
+service:
+  ports:
+    http:
+      port: 30199
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /data
+    size: 5Gi
+securityContext:
+  capabilities:
+    drop:
+      - ALL
+    add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETGID
+      - SETUID

@@ -1,0 +1,35 @@
+---
+# Jenkins: generated from the TrueNAS apps catalog
+# (community/jenkins 1.3.27, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+# Not carried over from TrueNAS (set these yourself if the app needs them):
+#   - TrueNAS sets JENKINS_SLAVE_AGENT_PORT from a setting that cannot be read; add it if needed.
+#   - TrueNAS sets JENKINS_JAVA_OPTS from a setting that cannot be read; add it if needed.
+#   - TrueNAS sets JENKINS_OPTS from a setting that cannot be read; add it if needed.
+image:
+  repository: jenkins/jenkins
+  tag: 2.580.3-jdk21@sha256:161ec15b027ea80911256552191034bf2aaede1aa39dd06ca1fef60d9b585be5
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+service:
+  ports:
+    http:
+      port: 30017
+ingress:
+  enabled: false
+persistence:
+  home:
+    mountPath: /var/jenkins_home
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 1000
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 1000
+  runAsGroup: 1000
+securityContext:
+  capabilities:
+    drop:
+      - ALL

@@ -1,0 +1,40 @@
+---
+# LanCache Monolithic: generated from the TrueNAS apps catalog
+# (community/lancache-monolithic 1.1.17, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+# Not carried over from TrueNAS (set these yourself if the app needs them):
+#   - TrueNAS sets UPSTREAM_DNS from a setting that cannot be read; add it if needed.
+image:
+  repository: lancachenet/monolithic
+  tag: latest@sha256:d51b8de81f4476d91554f975f1d4816b33c1510283c800131b3a2dd9fe0e1529
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  CACHE_INDEX_SIZE: 500m
+  CACHE_DISK_SIZE: 1000g
+  CACHE_MAX_AGE: 3560d
+service:
+  ports:
+    http:
+      port: 80
+ingress:
+  enabled: false
+persistence:
+  cache:
+    mountPath: /data/cache
+    size: 5Gi
+  logs:
+    mountPath: /data/logs
+    size: 5Gi
+securityContext:
+  capabilities:
+    drop:
+      - ALL
+    add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETGID
+      - SETUID

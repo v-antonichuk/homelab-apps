@@ -1,0 +1,48 @@
+---
+# VaultBridge: generated from the TrueNAS apps catalog
+# (community/vaultbridge 1.0.17, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+# Not carried over from TrueNAS (set these yourself if the app needs them):
+#   - TrueNAS sets API_KEY from a setting that cannot be read; add it if needed.
+#   - TrueNAS sets SEMANTIC_WATCH_DEBOUNCE_SECONDS from a setting that cannot be read; add it if needed.
+image:
+  repository: ghcr.io/mrtrollex/vaultbridge
+  tag: 1.7.0@sha256:fbc6093d5af96f1628b2b5215d43057ecf709da8b9508498c89c8eca9d76794a
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  VAULT_PATH: /vault
+  SEMANTIC_DATA_PATH: /data
+  HF_HOME: /data/huggingface
+  API_KEY_PREVIOUS: ''
+  SEMANTIC_WATCH_ENABLED: 'false'
+service:
+  ports:
+    http:
+      port: 8000
+ingress:
+  enabled: false
+persistence:
+  vault:
+    mountPath: /vault
+    size: 5Gi
+  data:
+    mountPath: /data
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

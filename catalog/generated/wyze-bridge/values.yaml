@@ -1,0 +1,42 @@
+---
+# Wyze Bridge: generated from the TrueNAS apps catalog
+# (community/wyze-bridge 1.1.16, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/mrlt8/docker-wyze-bridge
+  tag: 2.10.3@sha256:af2d638a6d6d52e15ddcfb711e5b905e484b1f519986ad33b9be562b6277b987
+args:
+  - flask
+  - run
+  - --host
+  - 0.0.0.0
+  - --port
+  - '31061'
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  ENABLE_AUDIO: 'false'
+  WB_AUTH: 'true'
+service:
+  ports:
+    http:
+      port: 31061
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /app/data
+    size: 5Gi
+securityContext:
+  capabilities:
+    drop:
+      - ALL
+    add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - KILL
+      - SETGID
+      - SETUID

@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: dnsalsa-connector
+description: DNSalsa connector puts a service in your network online at your own dnsalsa.nl address through
+  a Cloudflare Tunnel, paired by a short code instead of a token.
+type: application
+version: 1.0.10
+appVersion: 1.2.3
+home: https://dnsalsa.nl
+icon: https://media.sys.truenas.net/apps/dnsalsa-connector/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/dnsalsa-connector
+keywords:
+  - networking
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: DNSalsa Connector
+  homelab-apps/category: Networking
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

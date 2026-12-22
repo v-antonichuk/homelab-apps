@@ -1,0 +1,46 @@
+---
+# Faster Whisper: generated from the TrueNAS apps catalog
+# (community/faster-whisper 1.0.8, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/linuxserver/faster-whisper
+  tag: 3.13.0@sha256:4582a898d5ac7c2140985f1980145c177842ddd731f3817b70881941a6860fd5
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  WHISPER_MODEL: auto
+  WHISPER_LANG: auto
+  WHISPER_BEAM: '1'
+service:
+  ports:
+    http:
+      port: 10300
+ingress:
+  enabled: false
+persistence:
+  config:
+    mountPath: /config
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL
+    add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETGID
+      - SETUID

@@ -1,0 +1,44 @@
+---
+# UmlautAdaptarrEX: generated from the TrueNAS apps catalog
+# (community/umlautadaptarrex 1.0.17, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: lexfi/umlautadaptarrex
+  tag: 1.6.0@sha256:268c14738845e55404fc4507a79e88a2b1485e24359048a9a90a223934a50197
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  NODE_ENV: production
+  DATABASE_URL: file:/data/umlautadaptarrex.db
+  UMLAUTADAPTARREX_LEGACYAPI_PORT: '30501'
+  UMLAUTADAPTARREX_PROXY_PORT: '30500'
+  UMLAUTADAPTARREX_WEBUI_PORT: '30502'
+service:
+  ports:
+    http:
+      port: 30502
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /data
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+securityContext:
+  capabilities:
+    drop:
+      - ALL
+    add:
+      - CHOWN
+      - SETGID
+      - SETUID

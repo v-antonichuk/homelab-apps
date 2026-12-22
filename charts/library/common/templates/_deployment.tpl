@@ -24,7 +24,7 @@ spec:
     metadata:
       labels: {{- include "common.selectorLabels" . | nindent 8 }}
       annotations:
-        checksum/values: {{ toYaml .Values | sha256sum | trunc 16 }}
+        checksum/values: {{ toYaml .Values | sha256sum | trunc 16 | quote }}
     spec:
       enableServiceLinks: false
       {{- with $v.podSecurityContext }}
@@ -43,6 +43,9 @@ spec:
         - name: {{ .Chart.Name }}
           image: {{ printf "%s:%s" (required "image.repository is required" $v.image.repository) (required "image.tag is required" (toString $v.image.tag)) }}
           imagePullPolicy: {{ $v.image.pullPolicy }}
+          {{- with $v.command }}
+          command: {{- toYaml . | nindent 12 }}
+          {{- end }}
           {{- with $v.args }}
           args: {{- toYaml . | nindent 12 }}
           {{- end }}

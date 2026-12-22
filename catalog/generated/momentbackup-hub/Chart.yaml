@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: momentbackup-hub
+description: A private overview of MomentBackup protection.
+type: application
+version: 1.0.10
+appVersion: 1.0.6
+home: https://momentbackup.com/hub/
+icon: https://media.sys.truenas.net/apps/momentbackup-hub/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/momentbackup-hub
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: MomentBackup Hub
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

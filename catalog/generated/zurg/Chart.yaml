@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: zurg
+description: Serves a Real-Debrid library as a WebDAV folder that Plex, Jellyfin, Emby and Infuse read
+  like a normal drive.
+type: application
+version: 1.0.1
+appVersion: v1.0.2
+home: https://zurg.debridmediamanager.com
+icon: https://media.sys.truenas.net/apps/zurg/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/zurg
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: zurg
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

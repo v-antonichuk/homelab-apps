@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: heimdall
+description: An Application dashboard and launcher
+type: application
+version: 1.1.33
+appVersion: 2.8.7
+home: https://heimdall.site/
+icon: https://media.sys.truenas.net/apps/heimdall/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/heimdall
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Heimdall
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

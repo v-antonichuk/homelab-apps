@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: backrest
+description: Backrest is a web UI and orchestrator for restic backup.
+type: application
+version: 1.1.24
+appVersion: v1.15.1
+home: https://github.com/garethgeorge/backrest
+icon: https://media.sys.truenas.net/apps/backrest/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/backrest
+keywords:
+  - backup
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Backrest
+  homelab-apps/category: Backup
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

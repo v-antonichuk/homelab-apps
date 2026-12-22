@@ -1,0 +1,34 @@
+---
+# Node-RED: generated from the TrueNAS apps catalog
+# (community/node-red 1.4.43, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/node-red/node-red
+  tag: 5.0.12-24@sha256:00fffe22270e5d7428240f1ba249dcb5ef7559e2744ffe0878d6d5eb94d032c8
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PORT: '30049'
+  NODE_RED_ENABLE_SAFE_MODE: 'false'
+  NODE_RED_ENABLE_PROJECTS: 'false'
+service:
+  ports:
+    http:
+      port: 30049
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /data
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 1000
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 1000
+  runAsGroup: 1000
+securityContext:
+  capabilities:
+    drop:
+      - ALL

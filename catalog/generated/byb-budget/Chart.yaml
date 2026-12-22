@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: byb-budget
+description: Private household envelope budgeting with integer-cent accounting.
+type: application
+version: 1.0.14
+appVersion: 1.0.2
+home: https://github.com/johnrbrady/byb-budget
+icon: https://media.sys.truenas.net/apps/byb-budget/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/byb-budget
+keywords:
+  - financial
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: BYB! Budget
+  homelab-apps/category: Financial
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

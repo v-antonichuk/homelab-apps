@@ -1,0 +1,47 @@
+---
+# AIStor™: generated from the TrueNAS apps catalog
+# (stable/aistor 1.1.31, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: quay.io/minio/aistor/minio
+  tag: RELEASE.2026-09-19T17-05-25Z
+args:
+  - minio
+  - server
+  - /data
+  - --address=:30320
+  - --console-address=:30321
+  - --certs-dir=/tmp/ix-certs
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  MINIO_ROOT_USER: ''
+  MINIO_ROOT_PASSWORD: ''
+  MINIO_LICENSE: /minio.license
+service:
+  ports:
+    http:
+      port: 30321
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /data
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

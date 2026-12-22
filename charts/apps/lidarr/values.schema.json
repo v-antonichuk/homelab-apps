@@ -99,6 +99,15 @@
         ]
       }
     },
+    "command": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "x-ui": {
+        "advanced": true
+      }
+    },
     "args": {
       "type": "array",
       "items": {

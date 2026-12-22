@@ -1,0 +1,42 @@
+---
+# Tracefinity: generated from the TrueNAS apps catalog
+# (community/tracefinity 1.0.19, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/tracefinity/tracefinity
+  tag: 0.12.0@sha256:965bf37a66c69b296132eea6c70aca16c6a0728635ead6ef1c86b8830c9b5bb5
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  GOOGLE_API_KEY: ''
+  FAL_KEY: ''
+  REPLICATE_API_TOKEN: ''
+  AUTO_NAMING: ''
+  AUTH_SECRET: ''
+service:
+  ports:
+    http:
+      port: 3000
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /app/storage
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

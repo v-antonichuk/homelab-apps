@@ -1,0 +1,32 @@
+---
+# Kapowarr: generated from the TrueNAS apps catalog
+# (community/kapowarr 1.3.17, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: mrcas/kapowarr
+  tag: v1.3.2@sha256:cd3f004caff59636dde73b06df5b2f8068b485b47ff5fe82f6129562c0f2ac3b
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+service:
+  ports:
+    http:
+      port: 5656
+ingress:
+  enabled: false
+persistence:
+  config:
+    mountPath: /app/db
+    size: 5Gi
+  downloads:
+    mountPath: /app/temp_downloads
+    size: 5Gi
+  content:
+    mountPath: /content
+    size: 5Gi
+securityContext:
+  capabilities:
+    drop:
+      - ALL

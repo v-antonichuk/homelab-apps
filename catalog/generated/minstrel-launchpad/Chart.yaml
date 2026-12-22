@@ -1,0 +1,24 @@
+---
+apiVersion: v2
+name: minstrel-launchpad
+description: Minstrel Launchpad lets the Minstrel music app play your home UPnP/DLNA and Subsonic music
+  libraries away from home, through a forwarded port or an outbound relay, with per-device keys and no
+  accounts.
+type: application
+version: 1.0.2
+appVersion: 0.6.1
+home: https://minstrelplayer.org
+icon: https://media.sys.truenas.net/apps/minstrel-launchpad/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/minstrel-launchpad
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Minstrel Launchpad
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

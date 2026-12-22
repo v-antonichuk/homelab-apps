@@ -1,0 +1,51 @@
+---
+# Zigbee2MQTT: generated from the TrueNAS apps catalog
+# (community/zigbee2mqtt 1.1.37, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+# Not carried over from TrueNAS (set these yourself if the app needs them):
+#   - TrueNAS sets ZIGBEE2MQTT_CONFIG_FRONTEND_ENABLED from a setting that cannot be read; add it if needed.
+#   - TrueNAS sets ZIGBEE2MQTT_CONFIG_MQTT_BASE_TOPIC from a setting that cannot be read; add it if needed.
+#   - TrueNAS sets ZIGBEE2MQTT_CONFIG_MQTT_SERVER from a setting that cannot be read; add it if needed.
+#   - TrueNAS sets ZIGBEE2MQTT_CONFIG_MQTT_USER from a setting that cannot be read; add it if needed.
+#   - TrueNAS sets ZIGBEE2MQTT_CONFIG_MQTT_PASSWORD from a setting that cannot be read; add it if needed.
+image:
+  repository: ghcr.io/koenkk/zigbee2mqtt
+  tag: 2.14.4@sha256:c8148d9f81561af71078b4d74515911748366c32ca6e8a722923b6d2e53ec76a
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  Z2M_ONBOARD_URL: http://0.0.0.0:30065
+  ZIGBEE2MQTT_DATA: /app/data
+  ZIGBEE2MQTT_CONFIG_FRONTEND_PORT: '30065'
+  ZIGBEE2MQTT_CONFIG_FRONTEND_HOST: 0.0.0.0
+  ZIGBEE2MQTT_CONFIG_SERIAL_PORT: ''
+  ZIGBEE2MQTT_CONFIG_SERIAL_ADAPTER: ''
+service:
+  ports:
+    http:
+      port: 30065
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /app/data
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL
+    add:
+      - NET_BIND_SERVICE

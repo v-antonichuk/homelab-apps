@@ -1,0 +1,31 @@
+---
+# SubsiMail: generated from the TrueNAS apps catalog
+# (community/subsimail 1.0.23, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: subsimail/subsimail
+  tag: 8.1.1@sha256:3d8206032d5de569188bf3673615147d2c0acfae18df2766cef8859d9f6e19e6
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PORT: '30484'
+service:
+  ports:
+    http:
+      port: 30484
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /app/data
+    size: 5Gi
+securityContext:
+  capabilities:
+    drop:
+      - ALL
+    add:
+      - CHOWN
+      - SETGID
+      - SETUID

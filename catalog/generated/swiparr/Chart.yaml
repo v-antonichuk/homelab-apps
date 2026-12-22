@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: swiparr
+description: Messer Swipe is a media discovery tool featuring a swipe interface for deciding what to watch
+  next, together, from Jellyfin, Emby, Plex, or TMDB.
+type: application
+version: 1.0.20
+appVersion: 2.7.0
+home: https://swipe.messer.wtf
+icon: https://media.sys.truenas.net/apps/swiparr/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/swiparr
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Messer Swipe (Swiparr)
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

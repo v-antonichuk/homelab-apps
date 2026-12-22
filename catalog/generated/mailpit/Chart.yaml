@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: mailpit
+description: An email and SMTP testing tool with API for developers
+type: application
+version: 1.1.43
+appVersion: v1.35.1
+home: https://mailpit.axllent.org/
+icon: https://media.sys.truenas.net/apps/mailpit/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/mailpit
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Mailpit
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

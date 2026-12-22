@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: cinedock
+description: An enhanced, television-first browsing experience for the Emby, Jellyfin or Plex server you
+  already run.
+type: application
+version: 1.0.43
+appVersion: 4.22.0
+home: https://cinedock.tv
+icon: https://media.sys.truenas.net/apps/cinedock/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/cinedock
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: CineDock
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

@@ -1,0 +1,45 @@
+---
+# MetaTana: generated from the TrueNAS apps catalog
+# (community/metatana 1.0.21, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/metatana/metatana-app
+  tag: 3.0.0@sha256:cbb6e92f919e721d53c2b26dbd9a5b0a33f8dc94af0fc1e13d5c1406f23fc826
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  PORT: '30457'
+  HOSTNAME: 0.0.0.0
+  MEDIA_DIRS: /media
+  METATANA_DATA_DIR: /app/data
+  METATANA_INSTALL_CHANNEL: truenas
+service:
+  ports:
+    http:
+      port: 30457
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /app/data
+    size: 5Gi
+  media:
+    mountPath: /media
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

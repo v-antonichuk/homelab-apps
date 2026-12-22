@@ -1,0 +1,48 @@
+---
+# Yuvomi: generated from the TrueNAS apps catalog
+# (community/yuvomi 1.0.116, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/ulsklyc/yuvomi
+  tag: 2.100.0@sha256:6a0a1b955d500bccce132d89c4ba7f8e8e4c59b43cca5892b737fefb4f5caf42
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  NODE_ENV: production
+  PORT: '30002'
+  DB_PATH: /data/yuvomi.db
+  DATA_DIR: /data
+  BACKUP_DIR: /backups
+service:
+  ports:
+    http:
+      port: 30002
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /data
+    size: 5Gi
+  backups:
+    mountPath: /backups
+    size: 5Gi
+  modules:
+    mountPath: /app/modules
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: neodesk
+description: Self-hosted server for RustDesk and NeoDesk remote desktop clients, with the ID server, the
+  relay and a web console in one container.
+type: application
+version: 1.0.1
+appVersion: v4.0.0
+home: https://neode.sk
+icon: https://media.sys.truenas.net/apps/neodesk/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/neodesk
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: NeoDesk
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

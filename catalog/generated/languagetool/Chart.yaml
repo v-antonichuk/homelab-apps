@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: languagetool
+description: Open-source grammar and style checker server.
+type: application
+version: 1.0.12
+appVersion: '6.8'
+home: https://languagetool.org
+icon: https://media.sys.truenas.net/apps/languagetool/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/languagetool
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: LanguageTool Server
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

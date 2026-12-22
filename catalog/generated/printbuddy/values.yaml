@@ -1,0 +1,45 @@
+---
+# PrintBuddy: generated from the TrueNAS apps catalog
+# (community/printbuddy 1.0.8, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: docker.io/vmhomelabde/printbuddy
+  tag: v0.2.5.6@sha256:ca627e62bc78dd223e957515edd584fe4c4021f7f241ef276dc86ad268cc60ea
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  DATA_DIR: /app/data
+  LOG_DIR: /app/logs
+  PORT: '30532'
+service:
+  ports:
+    http:
+      port: 30532
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /app/data
+    size: 5Gi
+  logs:
+    mountPath: /app/logs
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL
+    add:
+      - NET_BIND_SERVICE

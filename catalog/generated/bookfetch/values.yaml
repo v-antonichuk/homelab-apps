@@ -1,0 +1,63 @@
+---
+# BookFetch: generated from the TrueNAS apps catalog
+# (community/bookfetch 1.0.0, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+# Not carried over from TrueNAS (set these yourself if the app needs them):
+#   - TrueNAS sets BOOKFETCH_YANDEX_ENABLED from a setting that cannot be read; add it if needed.
+#   - TrueNAS sets BOOKFETCH_OAUTH_CLIENT_ID from a setting that cannot be read; add it if needed.
+#   - TrueNAS sets BOOKFETCH_OAUTH_CLIENT_SECRET from a setting that cannot be read; add it if needed.
+#   - TrueNAS sets BOOKFETCH_OAUTH_CALLBACK_URL from a setting that cannot be read; add it if needed.
+#   - TrueNAS sets BOOKFETCH_EXPORT_ENABLED from a setting that cannot be read; add it if needed.
+#   - TrueNAS sets BOOKFETCH_SECURE_COOKIE from a setting that cannot be read; add it if needed.
+image:
+  repository: ghcr.io/nyxorlabs/bookfetch
+  tag: 2.1.0@sha256:5af89d1e2342dd6b4f541b4ec2ffd65ef999c87d9f9d2477c43b4e6454229f82
+args:
+  - uvicorn
+  - server.app:app
+  - --host
+  - 0.0.0.0
+  - --port
+  - '30652'
+  - --no-proxy-headers
+  - --no-access-log
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  BOOKFETCH_DATA_DIR: /data
+service:
+  ports:
+    http:
+      port: 30652
+ingress:
+  enabled: false
+persistence:
+  tmp:
+    type: emptyDir
+    mountPath: /tmp
+  data:
+    mountPath: /data
+    size: 5Gi
+  storage:
+    mountPath: /storage
+    size: 5Gi
+  export:
+    mountPath: /bookorbit-drop
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

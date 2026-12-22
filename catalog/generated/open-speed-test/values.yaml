@@ -1,0 +1,29 @@
+---
+# Open Speed Test: generated from the TrueNAS apps catalog
+# (community/open-speed-test 1.1.16, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: openspeedtest/latest
+  tag: v2.0.9@sha256:ba63bc8396e5ea334b58b96d925cd173957649935abb88efc9d8ada112cc45f8
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  CHANGE_CONTAINER_PORTS: 'True'
+  HTTP_PORT: '30116'
+service:
+  ports:
+    http:
+      port: 30116
+ingress:
+  enabled: false
+podSecurityContext:
+  fsGroup: 101
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 101
+  runAsGroup: 101
+securityContext:
+  capabilities:
+    drop:
+      - ALL

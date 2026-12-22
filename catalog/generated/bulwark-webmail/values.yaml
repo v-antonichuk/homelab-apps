@@ -1,0 +1,44 @@
+---
+# Bulwark Webmail: generated from the TrueNAS apps catalog
+# (community/bulwark-webmail 1.0.46, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+# Not carried over from TrueNAS (set these yourself if the app needs them):
+#   - TrueNAS sets JMAP_SERVER_URLS from a setting that cannot be read; add it if needed.
+image:
+  repository: ghcr.io/bulwarkmail/webmail
+  tag: 1.24.0@sha256:2c5bac7b20e0480090997c20145b693b5f9e4e4bab58609b3532f143c65f5399
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  PORT: '30429'
+  SESSION_SECRET: ''
+  SETTINGS_DATA_DIR: /app/data/settings
+  ADMIN_CONFIG_DIR: /app/data/admin
+  ADMIN_STATE_DIR: /app/data/admin-state
+service:
+  ports:
+    http:
+      port: 30429
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /app/data
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

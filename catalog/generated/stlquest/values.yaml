@@ -1,0 +1,44 @@
+---
+# STL Quest: generated from the TrueNAS apps catalog
+# (community/stlquest 1.0.60, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/richardsolomou/stl.quest
+  tag: v2.49.2@sha256:f9e5d4554b87a4eed02f6387a821b393030071624dd60af7016f7be18528204d
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  PORT: '30455'
+service:
+  ports:
+    http:
+      port: 30455
+ingress:
+  enabled: false
+persistence:
+  tmp:
+    type: emptyDir
+    mountPath: /tmp
+  data:
+    mountPath: /data
+    size: 5Gi
+  prints:
+    mountPath: /prints
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

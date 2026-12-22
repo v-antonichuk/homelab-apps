@@ -1,0 +1,24 @@
+---
+apiVersion: v2
+name: maintainerr
+description: Maintainerr is a media library maintenance tool for Plex, Jellyfin and Emby. Create custom
+  rules to find unused media, surface it in a collection for a grace period, then automatically clean
+  it up.
+type: application
+version: 1.1.60
+appVersion: 3.34.0
+home: https://maintainerr.info/
+icon: https://media.sys.truenas.net/apps/maintainerr/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/maintainerr
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Maintainerr
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

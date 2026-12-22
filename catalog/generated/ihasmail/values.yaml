@@ -1,0 +1,48 @@
+---
+# ihasmail (Deprecated): generated from the TrueNAS apps catalog
+# (community/ihasmail 1.0.19, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+# Not carried over from TrueNAS (set these yourself if the app needs them):
+#   - TrueNAS sets STALWART_URL from a setting that cannot be read; add it if needed.
+#   - TrueNAS sets APP_SECRET from a setting that cannot be read; add it if needed.
+#   - TrueNAS sets IMAGE_PROXY from a setting that cannot be read; add it if needed.
+image:
+  repository: ghcr.io/coffey-labs/ihasmail
+  tag: 2026.12.3-g852306b@sha256:43e851c2abd4b89d9d44cd2fecd7c55650418cb002c04b1e0c1821b9aa450743
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  PORT: '30527'
+  APP_NAME: ihasmail
+  SECURE_COOKIES: auto
+  SESSION_FILE: /data/sessions.json
+service:
+  ports:
+    http:
+      port: 30527
+ingress:
+  enabled: false
+persistence:
+  tmp:
+    type: emptyDir
+    mountPath: /tmp
+  data:
+    mountPath: /data
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

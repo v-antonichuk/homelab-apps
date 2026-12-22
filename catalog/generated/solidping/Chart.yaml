@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: solidping
+description: Self-hosted uptime monitor with HTTP, TCP, UDP, ICMP, DNS, SSL, SMTP, SSH, database and browser
+  checks, alerts, status pages and on-call, in a single Go binary on SQLite.
+type: application
+version: 1.0.45
+appVersion: 0.75.0
+home: https://www.solidping.io
+icon: https://media.sys.truenas.net/apps/solidping/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/solidping
+keywords:
+  - monitoring
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: SolidPing
+  homelab-apps/category: Monitoring
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

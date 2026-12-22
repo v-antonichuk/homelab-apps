@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: wizarr
+description: Wizarr is an advanced user invitation and management system for Jellyfin, Plex, Emby etc.
+type: application
+version: 1.1.28
+appVersion: v2026.12.2
+home: https://github.com/wizarrrr/wizarr
+icon: https://media.sys.truenas.net/apps/wizarr/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/wizarr
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Wizarr
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

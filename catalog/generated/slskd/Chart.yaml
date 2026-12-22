@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: slskd
+description: A modern client-server application for the Soulseek file-sharing network.
+type: application
+version: 1.1.21
+appVersion: 0.26.2
+home: https://github.com/slskd/slskd
+icon: https://media.sys.truenas.net/apps/slskd/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/slskd
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: slskd
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

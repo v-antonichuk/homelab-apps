@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: holyarrs
+description: One self-hosted app for your shows, movies and music. It works with the download clients
+  and media servers you already run.
+type: application
+version: 1.0.24
+appVersion: 1.4.12
+home: https://holyarrs.com
+icon: https://media.sys.truenas.net/apps/holyarrs/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/holyarrs
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: HolyArrs
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

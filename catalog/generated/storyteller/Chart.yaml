@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: storyteller
+description: Storyteller is a self-hosted platform for creating and reading ebooks with synced narration.
+type: application
+version: 1.0.23
+appVersion: web-v2.14.28
+home: https://storyteller-platform.dev/
+icon: https://media.sys.truenas.net/apps/storyteller/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/storyteller
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Storyteller
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

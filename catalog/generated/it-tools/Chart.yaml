@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: it-tools
+description: Collection of handy online tools for developers, with great UX.
+type: application
+version: 1.1.16
+appVersion: 2024.10.22-7ca5933
+home: https://it-tools.tech
+icon: https://media.sys.truenas.net/apps/it-tools/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/it-tools
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: IT Tools
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

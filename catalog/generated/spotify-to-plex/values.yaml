@@ -1,0 +1,33 @@
+---
+# Spotify to Plex: generated from the TrueNAS apps catalog
+# (community/spotify-to-plex 1.0.16, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: jjdenhertog/spotify-to-plex
+  tag: 1.0.116@sha256:bca593e73452643842e289dddb2a2dd9d0e3ce49078739a2abf5e82bf4166af0
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  STORAGE_DIR: /app/config
+  SPOTIFY_API_REDIRECT_URI: https://jjdenhertog.github.io/spotify-to-plex/callback.html
+  PLEX_APP_ID: eXf+f9ktw3CZ8i45OY468WxriOCtoFxuNPzVeDcAwfw=
+  SPOTIFY_SCRAPER_URL: http://localhost:3020
+  ENCRYPTION_KEY: ''
+  SPOTIFY_API_CLIENT_ID: ''
+  SPOTIFY_API_CLIENT_SECRET: ''
+service:
+  ports:
+    http:
+      port: 9030
+ingress:
+  enabled: false
+persistence:
+  config:
+    mountPath: /app/config
+    size: 5Gi
+securityContext:
+  capabilities:
+    drop:
+      - ALL

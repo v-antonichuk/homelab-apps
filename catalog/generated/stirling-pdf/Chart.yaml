@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: stirling-pdf
+description: '#1 Locally hosted web application that allows you to perform various operations on PDF files'
+type: application
+version: 1.1.50
+appVersion: 3.6.2
+home: https://www.stirlingpdf.com/
+icon: https://media.sys.truenas.net/apps/stirling-pdf/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/stirling-pdf
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Stirling PDF
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

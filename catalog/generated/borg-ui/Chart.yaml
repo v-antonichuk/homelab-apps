@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: borg-ui
+description: Borg UI is a web interface for BorgBackup to run backups, browse and restore archives, manage
+  repositories and schedules.
+type: application
+version: 1.0.5
+appVersion: 2.4.14
+home: https://borgui.com
+icon: https://media.sys.truenas.net/apps/borg-ui/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/borg-ui
+keywords:
+  - backup
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Borg UI
+  homelab-apps/category: Backup
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

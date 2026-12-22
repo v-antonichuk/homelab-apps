@@ -1,0 +1,48 @@
+---
+# tModLoader: generated from the TrueNAS apps catalog
+# (community/tmodloader 1.0.9, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+# Not carried over from TrueNAS (set these yourself if the app needs them):
+#   - TrueNAS sets TMOD_PASS from a setting that cannot be read; add it if needed.
+#   - TrueNAS sets TMOD_WEB_ENABLED from a setting that cannot be read; add it if needed.
+image:
+  repository: ghcr.io/crosis47/tmodloader
+  tag: 3.8.0@sha256:ceeff49669fa7a7c36c75dda726ba77d9480445cdbd955a509d43fb0c787a2d8
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  TMOD_USECONFIGFILE: 'No'
+  TMOD_SHUTDOWN_DELAY: '3'
+  TMOD_SHUTDOWN_TIMEOUT: '90'
+  TMOD_WORLDNAME: Docker
+  TMOD_WORLDSIZE: '1'
+  TMOD_DIFFICULTY: '0'
+  TMOD_PORT: '30524'
+service:
+  ports:
+    http:
+      port: 30525
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /data
+    size: 5Gi
+  backups:
+    mountPath: /backups
+    size: 5Gi
+podSecurityContext:
+  runAsUser: 0
+  runAsGroup: 0
+securityContext:
+  capabilities:
+    drop:
+      - ALL
+    add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETGID
+      - SETUID

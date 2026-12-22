@@ -1,0 +1,51 @@
+---
+# Lumen Aureum: generated from the TrueNAS apps catalog
+# (community/lumenaureum 1.0.23, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/lumenaureum/lumenaureum
+  tag: 1.9.0@sha256:54d9fad440f98cfda87f66d372af6932b406b2b45f8343b8e8040cddb288cf4b
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  CRM_PORT: '30589'
+  CRM_DB: /data/crm.db
+  CRM_STORAGE_CFG: /data/storage.json
+  CRM_GALLERY_ROOT: /data/galleries
+  CRM_PHOTOS_ROOT: /photos
+service:
+  ports:
+    http:
+      port: 30589
+ingress:
+  enabled: false
+persistence:
+  tmp:
+    type: emptyDir
+    mountPath: /tmp
+  data:
+    mountPath: /data
+    size: 5Gi
+  vault:
+    mountPath: /vault
+    size: 5Gi
+  photos:
+    mountPath: /photos
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

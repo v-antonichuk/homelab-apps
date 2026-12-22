@@ -1,0 +1,24 @@
+---
+apiVersion: v2
+name: nexdiary
+description: A diary for the family on your own server. Jot notes down during the day, write the page
+  in the evening. Encrypted per person, with a second factor, sharing of single days and an optional AI
+  that only orders.
+type: application
+version: 1.0.26
+appVersion: 0.22.1
+home: https://github.com/DerKezorm/nexdiary
+icon: https://media.sys.truenas.net/apps/nexdiary/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/nexdiary
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: nexdiary
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

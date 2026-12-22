@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: rustfs
+description: RustFS is an open-source, S3-compatible high-performance object storage system supporting
+  migration and coexistence with other S3-compatible platforms such as MinIO and Ceph.
+type: application
+version: 1.1.49
+appVersion: 1.1.0
+home: https://rustfs.com/
+icon: https://media.sys.truenas.net/apps/rustfs/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/rustfs
+keywords:
+  - storage
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: RustFS
+  homelab-apps/category: Storage
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: actual-budget
+description: Actual Budget is a super fast and privacy-focused app for managing your finances.
+type: application
+version: 1.4.29
+appVersion: 26.12.0
+home: https://actualbudget.org
+icon: https://media.sys.truenas.net/apps/actual-budget/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/actual-budget
+keywords:
+  - financial
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Actual Budget
+  homelab-apps/category: Financial
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

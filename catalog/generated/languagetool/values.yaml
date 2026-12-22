@@ -1,0 +1,35 @@
+---
+# LanguageTool Server: generated from the TrueNAS apps catalog
+# (community/languagetool 1.0.12, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: erikvl87/languagetool
+  tag: 6.8@sha256:ef8fa12cbd485166c9ceeb7139d76d56d07707a624da6bb1fc1fbb5411750527
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  Java_Xms: 256m
+  Java_Xmx: 512m
+  langtool_languageModel: /ngrams
+  langtool_pipelinePrewarming: 'true'
+service:
+  ports:
+    http:
+      port: 8010
+ingress:
+  enabled: false
+persistence:
+  ngrams:
+    mountPath: /ngrams
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 101
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 100
+  runAsGroup: 101
+securityContext:
+  capabilities:
+    drop:
+      - ALL

@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: emuleqt
+description: eMule Qt is a cross-platform eMule client for the eD2K and Kad networks, with BitTorrent,
+  Usenet and a web UI. The desktop GUI runs in the browser via noVNC.
+type: application
+version: 1.0.3
+appVersion: 0.8.26
+home: https://emule-qt.org/
+icon: https://media.sys.truenas.net/apps/emuleqt/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/emuleqt
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: eMule Qt
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

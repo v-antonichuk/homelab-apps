@@ -1,0 +1,37 @@
+---
+# SearXNG: generated from the TrueNAS apps catalog
+# (community/searxng 1.4.174, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/searxng/searxng
+  tag: 2026.12.22-3d7dbb6a3@sha256:56b2e6d3c3d1ba7dc91d85404a84fadf9138e7ccb88bdd55571f2840390354e6
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  GRANIAN_HOST: '::'
+  GRANIAN_PORT: '30053'
+  INSTANCE_NAME: SearXNG
+service:
+  ports:
+    http:
+      port: 30053
+ingress:
+  enabled: false
+persistence:
+  config:
+    mountPath: /etc/searxng
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL
+    add:
+      - SETGID
+      - SETUID

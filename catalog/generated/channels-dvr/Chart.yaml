@@ -1,0 +1,24 @@
+---
+apiVersion: v2
+name: channels-dvr
+description: Watch and record your favorite shows and movies from every TV and device. From your living
+  room, second home, hotel room, or even on your commute, Channels lets you watch your personal media
+  your way.
+type: application
+version: 1.1.17
+appVersion: latest
+home: https://getchannels.com/dvr-server/
+icon: https://media.sys.truenas.net/apps/channels-dvr/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/channels-dvr
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Channels DVR
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

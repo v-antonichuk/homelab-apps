@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: convertx
+description: ConvertX is a self-hosted online file converter with support for over 1000 formats
+type: application
+version: 1.1.19
+appVersion: v0.20.0
+home: https://github.com/C4illin/ConvertX
+icon: https://media.sys.truenas.net/apps/convertx/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/convertx
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: ConvertX
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: wealthfolio
+description: Wealthfolio is an open-source, private portfolio tracker for investments, net worth, spending,
+  and simulations. All data is stored locally with no cloud dependencies.
+type: application
+version: 1.0.26
+appVersion: 3.14.0
+home: https://wealthfolio.app
+icon: https://media.sys.truenas.net/apps/wealthfolio/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/wealthfolio
+keywords:
+  - financial
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Wealthfolio
+  homelab-apps/category: Financial
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

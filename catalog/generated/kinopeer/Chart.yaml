@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: kinopeer
+description: A qBittorrent web UI built around movies and TV series. Find a title, pick a release found
+  by Prowlarr and follow the download, on a phone or a computer.
+type: application
+version: 1.0.2
+appVersion: 1.5.0
+home: https://github.com/kinopeer/kinopeer
+icon: https://media.sys.truenas.net/apps/kinopeer/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/kinopeer
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Kinopeer
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

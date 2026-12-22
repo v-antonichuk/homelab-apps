@@ -1,0 +1,45 @@
+---
+# Agent Hub: generated from the TrueNAS apps catalog
+# (community/agent-hub 1.1.0, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+# Not carried over from TrueNAS (set these yourself if the app needs them):
+#   - TrueNAS sets AGENT_HUB_VIEWER_PASSWORD from a setting that cannot be read; add it if needed.
+#   - TrueNAS sets AGENT_HUB_MACHINES from a setting that cannot be read; add it if needed.
+image:
+  repository: ghcr.io/uurdemir/agent-hub-ui
+  tag: 0.8.0@sha256:3068ba4f35462a77651417cfaf2872745925cebeb497f8a6fa7d29d252df172f
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  HOST: 0.0.0.0
+  PORT: '30571'
+  AGENT_HUB_HUB: '1'
+  AGENT_HUB_INGEST_PORT: '30572'
+  AGENT_HUB_DATA_DIR: /data
+service:
+  ports:
+    http:
+      port: 30571
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /data
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

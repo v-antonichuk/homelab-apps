@@ -1,0 +1,43 @@
+---
+# Clonarr: generated from the TrueNAS apps catalog
+# (community/clonarr 1.0.20, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/prophetse7en/clonarr
+  tag: v3.7.0@sha256:821c8f5dc29ed06db9520eb3553d214968ff40ebc4ba08a175f9a87a55723805
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  URL_BASE: /
+  PORT: '30427'
+  CONFIG_DIR: /config
+  DATA_DIR: /config/data
+service:
+  ports:
+    http:
+      port: 30427
+ingress:
+  enabled: false
+persistence:
+  config:
+    mountPath: /config
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+securityContext:
+  capabilities:
+    drop:
+      - ALL
+    add:
+      - CHOWN
+      - SETGID
+      - SETUID

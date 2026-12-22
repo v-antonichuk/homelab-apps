@@ -1,0 +1,41 @@
+---
+# Pulsarr: generated from the TrueNAS apps catalog
+# (community/pulsarr 1.0.44, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: lakker/pulsarr
+  tag: 1.2.0@sha256:b75dfc325395355cb87359a6101fb009ec64a141c86973798d7be7b90c22230b
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  listenPort: '30392'
+  cookieSecured: 'false'
+  authenticationMethod: required
+  allowIframes: 'false'
+service:
+  ports:
+    http:
+      port: 30392
+ingress:
+  enabled: false
+persistence:
+  app-data:
+    mountPath: /app/data
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

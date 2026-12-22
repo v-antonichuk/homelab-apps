@@ -1,0 +1,42 @@
+---
+# Teamspeak: generated from the TrueNAS apps catalog
+# (community/teamspeak 1.1.20, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+# Not carried over from TrueNAS (set these yourself if the app needs them):
+#   - TrueNAS sets TS3SERVER_QUERY_PROTOCOLS from a setting that cannot be read; add it if needed.
+#   - A storage mount (/var/run/ts3server) could not be read; add it if needed.
+image:
+  repository: teamspeak
+  tag: 3.13.9@sha256:88335936d0969ffb7182c292f72319167db3722770a8db0c175b4e6fb8bc03ad
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  TS3SERVER_LICENSE: accept
+  TS3SERVER_DB_PLUGIN: ts3db_sqlite3
+service:
+  ports:
+    http:
+      port: 9987
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /var/ts3server
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

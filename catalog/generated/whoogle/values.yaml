@@ -1,0 +1,33 @@
+---
+# Whoogle: generated from the TrueNAS apps catalog
+# (community/whoogle 1.3.18, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+# Not carried over from TrueNAS (set these yourself if the app needs them):
+#   - TrueNAS sets WHOOGLE_REDIRECTS from a setting that cannot be read; add it if needed.
+#   - A storage mount (/config) could not be read; add it if needed.
+#   - A storage mount (/run/tor) could not be read; add it if needed.
+#   - A storage mount (/var/lib/tor) could not be read; add it if needed.
+image:
+  repository: ghcr.io/benbusby/whoogle-search
+  tag: 1.2.4@sha256:6ae072238642b7e5860c8fa7f68cf06be797eb4e2278fc41d17d3b5e8a051eea
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  EXPOSE_PORT: '30110'
+service:
+  ports:
+    http:
+      port: 30110
+ingress:
+  enabled: false
+podSecurityContext:
+  fsGroup: 927
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 927
+  runAsGroup: 927
+securityContext:
+  capabilities:
+    drop:
+      - ALL

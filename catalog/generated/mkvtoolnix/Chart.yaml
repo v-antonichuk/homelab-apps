@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: mkvtoolnix
+description: MKVToolNix is a set of tools to create, alter and inspect Matroska files.
+type: application
+version: 1.1.27
+appVersion: v26.12.1
+home: https://mkvtoolnix.download/docs.html
+icon: https://media.sys.truenas.net/apps/mkvtoolnix/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/mkvtoolnix
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: MKVToolNix
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

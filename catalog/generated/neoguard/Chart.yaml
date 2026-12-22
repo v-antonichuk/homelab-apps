@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: neoguard
+description: 100% local multi-camera AI security, person tracking, face recognition, and 48-hour unknown
+  person logging for RTSP and ONVIF IP cameras.
+type: application
+version: 1.0.3
+appVersion: 1.1.0
+home: https://github.com/Daddelgreis74/neoguard
+icon: https://media.sys.truenas.net/apps/neoguard/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/neoguard
+keywords:
+  - security
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: NeoGuard
+  homelab-apps/category: Security
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

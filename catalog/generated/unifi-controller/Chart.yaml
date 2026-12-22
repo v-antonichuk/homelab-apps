@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: unifi-controller
+description: Unifi Controller is a network management controller for Unifi Equipment.
+type: application
+version: 2.1.26
+appVersion: 10.6.109
+home: https://github.com/goofball222/unifi
+icon: https://media.sys.truenas.net/apps/unifi-controller/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/unifi-controller
+keywords:
+  - networking
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Unifi Controller
+  homelab-apps/category: Networking
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

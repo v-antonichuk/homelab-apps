@@ -1,0 +1,51 @@
+---
+# Kept: generated from the TrueNAS apps catalog
+# (community/kept 1.0.11, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/ericerkz/kept
+  tag: 1.9.12@sha256:58d1a007863bc1c87acdc7cab198d3ccd2d2c6507ee7ff405338ccf9a16e0054
+command:
+  - node
+args:
+  - server/server.js
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  NODE_ENV: production
+  PORT: '30563'
+  DATA_DIR: /app/data
+  SQLITE_PATH: /app/data/kept.sqlite
+  UPLOAD_DIR: /app/data/uploads
+  ATTACHMENT_DIR: /app/data/attachments
+  TAKEOUT_TMP_DIR: /app/data/imports/tmp
+service:
+  ports:
+    http:
+      port: 30563
+ingress:
+  enabled: false
+persistence:
+  tmp:
+    type: emptyDir
+    mountPath: /tmp
+  data:
+    mountPath: /app/data
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

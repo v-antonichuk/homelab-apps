@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: omada-controller
+description: Omada Controller (TP-Link) is a network management controller for TP-Link Omada Equipment
+type: application
+version: 1.4.33
+appVersion: 6.4.0.53
+home: https://github.com/mbentley/docker-omada-controller
+icon: https://media.sys.truenas.net/apps/omada-controller/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/omada-controller
+keywords:
+  - networking
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Omada Controller
+  homelab-apps/category: Networking
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

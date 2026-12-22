@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: rtsp-stream-hub
+description: Lightweight web application to manage, discover via ONVIF, and transcode RTSP camera streams
+  into browser-compatible MJPEG.
+type: application
+version: 1.0.12
+appVersion: 1.2.1
+home: https://github.com/Daddelgreis74/rtsp-stream-hub
+icon: https://media.sys.truenas.net/apps/rtsp-stream-hub/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/rtsp-stream-hub
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: RTSP Stream Hub
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

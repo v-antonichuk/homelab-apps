@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: muxarr
+description: Muxarr is a tool for removing unwanted audio and subtitle tracks from your media library
+  without re-encoding.
+type: application
+version: 1.0.1
+appVersion: 0.9.23
+home: https://muxarr.app
+icon: https://media.sys.truenas.net/apps/muxarr/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/muxarr
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Muxarr
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

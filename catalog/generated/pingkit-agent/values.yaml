@@ -1,0 +1,43 @@
+---
+# PingKit Agent: generated from the TrueNAS apps catalog
+# (community/pingkit-agent 1.0.3, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/pingkit/agent
+  tag: 1.0.1@sha256:60891e19b0c9902aa9104b0e8e939303a6992853bc3a43a7e8252e58fc5d5d48
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  PINGKIT_STATE_DIR: /data
+  PINGKIT_PORT: '30611'
+  PINGKIT_API_PORT: '30612'
+service:
+  ports:
+    http:
+      port: 30611
+ingress:
+  enabled: false
+persistence:
+  tmp:
+    type: emptyDir
+    mountPath: /tmp
+  data:
+    mountPath: /data
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

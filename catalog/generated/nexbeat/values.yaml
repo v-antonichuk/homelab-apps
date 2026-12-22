@@ -1,0 +1,39 @@
+---
+# nexbeat: generated from the TrueNAS apps catalog
+# (community/nexbeat 1.0.23, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/derkezorm/nexbeat
+  tag: 1.8.2@sha256:b8c60ca69bd571dd51774050a337e86713fb8a4426728e666650a9eddcec4fe6
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  NEXBEAT_SECRET_KEY: ''
+  NEXBEAT_PORT: '30497'
+service:
+  ports:
+    http:
+      port: 30497
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /data
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

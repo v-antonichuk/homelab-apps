@@ -1,0 +1,40 @@
+---
+# DNSalsa Connector: generated from the TrueNAS apps catalog
+# (community/dnsalsa-connector 1.0.10, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/dnsalsa/connector
+  tag: 1.2.3@sha256:6ab342ed77bc50a8a0c0771ebf3566a1862feea4c4829ccd6ffd8e2d1bfc9fad
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  DNSALSA_PORT: '30559'
+  DNSALSA_DATA: /data
+  DNSALSA_NAME: TrueNAS
+service:
+  ports:
+    http:
+      port: 30559
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /data
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

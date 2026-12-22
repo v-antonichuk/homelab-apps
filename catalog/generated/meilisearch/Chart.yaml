@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: meilisearch
+description: A lightning-fast search engine API bringing AI-powered hybrid search to your sites and applications.
+type: application
+version: 1.0.42
+appVersion: v1.60.2
+home: https://www.meilisearch.com/
+icon: https://media.sys.truenas.net/apps/meilisearch/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/meilisearch
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Meilisearch
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

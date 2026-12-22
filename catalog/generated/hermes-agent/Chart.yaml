@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: hermes-agent
+description: The self-improving AI agent built by Nous Research.
+type: application
+version: 1.0.57
+appVersion: v1.0.8
+home: https://hermes-agent.nousresearch.com/
+icon: https://media.sys.truenas.net/apps/hermes-agent/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/hermes-agent
+keywords:
+  - ai
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Hermes-Agent
+  homelab-apps/category: Ai
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: papra
+description: The minimalistic document archiving platform.
+type: application
+version: 1.1.30
+appVersion: 26.8.0-rootless
+home: https://github.com/papra-hq/papra
+icon: https://media.sys.truenas.net/apps/papra/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/papra
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Papra
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

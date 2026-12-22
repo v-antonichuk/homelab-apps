@@ -1,0 +1,45 @@
+---
+# Legejo: generated from the TrueNAS apps catalog
+# (community/legejo 1.0.25, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: slurvdjur/legejo
+  tag: 1.51.2@sha256:173f394f4b3b30986ea102df1591f2bb04f6cfb83c5d5e5f5446705917c7608c
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  LEGEJO_ADDR: 0.0.0.0:30537
+  LEGEJO_DATA_DIR: /data
+  LEGEJO_WEB_DIR: /app/web
+  LEGEJO_ADMIN_USER: admin
+  LEGEJO_ADMIN_PASSWORD: ''
+service:
+  ports:
+    http:
+      port: 30537
+ingress:
+  enabled: false
+persistence:
+  tmp:
+    type: emptyDir
+    mountPath: /tmp
+  data:
+    mountPath: /data
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

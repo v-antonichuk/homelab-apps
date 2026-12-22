@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: printstash
+description: Open-source, self-hosted library for 3D printing. Organize your models, keep the G-code that
+  works, and manage your printers from one web app.
+type: application
+version: 1.0.7
+appVersion: v0.17.1
+home: https://printstash.org
+icon: https://media.sys.truenas.net/apps/printstash/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/printstash
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: PrintStash
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

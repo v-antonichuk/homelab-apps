@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: cannoncommander
+description: CannonCommander is a two-pane file manager in the browser that copies in background jobs,
+  moves deletes to a trash first and opens rclone remotes.
+type: application
+version: 1.0.5
+appVersion: 1.6.2
+home: https://github.com/junkerderprovinz/cannoncommander
+icon: https://media.sys.truenas.net/apps/cannoncommander/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/cannoncommander
+keywords:
+  - storage
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: CannonCommander
+  homelab-apps/category: Storage
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

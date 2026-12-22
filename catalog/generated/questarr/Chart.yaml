@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: questarr
+description: Questarr is a video game manager inspired by Sonarr and Radarr. It discovers, tracks and
+  downloads games through indexers and your download client.
+type: application
+version: 1.0.1
+appVersion: v1.7.2
+home: https://github.com/Doezer/Questarr
+icon: https://media.sys.truenas.net/apps/questarr/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/questarr
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Questarr
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

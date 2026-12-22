@@ -1,0 +1,39 @@
+---
+# CineDock: generated from the TrueNAS apps catalog
+# (community/cinedock 1.0.43, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/cinedock/cinedock
+  tag: 4.22.0@sha256:82a2fcb29343d922c2c212cc63b9e410b93fbeee2068c7758b809edfa78fe320
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  CONFIG_DIR: /config
+  PORT: '30471'
+service:
+  ports:
+    http:
+      port: 30471
+ingress:
+  enabled: false
+persistence:
+  config:
+    mountPath: /config
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

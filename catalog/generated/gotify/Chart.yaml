@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: gotify
+description: A simple server for sending and receiving messages in real-time per WebSocket. (Includes
+  a sleek web-ui)
+type: application
+version: 1.1.21
+appVersion: 3.2.0
+home: https://gotify.net
+icon: https://media.sys.truenas.net/apps/gotify/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/gotify
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Gotify
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

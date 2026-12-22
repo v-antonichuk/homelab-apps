@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: notifiarr
+description: Client for Notifiarr.com
+type: application
+version: 1.1.22
+appVersion: v0.10.1
+home: https://notifiarr.com/
+icon: https://media.sys.truenas.net/apps/notifiarr/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/notifiarr
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Notifiarr
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

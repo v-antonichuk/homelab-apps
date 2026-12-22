@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: lancache-monolithic
+description: LanCache Monolithic is a monolithic lancache service capable of caching all CDNs in a single
+  instance
+type: application
+version: 1.1.17
+appVersion: latest
+home: https://lancache.net/
+icon: https://media.sys.truenas.net/apps/lancache-monolithic/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/lancache-monolithic
+keywords:
+  - games
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: LanCache Monolithic
+  homelab-apps/category: Games
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

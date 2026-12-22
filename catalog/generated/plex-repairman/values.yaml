@@ -1,0 +1,44 @@
+---
+# Plex Repairman: generated from the TrueNAS apps catalog
+# (community/plex-repairman 1.0.4, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/chrisstoll1/plex-repair-discord-bot
+  tag: 0.2.5@sha256:d6fefd8bc7ee0d14a1363f196f26e5a25be6685db749044cc2f96163efa824b6
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  CONFIG_DIR: /config
+  HOME: /config
+  HTTP_HOST: 0.0.0.0
+  HTTP_PORT: '30601'
+service:
+  ports:
+    http:
+      port: 30601
+ingress:
+  enabled: false
+persistence:
+  tmp:
+    type: emptyDir
+    mountPath: /tmp
+  config:
+    mountPath: /config
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

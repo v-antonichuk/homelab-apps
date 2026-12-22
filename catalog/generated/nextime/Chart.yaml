@@ -1,0 +1,24 @@
+---
+apiVersion: v2
+name: nextime
+description: A calendar for families and small groups on your own server. Own calendars shared with members
+  and guests, iCloud, Google and CalDAV accounts read and written, and a CalDAV account for iPhones and
+  Android phones.
+type: application
+version: 1.0.10
+appVersion: 0.9.1
+home: https://github.com/DerKezorm/nextime
+icon: https://media.sys.truenas.net/apps/nextime/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/nextime
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: nextime
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: kept
+description: Kept is a self-hosted note-taking app with checklists, labels, binders, reminders, drawings,
+  attachments and shared notes.
+type: application
+version: 1.0.11
+appVersion: 1.9.12
+home: https://www.keepitkept.xyz/
+icon: https://media.sys.truenas.net/apps/kept/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/kept
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Kept
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

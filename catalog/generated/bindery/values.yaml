@@ -1,0 +1,52 @@
+---
+# Bindery: generated from the TrueNAS apps catalog
+# (community/bindery 1.0.8, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/vavallee/bindery
+  tag: v1.57.0@sha256:6f07142bec247e27bcbfb764e3f10068f13ba80a879791e3119550e062fd247a
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  BINDERY_PORT: '30623'
+  BINDERY_PUID: '568'
+  BINDERY_PGID: '568'
+  BINDERY_DATA_DIR: /config
+  BINDERY_LIBRARY_DIR: /books
+  BINDERY_DOWNLOAD_DIR: /downloads
+service:
+  ports:
+    http:
+      port: 30623
+ingress:
+  enabled: false
+persistence:
+  tmp:
+    type: emptyDir
+    mountPath: /tmp
+  config:
+    mountPath: /config
+    size: 5Gi
+  books:
+    mountPath: /books
+    size: 5Gi
+  downloads:
+    mountPath: /downloads
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

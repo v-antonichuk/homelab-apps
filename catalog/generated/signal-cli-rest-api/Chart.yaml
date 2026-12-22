@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: signal-cli-rest-api
+description: This project creates a small dockerized REST API around signal-cli.
+type: application
+version: 1.1.22
+appVersion: '0.102'
+home: https://github.com/bbernhard/signal-cli-rest-api
+icon: https://media.sys.truenas.net/apps/signal-cli-rest-api/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/signal-cli-rest-api
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Signal CLI REST API
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

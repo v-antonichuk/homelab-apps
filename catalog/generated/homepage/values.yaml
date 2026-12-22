@@ -1,0 +1,32 @@
+---
+# Homepage: generated from the TrueNAS apps catalog
+# (community/homepage 1.3.38, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/gethomepage/homepage
+  tag: v2.11.0@sha256:4a82cc6e2cd63d709039a9ea8827274751a1bb04575ef354b8f7295c1d5403b3
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PORT: '30054'
+service:
+  ports:
+    http:
+      port: 30054
+ingress:
+  enabled: false
+persistence:
+  config:
+    mountPath: /app/config
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 1000
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 1000
+  runAsGroup: 1000
+securityContext:
+  capabilities:
+    drop:
+      - ALL

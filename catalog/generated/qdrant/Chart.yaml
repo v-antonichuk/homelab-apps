@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: qdrant
+description: Qdrant is a vector similarity search engine and vector database. It provides a production-ready
+  service with a convenient API to store, search, and manage vectors with additional payload.
+type: application
+version: 1.0.31
+appVersion: v1.21.0
+home: https://qdrant.tech
+icon: https://media.sys.truenas.net/apps/qdrant/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/qdrant
+keywords:
+  - database
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Qdrant
+  homelab-apps/category: Database
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

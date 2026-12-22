@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: blackbriar
+description: Blackbriar is a companion app for shared Plex servers. It reads the ratings of all users
+  and shows which titles are safe to delete once everyone who requested them has watched and rated them.
+type: application
+version: 1.0.8
+appVersion: 1.9.0
+home: https://github.com/DerAachener/blackbriar
+icon: https://media.sys.truenas.net/apps/blackbriar/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/blackbriar
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Blackbriar
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

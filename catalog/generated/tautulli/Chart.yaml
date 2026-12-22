@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: tautulli
+description: Tautulli is a python based web application for monitoring, analytics and notifications for
+  Plex Media Server.
+type: application
+version: 1.3.24
+appVersion: v2.19.2
+home: https://tautulli.com
+icon: https://media.sys.truenas.net/apps/tautulli/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/tautulli
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Tautulli
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

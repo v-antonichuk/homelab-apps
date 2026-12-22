@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: stash
+description: An organizer for your NSFW materials, written in Go.
+type: application
+version: 1.1.18
+appVersion: v0.32.1
+home: https://stashapp.cc/
+icon: https://media.sys.truenas.net/apps/stash/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/stash
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Stash
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

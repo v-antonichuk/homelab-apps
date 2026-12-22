@@ -1,0 +1,51 @@
+---
+# FileFlows: generated from the TrueNAS apps catalog
+# (community/fileflows 1.1.30, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: revenz/fileflows
+  tag: 26.12@sha256:f80cdc5cfcea81a635f90ac083424ef2b2acabd93f6b6c6c70b36eaab3d56d91
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  FFPORT: '19200'
+service:
+  ports:
+    http:
+      port: 19200
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /app/Data
+    size: 5Gi
+  logs:
+    mountPath: /app/Logs
+    size: 5Gi
+  temp:
+    mountPath: /temp
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL
+    add:
+      - AUDIT_WRITE
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETGID
+      - SETUID

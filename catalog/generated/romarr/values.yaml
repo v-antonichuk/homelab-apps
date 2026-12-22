@@ -1,0 +1,44 @@
+---
+# ROMarr: generated from the TrueNAS apps catalog
+# (community/romarr 1.0.17, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/blizzhacker/romarr
+  tag: 1.30.2@sha256:ecb2e05a4c93fb887a423412de828292536fd86dbc69a5d9ff3e0c06bb93e129
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  ROMARR_PORT: '30587'
+  ROMARR_DATA: /config/romarr.json
+  ROM_HUB_HOME: /config/rom-hub
+  LIBRARY_PATH: /roms
+service:
+  ports:
+    http:
+      port: 30587
+ingress:
+  enabled: false
+persistence:
+  config:
+    mountPath: /config
+    size: 5Gi
+  roms:
+    mountPath: /roms
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

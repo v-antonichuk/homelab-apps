@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: scryer
+description: Scryer is a self-hosted media manager for movies, series, and anime.
+type: application
+version: 1.0.13
+appVersion: 0.24.0
+home: https://www.scryer.media/scryer/
+icon: https://media.sys.truenas.net/apps/scryer/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/scryer
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Scryer
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

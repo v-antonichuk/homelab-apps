@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: photoprism
+description: AI-powered app for browsing, organizing & sharing your photo collection.
+type: application
+version: 1.4.23
+appVersion: '261029'
+home: https://photoprism.app/
+icon: https://media.sys.truenas.net/apps/photoprism/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/stable/photoprism
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Photoprism
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/stable

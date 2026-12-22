@@ -2,4 +2,4 @@ apiVersion: v2
 name: common
 description: Shared templates for homelab-apps charts (deployment, service, ingress, volumes).
 type: library
-version: 0.1.1
+version: 0.2.0

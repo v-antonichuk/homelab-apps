@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: cockpit-ws
+description: Cockpit is a web-based graphical interface for Linux servers.
+type: application
+version: 1.1.30
+appVersion: '375'
+home: https://cockpit-project.org/
+icon: https://media.sys.truenas.net/apps/cockpit-ws/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/cockpit-ws
+keywords:
+  - management
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Cockpit WS
+  homelab-apps/category: Management
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

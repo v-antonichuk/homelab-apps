@@ -1,0 +1,51 @@
+---
+# Calibre-Web Automated: generated from the TrueNAS apps catalog
+# (community/calibre-web-automated 1.0.10, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/crocodilestick/calibre-web-automated
+  tag: v4.0.8@sha256:5e00373854247750cc3e4479b492ae09293ff5e06ed10177f226634d97888679
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  CWA_PORT_OVERRIDE: '30437'
+  DISABLE_LIBRARY_AUTOMOUNT: 'false'
+  CWA_WATCH_MODE: poll
+  HARDCOVER_TOKEN: ''
+service:
+  ports:
+    http:
+      port: 30437
+ingress:
+  enabled: false
+persistence:
+  config:
+    mountPath: /config
+    size: 5Gi
+  library:
+    mountPath: /calibre-library
+    size: 5Gi
+  book-ingest:
+    mountPath: /cwa-book-ingest
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+securityContext:
+  capabilities:
+    drop:
+      - ALL
+    add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETGID
+      - SETUID

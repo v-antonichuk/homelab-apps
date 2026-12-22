@@ -1,0 +1,31 @@
+---
+# OpenHabitTracker: generated from the TrueNAS apps catalog
+# (community/openhabittracker 1.0.12, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/jinjinov/openhabittracker
+  tag: 1.2.7@sha256:7bb024c4f6a89acaad13c58c3bea2ba4f6f170a9d4b11229e914ce3c1ba77a13
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  ASPNETCORE_HTTP_PORTS: '30450'
+  AppSettings__UserName: ''
+  AppSettings__Email: ''
+  AppSettings__Password: ''
+  AppSettings__JwtSecret: ''
+service:
+  ports:
+    http:
+      port: 30450
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /app/.OpenHabitTracker
+    size: 5Gi
+securityContext:
+  capabilities:
+    drop:
+      - ALL

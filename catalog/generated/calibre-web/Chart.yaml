@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: calibre-web
+description: Calibre Web is a web app for browsing, reading and downloading eBooks stored in a Calibre
+  database
+type: application
+version: 2.1.26
+appVersion: 0.6.28
+home: https://github.com/janeczku/calibre-web
+icon: https://media.sys.truenas.net/apps/calibre-web/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/calibre-web
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Calibre Web
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

@@ -1,0 +1,43 @@
+---
+# nexsift: generated from the TrueNAS apps catalog
+# (community/nexsift 1.0.17, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/derkezorm/nexsift
+  tag: 0.14.0@sha256:521baacebe8090e2ba65d69d81e806b0213b1b669b44a86123b09874d0797c7d
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  NEXSIFT_SECRET_KEY: ''
+  NEXSIFT_WEB_PORT: '30510'
+  NEXSIFT_GOTIFY_PORT: '30511'
+  NEXSIFT_NTFY_PORT: '30512'
+  NEXSIFT_SMTP_PORT: '30513'
+  NEXSIFT_SYSLOG_PORT: '30514'
+service:
+  ports:
+    http:
+      port: 30510
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /data
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

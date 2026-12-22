@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: stlquest
+description: STL Quest is a private, self-hosted 3D-print request and production queue for resin and filament
+  printers.
+type: application
+version: 1.0.60
+appVersion: v2.49.2
+home: https://github.com/richardsolomou/stl.quest
+icon: https://media.sys.truenas.net/apps/stlquest/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/stlquest
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: STL Quest
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

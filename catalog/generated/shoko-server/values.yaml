@@ -1,0 +1,41 @@
+---
+# Shoko Server: generated from the TrueNAS apps catalog
+# (community/shoko-server 1.1.18, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/shokoanime/server
+  tag: v6.0.1@sha256:bbecc1a8e5257469accd1577268ed250260fedac7b209292a23ee780f49e39f1
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+service:
+  ports:
+    http:
+      port: 8111
+ingress:
+  enabled: false
+persistence:
+  config:
+    mountPath: /home/shoko/.shoko
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+securityContext:
+  capabilities:
+    drop:
+      - ALL
+    add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETGID
+      - SETUID

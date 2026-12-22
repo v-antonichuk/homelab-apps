@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: scrypted
+description: Scrypted is a high performance video integration and automation platform
+type: application
+version: 1.1.26
+appVersion: v0.151.0-noble-full
+home: https://www.scrypted.app/
+icon: https://media.sys.truenas.net/apps/scrypted/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/scrypted
+keywords:
+  - home-automation
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Scrypted
+  homelab-apps/category: Home Automation
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

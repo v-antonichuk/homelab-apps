@@ -1,0 +1,39 @@
+---
+# Questarr: generated from the TrueNAS apps catalog
+# (community/questarr 1.0.1, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/doezer/questarr
+  tag: v1.7.2@sha256:17a733e62640075fec9e53806b82fcb21b0fd3b02383cdd8e7e800e760a96be8
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  PORT: '30666'
+  SQLITE_DB_PATH: /app/data/sqlite.db
+service:
+  ports:
+    http:
+      port: 30666
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /app/data
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

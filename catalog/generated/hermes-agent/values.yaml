@@ -1,0 +1,58 @@
+---
+# Hermes-Agent: generated from the TrueNAS apps catalog
+# (community/hermes-agent 1.0.57, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+# Not carried over from TrueNAS (set these yourself if the app needs them):
+#   - TrueNAS sets API_SERVER_ENABLED from a setting that cannot be read; add it if needed.
+#   - TrueNAS sets HERMES_DASHBOARD from a setting that cannot be read; add it if needed.
+#   - TrueNAS sets WEBHOOK_ENABLED from a setting that cannot be read; add it if needed.
+image:
+  repository: nousresearch/hermes-agent
+  tag: v1.0.8@sha256:9e2becbb852d515be0261ae813bffbfc5bd0389446e90e7518f93b4d58be90a0
+args:
+  - gateway
+  - run
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  API_SERVER_HOST: 0.0.0.0
+  API_SERVER_PORT: '30432'
+  A2A_HOST: 0.0.0.0
+  A2A_PORT: '30499'
+  API_SERVER_KEY: ''
+  GATEWAY_ALLOW_ALL_USERS: 'false'
+  HERMES_UID: '568'
+  HERMES_GID: '568'
+service:
+  ports:
+    http:
+      port: 30432
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /opt/data
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL
+    add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETGID
+      - SETUID

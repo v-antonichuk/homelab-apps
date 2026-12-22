@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: clamav
+description: ClamAV is an open source (GPLv2) anti-virus toolkit.
+type: application
+version: 1.4.27
+appVersion: 1.5.5
+home: https://www.clamav.net/
+icon: https://media.sys.truenas.net/apps/clamav/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/clamav
+keywords:
+  - security
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: ClamAV
+  homelab-apps/category: Security
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

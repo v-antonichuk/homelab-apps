@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: smart-home-dashboard
+description: A modern smart home dashboard featuring customizable themes, Fritz!Box call monitor, and
+  Tasmota device management.
+type: application
+version: 1.0.60
+appVersion: 3.26.0
+home: https://github.com/Daddelgreis74/smart-home-dashboard
+icon: https://media.sys.truenas.net/apps/smart-home-dashboard/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/smart-home-dashboard
+keywords:
+  - home-automation
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Smart Home Dashboard
+  homelab-apps/category: Home Automation
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

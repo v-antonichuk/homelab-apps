@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: keeyo
+description: Keeyo is a self-hosted inventory for your hardware security keys - track which key holds
+  which passkey, 2FA registration and TOTP.
+type: application
+version: 1.0.16
+appVersion: 2.1.1
+home: https://ans-ib.github.io/keeyo/
+icon: https://media.sys.truenas.net/apps/keeyo/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/keeyo
+keywords:
+  - security
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Keeyo
+  homelab-apps/category: Security
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

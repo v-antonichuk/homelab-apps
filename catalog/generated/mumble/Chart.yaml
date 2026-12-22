@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: mumble
+description: Mumble is a free, open source, low latency, high quality voice chat application.
+type: application
+version: 1.4.18
+appVersion: v1.6.1001
+home: https://www.mumble.info/
+icon: https://media.sys.truenas.net/apps/mumble/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/mumble
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Mumble
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

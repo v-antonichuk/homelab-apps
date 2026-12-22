@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: factorio
+description: Factorio headless server in a Docker container
+type: application
+version: 1.1.26
+appVersion: stable-2.1.28
+home: https://factorio.com/
+icon: https://media.sys.truenas.net/apps/factorio/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/factorio
+keywords:
+  - games
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Factorio Server
+  homelab-apps/category: Games
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

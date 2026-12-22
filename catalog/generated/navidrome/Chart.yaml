@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: navidrome
+description: Navidrome is a personal streaming service
+type: application
+version: 1.3.27
+appVersion: 0.65.0
+home: https://www.navidrome.org
+icon: https://media.sys.truenas.net/apps/navidrome/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/navidrome
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Navidrome
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

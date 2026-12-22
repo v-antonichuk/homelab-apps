@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: cloudbeaver
+description: CloudBeaver is a Cloud Database Manager.
+type: application
+version: 1.1.39
+appVersion: 26.3.1
+home: https://dbeaver.com/
+icon: https://media.sys.truenas.net/apps/cloudbeaver/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/cloudbeaver
+keywords:
+  - database
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: CloudBeaver
+  homelab-apps/category: Database
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

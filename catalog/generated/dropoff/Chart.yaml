@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: dropoff
+description: Simple self-hosted file sharing with large uploads, plain folders on disk, and expiring links.
+type: application
+version: 1.0.1
+appVersion: 2026.12.2
+home: https://github.com/austinclamon/dropoff
+icon: https://media.sys.truenas.net/apps/dropoff/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/dropoff
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Dropoff
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

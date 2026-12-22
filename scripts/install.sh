@@ -21,5 +21,5 @@ done
 VALUES=(-f "$ROOT/clusters/$CLUSTER/global.yaml")
 [[ -f "$ROOT/clusters/$CLUSTER/$APP.yaml" ]] && VALUES+=(-f "$ROOT/clusters/$CLUSTER/$APP.yaml")
 
-helm dependency build "$CHART" >/dev/null
+"$ROOT/scripts/vendor-common.sh" "$CHART" >/dev/null
 helm upgrade --install "$APP" "$CHART" -n "$NS" "${VALUES[@]}" --wait --timeout 10m

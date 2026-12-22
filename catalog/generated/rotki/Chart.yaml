@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: rotki
+description: Rotki is an open-source portfolio tracker, accounting and analytics tool that keeps your
+  financial data locally.
+type: application
+version: 1.0.15
+appVersion: v1.44.3
+home: https://rotki.com
+icon: https://media.sys.truenas.net/apps/rotki/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/rotki
+keywords:
+  - financial
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Rotki
+  homelab-apps/category: Financial
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

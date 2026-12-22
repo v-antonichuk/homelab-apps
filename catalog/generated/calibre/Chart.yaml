@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: calibre
+description: Calibre is the one stop solution for all your e-book needs.
+type: application
+version: 1.2.39
+appVersion: 9.21.0
+home: https://calibre-ebook.com/
+icon: https://media.sys.truenas.net/apps/calibre/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/calibre
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Calibre
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

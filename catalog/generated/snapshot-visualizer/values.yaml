@@ -1,0 +1,48 @@
+---
+# Snapshot Visualizer: generated from the TrueNAS apps catalog
+# (community/snapshot-visualizer 1.0.4, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+# Not carried over from TrueNAS (set these yourself if the app needs them):
+#   - TrueNAS sets TRUENAS_VERIFY_TLS from a setting that cannot be read; add it if needed.
+#   - TrueNAS sets SNAPVIZ_TLS from a setting that cannot be read; add it if needed.
+#   - TrueNAS sets SNAPVIZ_CACHE_SECONDS from a setting that cannot be read; add it if needed.
+#   - TrueNAS sets SNAPVIZ_ALLOW_DELETE from a setting that cannot be read; add it if needed.
+image:
+  repository: ghcr.io/synecho/truenas-snapshot-visualizer
+  tag: 1.5.0@sha256:193b473fa87fbe38c978cfcfcd9afb75fca4da2e98df6a6c8dd51c7945df3bf9
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  SNAPVIZ_PORT: '30550'
+  SNAPVIZ_DATA_DIR: /data
+  SNAPVIZ_SOURCE: truenas
+  TRUENAS_HOST: host.docker.internal:443
+  TRUENAS_API_KEY: ''
+  SNAPVIZ_ALLOW_IMPORT: 'true'
+service:
+  ports:
+    http:
+      port: 30550
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /data
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

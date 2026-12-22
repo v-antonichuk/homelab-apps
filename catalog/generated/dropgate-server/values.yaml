@@ -1,0 +1,41 @@
+---
+# Dropgate Server: generated from the TrueNAS apps catalog
+# (community/dropgate-server 1.0.16, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: willtda/dropgate-server
+  tag: 3.0.13@sha256:43698790fe341ea3fb0094bbdca701ecdf875a9c4b9c92b67f86c34c887c132b
+command:
+  - node
+  - server.js
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  SERVER_PORT: '32443'
+  SERVER_NAME: Dropgate Server
+  ENABLE_WEB_UI: 'true'
+  ENABLE_UPLOAD: 'false'
+  ENABLE_P2P: 'true'
+service:
+  ports:
+    http:
+      port: 32443
+ingress:
+  enabled: false
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

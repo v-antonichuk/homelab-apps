@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: ihasmail
+description: Immutable webmail for Stalwart Mail Server. Mail, calendars, contacts, files and filters
+  in one app, talking only JMAP, with no database and nothing of its own to back up.
+type: application
+version: 1.0.19
+appVersion: 2026.12.3-g852306b
+home: https://ihasmail.org
+icon: https://media.sys.truenas.net/apps/ihasmail/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/ihasmail
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: ihasmail (Deprecated)
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

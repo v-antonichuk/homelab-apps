@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: gameyfin
+description: Gameyfin will turn your disorganized collection of video games into a beautiful, easy-to-navigate
+  library that you can access from any device with a web browser.
+type: application
+version: 1.0.20
+appVersion: 2.8.2
+home: https://gameyfin.org/
+icon: https://media.sys.truenas.net/apps/gameyfin/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/gameyfin
+keywords:
+  - games
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Gameyfin
+  homelab-apps/category: Games
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

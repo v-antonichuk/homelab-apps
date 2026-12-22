@@ -1,0 +1,24 @@
+---
+apiVersion: v2
+name: romarr
+description: ROMarr is the *arr for games. Request a title and it searches your indexers through Prowlarr,
+  sends the best release to qBittorrent, SABnzbd or NZBGet, verifies what arrived and files it into RomM,
+  Gaseous, Retrom or a plain folder tree for emulator frontends.
+type: application
+version: 1.0.17
+appVersion: 1.30.2
+home: https://romarr.app
+icon: https://media.sys.truenas.net/apps/romarr/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/romarr
+keywords:
+  - games
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: ROMarr
+  homelab-apps/category: Games
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

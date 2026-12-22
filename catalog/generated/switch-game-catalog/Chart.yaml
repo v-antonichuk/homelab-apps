@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: switch-game-catalog
+description: A lightweight, fast self-hosted NSW game library manager and catalog with automatic metadata
+  parsing, multi-language support, and modern web dashboard.
+type: application
+version: 1.0.19
+appVersion: 2.0.7
+home: https://github.com/Daddelgreis74/switch-game-catalog
+icon: https://media.sys.truenas.net/apps/switch-game-catalog/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/switch-game-catalog
+keywords:
+  - games
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: NSW Game Catalog
+  homelab-apps/category: Games
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

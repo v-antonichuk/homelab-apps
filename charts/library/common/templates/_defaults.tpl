@@ -17,6 +17,8 @@ image:
 # Inject PUID/PGID/TZ (LinuxServer.io convention). Otherwise only TZ.
 linuxserver: false
 env: {}
+# Replaces the image ENTRYPOINT; args replaces CMD.
+command: []
 args: []
 service:
   type: ClusterIP

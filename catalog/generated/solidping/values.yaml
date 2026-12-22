@@ -1,0 +1,41 @@
+---
+# SolidPing: generated from the TrueNAS apps catalog
+# (community/solidping 1.0.45, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/fclairamb/solidping
+  tag: 0.75.0@sha256:cc7c3ea8fc7418911d982ac9143033de6e57d7632190c73943c8ab7f43d03a0d
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  SP_SERVER_LISTEN: :30001
+  SP_DB_TYPE: sqlite
+  SP_DB_DIR: /data
+  SP_FILESTORAGE_LOCAL_ROOT: /data/files
+service:
+  ports:
+    http:
+      port: 30001
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /data
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

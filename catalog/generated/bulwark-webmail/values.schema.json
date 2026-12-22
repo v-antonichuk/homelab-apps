@@ -1,0 +1,320 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "x-ui": {
+    "groups": [
+      "General",
+      "Network",
+      "Storage",
+      "Environment",
+      "Resources"
+    ]
+  },
+  "properties": {
+    "global": {
+      "type": "object",
+      "title": "Cluster settings",
+      "x-ui": {
+        "group": "General"
+      },
+      "properties": {
+        "domain": {
+          "type": "string",
+          "title": "Domain",
+          "description": "Apps are served at <release>.<domain>."
+        },
+        "timezone": {
+          "type": "string",
+          "title": "Timezone",
+          "x-ui": {
+            "widget": "timezone"
+          }
+        },
+        "puid": {
+          "type": "integer",
+          "minimum": 0,
+          "title": "User ID (PUID)"
+        },
+        "pgid": {
+          "type": "integer",
+          "minimum": 0,
+          "title": "Group ID (PGID)"
+        },
+        "storageClass": {
+          "type": "string",
+          "title": "Default storage class",
+          "x-ui": {
+            "widget": "storage-class"
+          }
+        }
+      }
+    },
+    "image": {
+      "type": "object",
+      "title": "Container image",
+      "x-ui": {
+        "group": "General",
+        "advanced": true
+      },
+      "properties": {
+        "repository": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tag": {
+          "type": [
+            "string",
+            "number"
+          ]
+        },
+        "pullPolicy": {
+          "type": "string",
+          "enum": [
+            "IfNotPresent",
+            "Always",
+            "Never"
+          ]
+        }
+      }
+    },
+    "linuxserver": {
+      "type": "boolean",
+      "title": "LinuxServer.io image (inject PUID/PGID)",
+      "x-ui": {
+        "advanced": true
+      }
+    },
+    "env": {
+      "type": "object",
+      "title": "Environment variables",
+      "x-ui": {
+        "group": "Environment",
+        "widget": "key-value"
+      },
+      "additionalProperties": {
+        "type": [
+          "string",
+          "number",
+          "boolean"
+        ]
+      }
+    },
+    "command": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "x-ui": {
+        "advanced": true
+      }
+    },
+    "args": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "x-ui": {
+        "advanced": true
+      }
+    },
+    "service": {
+      "type": "object",
+      "title": "Ports",
+      "x-ui": {
+        "group": "Network"
+      },
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "ClusterIP",
+            "LoadBalancer",
+            "NodePort"
+          ]
+        },
+        "annotations": {
+          "type": "object"
+        },
+        "ports": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "port"
+            ],
+            "properties": {
+              "port": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 65535
+              },
+              "targetPort": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 65535
+              },
+              "protocol": {
+                "type": "string",
+                "enum": [
+                  "TCP",
+                  "UDP"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "ingress": {
+      "type": "object",
+      "title": "Web access",
+      "x-ui": {
+        "group": "Network"
+      },
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "title": "Publish at https://<host>"
+        },
+        "host": {
+          "type": "string",
+          "title": "Host name",
+          "description": "Empty = <release>.<domain>."
+        },
+        "className": {
+          "type": "string",
+          "x-ui": {
+            "advanced": true
+          }
+        },
+        "port": {
+          "type": "string",
+          "x-ui": {
+            "advanced": true
+          }
+        },
+        "annotations": {
+          "type": "object",
+          "x-ui": {
+            "advanced": true
+          }
+        }
+      }
+    },
+    "persistence": {
+      "type": "object",
+      "title": "Volumes",
+      "x-ui": {
+        "group": "Storage",
+        "widget": "volumes"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "pvc",
+              "existingClaim",
+              "hostPath",
+              "emptyDir"
+            ]
+          },
+          "mountPath": {
+            "type": "string",
+            "pattern": "^/"
+          },
+          "subPath": {
+            "type": "string"
+          },
+          "readOnly": {
+            "type": "boolean"
+          },
+          "size": {
+            "type": "string",
+            "pattern": "^[0-9]+(\\.[0-9]+)?(Mi|Gi|Ti)$"
+          },
+          "storageClass": {
+            "type": "string",
+            "x-ui": {
+              "widget": "storage-class"
+            }
+          },
+          "accessMode": {
+            "type": "string",
+            "enum": [
+              "ReadWriteOnce",
+              "ReadWriteMany",
+              "ReadOnlyMany"
+            ]
+          },
+          "existingClaim": {
+            "type": "string",
+            "x-ui": {
+              "widget": "pvc"
+            }
+          },
+          "hostPath": {
+            "type": "string",
+            "pattern": "^/"
+          },
+          "hostPathType": {
+            "type": "string"
+          },
+          "retain": {
+            "type": "boolean",
+            "title": "Keep data on uninstall"
+          }
+        }
+      }
+    },
+    "probes": {
+      "type": "object",
+      "x-ui": {
+        "advanced": true
+      }
+    },
+    "resources": {
+      "type": "object",
+      "title": "CPU / memory",
+      "x-ui": {
+        "group": "Resources",
+        "widget": "resources"
+      }
+    },
+    "podSecurityContext": {
+      "type": "object",
+      "x-ui": {
+        "advanced": true
+      }
+    },
+    "securityContext": {
+      "type": "object",
+      "x-ui": {
+        "advanced": true
+      }
+    },
+    "initContainers": {
+      "type": "array",
+      "x-ui": {
+        "advanced": true
+      }
+    },
+    "nodeSelector": {
+      "type": "object",
+      "x-ui": {
+        "advanced": true
+      }
+    },
+    "tolerations": {
+      "type": "array",
+      "x-ui": {
+        "advanced": true
+      }
+    }
+  },
+  "title": "bulwark-webmail"
+}

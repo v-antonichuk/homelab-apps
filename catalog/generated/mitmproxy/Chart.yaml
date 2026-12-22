@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: mitmproxy
+description: mitmproxy is your swiss-army knife for debugging, testing, privacy measurements, and penetration
+  testing.
+type: application
+version: 1.1.20
+appVersion: 12.3.2
+home: https://mitmproxy.org
+icon: https://media.sys.truenas.net/apps/mitmproxy/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/mitmproxy
+keywords:
+  - networking
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: mitmproxy
+  homelab-apps/category: Networking
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

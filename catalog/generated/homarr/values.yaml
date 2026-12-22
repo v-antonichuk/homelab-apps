@@ -1,0 +1,45 @@
+---
+# Homarr: generated from the TrueNAS apps catalog
+# (community/homarr 2.2.68, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/homarr-labs/homarr
+  tag: v2.17.1@sha256:b0b3ce2b5c025331b78c899938eefc56e073bfe973cb387a0d44957cf60ef33a
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  SECRET_ENCRYPTION_KEY: ''
+  DB_DRIVER: better-sqlite3
+  DB_DIALECT: sqlite
+  DB_URL: /appdata/db/db.sqlite
+service:
+  ports:
+    http:
+      port: 7575
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /appdata
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+securityContext:
+  capabilities:
+    drop:
+      - ALL
+    add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETGID
+      - SETUID

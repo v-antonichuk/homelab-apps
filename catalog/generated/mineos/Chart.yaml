@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: mineos
+description: MineOS is a server front-end to ease managing Minecraft administrative tasks.
+type: application
+version: 1.3.14
+appVersion: latest
+home: https://github.com/hexparrot/mineos-node
+icon: https://media.sys.truenas.net/apps/mineos/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/mineos
+keywords:
+  - games
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: MineOS
+  homelab-apps/category: Games
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

@@ -1,0 +1,41 @@
+---
+# MediaMan: generated from the TrueNAS apps catalog
+# (community/mediaman 1.0.11, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/mjwaters1985/mediaman
+  tag: 1.12.0@sha256:4f13a4667548ab52bdc0a7a21c2977844854344b1df79834c5242265d4f0716f
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  MEDIAMAN_PORT: '30579'
+service:
+  ports:
+    http:
+      port: 30579
+ingress:
+  enabled: false
+persistence:
+  config:
+    mountPath: /config
+    size: 5Gi
+  media:
+    mountPath: /media
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

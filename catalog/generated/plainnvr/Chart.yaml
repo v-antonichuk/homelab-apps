@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: plainnvr
+description: Lightweight self-hosted network video recorder for RTSP cameras.
+type: application
+version: 1.0.19
+appVersion: 0.1.10
+home: https://plainnvr.com
+icon: https://media.sys.truenas.net/apps/plainnvr/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/plainnvr
+keywords:
+  - security
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: PlainNVR
+  homelab-apps/category: Security
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

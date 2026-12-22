@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: kinoshelf
+description: Kinoshelf identifies the movies and series already on your disks, renames them for Plex,
+  Jellyfin or Kodi and writes their metadata (NFO files and artwork).
+type: application
+version: 1.0.10
+appVersion: 1.3.0
+home: https://github.com/DjLeChuck/kinoshelf
+icon: https://media.sys.truenas.net/apps/kinoshelf/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/kinoshelf
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Kinoshelf
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

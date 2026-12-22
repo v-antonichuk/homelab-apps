@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: sickgear
+description: SickGear has proven the most reliable stable TV fork of the great Sick-Beard to fully automate
+  TV enjoyment with innovation.
+type: application
+version: 1.1.20
+appVersion: latest
+home: https://github.com/SickGear/SickGear
+icon: https://media.sys.truenas.net/apps/sickgear/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/sickgear
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: SickGear
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

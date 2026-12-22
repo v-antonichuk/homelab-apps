@@ -1,0 +1,24 @@
+---
+apiVersion: v2
+name: nexbooks
+description: Your e-books and audiobooks on your own server. Read and listen in the browser, with one
+  book holding all its editions, a shelf for each genre, pages for authors, and fetching through your
+  own indexers.
+type: application
+version: 1.0.7
+appVersion: 0.3.1
+home: https://github.com/DerKezorm/nexbooks
+icon: https://media.sys.truenas.net/apps/nexbooks/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/nexbooks
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: nexbooks
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

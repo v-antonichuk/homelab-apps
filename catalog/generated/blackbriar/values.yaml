@@ -1,0 +1,39 @@
+---
+# Blackbriar: generated from the TrueNAS apps catalog
+# (community/blackbriar 1.0.8, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/deraachener/blackbriar
+  tag: 1.9.0@sha256:bada65e650f0f05dadb5f19f87c10a0465777dd109931824db2b2a6d0c6c1aaa
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  PORT: '30531'
+  DATA_DIR: /data
+service:
+  ports:
+    http:
+      port: 30531
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /data
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

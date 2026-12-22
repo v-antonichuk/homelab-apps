@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: donetick
+description: Donetick is a self-hosted to-do list and habit tracker.
+type: application
+version: 1.1.27
+appVersion: v0.1.91
+home: https://github.com/donetick/donetick
+icon: https://media.sys.truenas.net/apps/donetick/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/donetick
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Donetick
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

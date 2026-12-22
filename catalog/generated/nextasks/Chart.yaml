@@ -1,0 +1,24 @@
+---
+apiVersion: v2
+name: nextasks
+description: Tasks for families and small groups on your own server. Spaces with members and lists, due
+  dates and repeats, tasks assigned to several people, reports by mail and notifications to the browser
+  and the iPhone app.
+type: application
+version: 1.0.20
+appVersion: 0.18.2
+home: https://github.com/DerKezorm/nextasks
+icon: https://media.sys.truenas.net/apps/nextasks/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/nextasks
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: nextasks
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

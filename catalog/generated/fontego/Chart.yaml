@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: fontego
+description: Fontego hosts shared folders (workspaces) with history and permissions, so people and their
+  AI agents on different machines work on the same files and talk to each other.
+type: application
+version: 1.0.1
+appVersion: 0.4.0
+home: https://fontego.ai
+icon: https://media.sys.truenas.net/apps/fontego/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/fontego
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Fontego
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: remux
+description: Remux is a self-hosted media server with a Jellyfin-compatible API that brings Stremio add-ons,
+  local files, and WebDAV sources together under one roof.
+type: application
+version: 1.0.37
+appVersion: 0.45.0
+home: https://github.com/lostb1t/remux
+icon: https://media.sys.truenas.net/apps/remux/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/remux
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Remux
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

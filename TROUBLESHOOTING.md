@@ -3,7 +3,7 @@
 ## Problem: chart changes to `common` have no effect
 **Symptom**: edits in `charts/library/common/` don't show up in `helm template` output.
 **Cause**: each app bundles a packaged copy of the library in `charts/apps/<app>/charts/`.
-**Fix**: `helm dependency build charts/apps/<app>` (`scripts/install.sh` and `scripts/lint.sh` do this).
+**Fix**: `scripts/vendor-common.sh charts/apps/<app>` (`scripts/install.sh`, `scripts/lint.sh` and the release do this).
 
 ## Problem: SABnzbd shows "Access denied - Hostname verification failed"
 **Symptom**: the web UI refuses `https://sabnzbd.<domain>`.
@@ -61,3 +61,15 @@ an apply means "remove".
 2. Portainer → Helm → upgrade `<app>` (same chart, version and values).
 3. Remove the `manager: helm` entries: `kubectl -n media get <obj> --show-managed-fields -o json`, then
    `kubectl -n media patch <obj> --type=json -p '[{"op":"remove","path":"/metadata/managedFields/<index>"}]'`.
+
+## Problem: a generated TrueNAS app starts but doesn't work
+**Symptom**: the pod runs, but the app errors out, asks for missing settings, or can't write its files.
+**Cause**: generated charts are unverified; settings TrueNAS fills from user input aren't carried over, and
+they run as TrueNAS's `568:568` with 5Gi volumes.
+**Fix**: read the comments at the top of `catalog/generated/<app>/values.yaml`; set env, `podSecurityContext`
+or `persistence.<name>.size` in `clusters/<cluster>/<app>.yaml`, then reinstall.
+
+## Problem: kubeconform "checksum/values: got number, want null or string"
+**Symptom**: lint fails for one chart after a values change.
+**Cause**: `common` < 0.2.0 left the hash unquoted; some hashes parse as numbers.
+**Fix**: `common` 0.2.0 quotes it; rebuild the chart's `charts/` with `scripts/vendor-common.sh`.

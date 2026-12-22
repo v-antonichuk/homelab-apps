@@ -1,0 +1,46 @@
+---
+# Storyteller: generated from the TrueNAS apps catalog
+# (community/storyteller 1.0.23, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: registry.gitlab.com/storyteller-platform/storyteller
+  tag: web-v2.14.28@sha256:664bede324528b619bfe2439084ec7965ee317468f845dfdd5ee020a583eab0f
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  PORT: '8001'
+  STORYTELLER_DATA_DIR: /data
+  STORYTELLER_DB_DIR: /data
+  STORYTELLER_DB_FILENAME: storyteller.db
+  STORYTELLER_SECRET_KEY: ''
+service:
+  ports:
+    http:
+      port: 8001
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /data
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+securityContext:
+  capabilities:
+    drop:
+      - ALL
+    add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETGID
+      - SETUID

@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: pellu-home
+description: Pellu Home Server shares the videos (and their subtitles) in the folders you choose with
+  the Pellu apps on your phones, tablets and TV at home, as they are, without transcoding.
+type: application
+version: 1.0.7
+appVersion: 1.9.1
+home: https://pellu.co/home-server/linux
+icon: https://media.sys.truenas.net/apps/pellu-home/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/pellu-home
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Pellu Home Server
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: certkeeper
+description: Issues Let's Encrypt certificates through Cloudflare DNS validation and installs them on
+  your hosts and appliances over SSH, renewing and redeploying them automatically.
+type: application
+version: 1.0.1
+appVersion: 1.0.1
+home: https://github.com/MJWaters1985/CertKeeper
+icon: https://media.sys.truenas.net/apps/certkeeper/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/certkeeper
+keywords:
+  - security
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: CertKeeper
+  homelab-apps/category: Security
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

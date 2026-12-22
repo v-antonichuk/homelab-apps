@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: metube
+description: MeTube is a web GUI for youtube-dl (using the yt-dlp fork) with playlist support.
+type: application
+version: 1.4.88
+appVersion: 2026.12.17
+home: https://github.com/alexta69/metube
+icon: https://media.sys.truenas.net/apps/metube/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/metube
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: MeTube
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

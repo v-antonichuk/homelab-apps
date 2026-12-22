@@ -1,0 +1,24 @@
+---
+apiVersion: v2
+name: sportarr
+description: Sportarr is a sports PVR for Usenet and BitTorrent users. It monitors sports leagues, searches
+  indexers for event releases, sends them to a download client, and renames and organizes recordings into
+  a sports media library.
+type: application
+version: 1.0.27
+appVersion: 4.1.16.1126
+home: https://github.com/Sportarr/Sportarr
+icon: https://media.sys.truenas.net/apps/sportarr/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/sportarr
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Sportarr
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

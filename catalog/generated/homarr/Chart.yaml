@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: homarr
+description: Homarr a modern and easy to use dashboard. 14+ integrations. 10K+ icons built in. Authentication
+  out of the box. No YAML, drag and drop configuration.
+type: application
+version: 2.2.68
+appVersion: v2.17.1
+home: https://homarr.dev/
+icon: https://media.sys.truenas.net/apps/homarr/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/homarr
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Homarr
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

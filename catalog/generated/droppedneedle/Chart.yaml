@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: droppedneedle
+description: A self-hosted music request, library and streaming app with Subsonic and Jellyfin APIs.
+type: application
+version: 1.0.2
+appVersion: v3.5.0
+home: https://droppedneedle.com
+icon: https://media.sys.truenas.net/apps/droppedneedle/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/droppedneedle
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: DroppedNeedle
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

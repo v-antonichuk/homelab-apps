@@ -1,0 +1,24 @@
+---
+apiVersion: v2
+name: iceberg-catalog-ui
+description: Multi-user web UI for the Apache Iceberg catalog of MinIO AIStor Tables. Browse and manage
+  warehouses, namespaces, tables, views, snapshots and column statistics, and describe data with Apache
+  Ossie semantic models.
+type: application
+version: 1.0.4
+appVersion: 0.5.0
+home: https://github.com/arturborycki/aistore-ui
+icon: https://media.sys.truenas.net/apps/iceberg-catalog-ui/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/iceberg-catalog-ui
+keywords:
+  - storage
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Iceberg Catalog UI
+  homelab-apps/category: Storage
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: ovumcy
+description: Ovumcy is a self-hosted menstrual cycle tracker. Your cycle data stays on your own server.
+type: application
+version: 1.0.8
+appVersion: v3.0.1
+home: https://github.com/ovumcy/ovumcy-web
+icon: https://media.sys.truenas.net/apps/ovumcy/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/ovumcy
+keywords:
+  - health
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Ovumcy
+  homelab-apps/category: Health
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

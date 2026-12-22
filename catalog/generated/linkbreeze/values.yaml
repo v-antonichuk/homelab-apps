@@ -1,0 +1,42 @@
+---
+# LinkBreeze: generated from the TrueNAS apps catalog
+# (community/linkbreeze 1.0.7, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+# Not carried over from TrueNAS (set these yourself if the app needs them):
+#   - A storage mount (/app/.next/cache) could not be read; add it if needed.
+image:
+  repository: omnirise/linkbreeze
+  tag: v1.6.5@sha256:75d7f7112386b0020dc531b7d78f14b20790b81ef66759fb817d482033f8574a
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  HOSTNAME: 0.0.0.0
+  PORT: '30608'
+  DATABASE_PATH: /app/data/linkbreeze.db
+service:
+  ports:
+    http:
+      port: 30608
+ingress:
+  enabled: false
+persistence:
+  config:
+    mountPath: /app/data
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

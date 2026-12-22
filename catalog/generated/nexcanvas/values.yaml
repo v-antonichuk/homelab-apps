@@ -1,0 +1,39 @@
+---
+# nexcanvas: generated from the TrueNAS apps catalog
+# (community/nexcanvas 1.0.22, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/derkezorm/nexcanvas
+  tag: 0.16.2@sha256:b55ff5aa8e0226e761a90e9118383e3eba8c0d7e318dab79924b06d79672e35c
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  NEXCANVAS_SECRET_KEY: ''
+  NEXCANVAS_PORT: '30518'
+service:
+  ports:
+    http:
+      port: 30518
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /data
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

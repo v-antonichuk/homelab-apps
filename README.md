@@ -5,8 +5,9 @@ Unraid Community Apps and TrueNAS Apps, built on plain Helm.
 
 - **Curated apps** (`charts/apps/`) are hand-tuned and tested: the *arr media stack, Jellyfin,
   download clients.
-- **Generated apps** (`catalog/generated/`, coming next) are converted automatically from the
-  Unraid community feed and marked *unverified* until reviewed.
+- **Generated apps** (`catalog/generated/`) are converted automatically from the
+  [TrueNAS apps catalog](https://github.com/truenas/apps) and marked *unverified* until reviewed. The
+  full list, including apps that cannot run here and why: [docs/catalog/truenas.md](docs/catalog/truenas.md).
 - **App Store UI** (`ui/`, planned) lists every chart with its icon and description and installs
   it through a form built from the chart's `values.schema.json`.
 
@@ -18,7 +19,9 @@ charts/apps/<app>/         Chart.yaml (catalog metadata) + values.yaml (app defa
 clusters/<cluster>/        per-cluster settings: domain, timezone, storage class, overrides
 tools/schema/              base values schema (the contract the App Store renders)
 tools/sync.py              regenerates each chart's schema and template from the base
-scripts/                   install and lint helpers
+tools/truenas/             TrueNAS catalog -> catalog/generated/<app> charts + docs/catalog/truenas.md
+catalog/generated/<app>/   generated charts (do not edit; regenerate)
+scripts/                   install, lint and vendor-common helpers
 ```
 
 Every app chart is small: it declares its image, ports, volumes and probes, and the `common`
@@ -98,6 +101,22 @@ set a username and password in the app first (port-forward:
 
 Jellyfin and Seerr give admin rights to whoever completes their setup wizard first: finish it
 right after installing.
+
+## TrueNAS apps (generated)
+
+[docs/catalog/truenas.md](docs/catalog/truenas.md) lists every TrueNAS app with whether it can be
+deployed here. Generated ones install like any other chart, e.g. `scripts/install.sh it-tools tools`
+or from Portainer → Helm. They start with ingress off and use TrueNAS defaults (run as `568:568`,
+5Gi volumes); check the comments at the top of the chart's `values.yaml` for settings to fill in, and
+put overrides in `clusters/<cluster>/<app>.yaml`.
+
+Regenerate from the current catalog:
+
+```bash
+tools/truenas/fetch.sh /tmp/truenas-apps
+python3 -P tools/truenas/generate.py /tmp/truenas-apps
+python3 tools/sync.py && scripts/lint.sh
+```
 
 ## Adding an app
 

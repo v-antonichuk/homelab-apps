@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: keibidrop
+description: Open the folders on this NAS from your computer as if they were local, over an end-to-end
+  encrypted peer-to-peer connection. Only the parts of a file that you read cross the network.
+type: application
+version: 1.0.3
+appVersion: 0.5.1
+home: https://keibidrop.com
+icon: https://media.sys.truenas.net/apps/keibidrop/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/keibidrop
+keywords:
+  - storage
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: KEIBIDROP
+  homelab-apps/category: Storage
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

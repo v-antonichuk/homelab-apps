@@ -32,6 +32,7 @@
       "x-ui": {"group": "Environment", "widget": "key-value"},
       "additionalProperties": {"type": ["string", "number", "boolean"]}
     },
+    "command": {"type": "array", "items": {"type": "string"}, "x-ui": {"advanced": true}},
     "args": {"type": "array", "items": {"type": "string"}, "x-ui": {"advanced": true}},
     "service": {
       "type": "object",

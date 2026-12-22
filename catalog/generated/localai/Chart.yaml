@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: localai
+description: The free, Open Source alternative to OpenAI, Claude and others. Self-hosted and local-first.
+type: application
+version: 1.1.54
+appVersion: v5.3.0
+home: https://localai.io/
+icon: https://media.sys.truenas.net/apps/localai/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/localai
+keywords:
+  - ai
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: LocalAI
+  homelab-apps/category: Ai
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

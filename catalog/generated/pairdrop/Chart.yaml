@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: pairdrop
+description: Transfer Files Cross-Platform. No Setup, No Signup.
+type: application
+version: 1.1.17
+appVersion: v1.11.3
+home: https://pairdrop.net/
+icon: https://media.sys.truenas.net/apps/pairdrop/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/pairdrop
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: PairDrop
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

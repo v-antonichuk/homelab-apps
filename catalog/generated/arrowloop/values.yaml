@@ -1,0 +1,41 @@
+---
+# ArrowLoop: generated from the TrueNAS apps catalog
+# (community/arrowloop 1.0.6, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/junkerderprovinz/arrowloop
+  tag: 3.4.0@sha256:035ec9159f68b9c6641e734936c58ca2413cb8033e94b19069bb0f7c6192f142
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  ARROWLOOP_ADDR: 0.0.0.0:30659
+service:
+  ports:
+    http:
+      port: 30659
+ingress:
+  enabled: false
+persistence:
+  config:
+    mountPath: /config
+    size: 5Gi
+  data:
+    mountPath: /data
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

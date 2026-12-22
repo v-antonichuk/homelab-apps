@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: facet
+description: Facet is a self-hosted personal website and portfolio builder. Keep one profile and publish
+  different pages from it for the public, recruiters or clients.
+type: application
+version: 1.0.0
+appVersion: 3.9.0
+home: https://github.com/jesposito/Facet
+icon: https://media.sys.truenas.net/apps/facet/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/facet
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Facet
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

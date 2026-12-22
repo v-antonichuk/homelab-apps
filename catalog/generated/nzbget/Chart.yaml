@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: nzbget
+description: NZBGet is a binary downloader, which downloads files from Usenet based-on information given
+  in nzb files.
+type: application
+version: 1.1.18
+appVersion: v26.3
+home: https://nzbget.com/
+icon: https://media.sys.truenas.net/apps/nzbget/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/nzbget
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: NZBGet
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

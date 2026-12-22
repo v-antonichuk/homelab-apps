@@ -1,0 +1,42 @@
+---
+# Recyclarr: generated from the TrueNAS apps catalog
+# (community/recyclarr 1.3.35, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/recyclarr/recyclarr
+  tag: 9.2.0@sha256:943f593c32a28ef808a29e376adee475ec3fd17bfa85289285e3c5c18a4a1d9b
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  RECYCLARR_CONFIG_DIR: /config
+  ASPNETCORE_URLS: http://0.0.0.0:30636
+  RECYCLARR_SERVER_URL: http://127.0.0.1:30636
+  ASPNETCORE_MANAGEMENTPORT: '30103'
+  RECYCLARR_API_KEY: ''
+service:
+  ports:
+    http:
+      port: 30636
+ingress:
+  enabled: false
+persistence:
+  config:
+    mountPath: /config
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

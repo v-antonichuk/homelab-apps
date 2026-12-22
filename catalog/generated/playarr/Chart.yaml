@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: playarr
+description: Media dashboard that brings Plex, Sonarr, Radarr, TMDB and your download clients together,
+  with an in-browser player and synchronized watch parties.
+type: application
+version: 1.0.3
+appVersion: 2.4.1
+home: https://github.com/Drew-Chase/playarr
+icon: https://media.sys.truenas.net/apps/playarr/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/playarr
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Playarr
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

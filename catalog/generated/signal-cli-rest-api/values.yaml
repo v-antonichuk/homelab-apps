@@ -1,0 +1,43 @@
+---
+# Signal CLI REST API: generated from the TrueNAS apps catalog
+# (community/signal-cli-rest-api 1.1.22, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: bbernhard/signal-cli-rest-api
+  tag: 0.102@sha256:6b35b3527459aec9c459398de33f4f229239b3f17b0989d4bceb5191ad71fca9
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  SIGNAL_CLI_CONFIG_DIR: /config
+  MODE: native
+  PORT: '30295'
+service:
+  ports:
+    http:
+      port: 30295
+ingress:
+  enabled: false
+persistence:
+  run:
+    type: emptyDir
+    mountPath: /run
+  config:
+    mountPath: /config
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

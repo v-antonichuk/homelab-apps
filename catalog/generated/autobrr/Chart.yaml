@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: autobrr
+description: Autobrr is the modern download automation tool for torrents and usenet.
+type: application
+version: 1.4.42
+appVersion: v1.94.0
+home: https://github.com/autobrr/autobrr
+icon: https://media.sys.truenas.net/apps/autobrr/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/autobrr
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Autobrr
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

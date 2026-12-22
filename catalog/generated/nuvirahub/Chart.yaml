@@ -1,0 +1,24 @@
+---
+apiVersion: v2
+name: nuvirahub
+description: Your own server for NuviraHub, the open source remote desktop and remote support app for
+  Windows, macOS and Linux. It handles signalling, the relay for devices that cannot connect directly,
+  and the signed updates of the apps.
+type: application
+version: 1.0.13
+appVersion: 0.99.19
+home: https://nuvirahub.dev
+icon: https://media.sys.truenas.net/apps/nuvirahub/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/nuvirahub
+keywords:
+  - networking
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: NuviraHub
+  homelab-apps/category: Networking
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

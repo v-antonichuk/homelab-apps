@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: immich-kiosk
+description: Highly configurable slideshows for displaying Immich assets on browsers and devices.
+type: application
+version: 1.0.42
+appVersion: 0.48.1
+home: https://immichkiosk.app/
+icon: https://media.sys.truenas.net/apps/immich-kiosk/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/immich-kiosk
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Immich Kiosk
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

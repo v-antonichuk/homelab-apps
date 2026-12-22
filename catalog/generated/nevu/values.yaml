@@ -1,0 +1,44 @@
+---
+# Nevu: generated from the TrueNAS apps catalog
+# (community/nevu 1.1.18, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ipmake/nevu
+  tag: 1.4.3@sha256:bf57212636e30a60934fcf96b0a855fddebe05cf918178932edf41d2db344140
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  PORT: '30267'
+  LISTEN_PORT: '30267'
+  PLEX_SERVER: ''
+  DISABLE_TLS_VERIFY: 'false'
+  DISABLE_NEVU_SYNC: 'false'
+  DISABLE_REQUEST_LOGGING: 'false'
+  DISABLE_GLOBAL_REVIEWS: 'false'
+service:
+  ports:
+    http:
+      port: 44201
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /data
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

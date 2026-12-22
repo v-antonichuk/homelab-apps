@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: plaintext
+description: An end-to-end encrypted password manager server that only ever holds ciphertext.
+type: application
+version: 1.0.3
+appVersion: 0.1.12
+home: https://getplaintext.org
+icon: https://media.sys.truenas.net/apps/plaintext/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/plaintext
+keywords:
+  - security
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Plaintext
+  homelab-apps/category: Security
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

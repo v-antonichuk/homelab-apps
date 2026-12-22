@@ -1,0 +1,24 @@
+---
+apiVersion: v2
+name: stdapi-ai
+description: 'OpenAI and Anthropic compatible API gateway for Amazon Bedrock, in your own AWS account.
+  Not just chat: images, speech, embeddings, rerank and batch. Also fronts Amazon Polly, Transcribe and
+  Comprehend.'
+type: application
+version: 1.0.32
+appVersion: 1.20.2
+home: https://stdapi.ai
+icon: https://media.sys.truenas.net/apps/stdapi-ai/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/stdapi-ai
+keywords:
+  - ai
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: stdapi.ai
+  homelab-apps/category: Ai
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

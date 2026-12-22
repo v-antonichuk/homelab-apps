@@ -1,0 +1,32 @@
+---
+# CloudBeaver: generated from the TrueNAS apps catalog
+# (community/cloudbeaver 1.1.39, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: dbeaver/cloudbeaver
+  tag: 26.3.1@sha256:d4d5e3c34fe7760625ee8f6915ba74eb0503011bcc915a828b7e6f4a41505e57
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  CLOUDBEAVER_WEB_SERVER_PORT: '30225'
+service:
+  ports:
+    http:
+      port: 30225
+ingress:
+  enabled: false
+persistence:
+  config:
+    mountPath: /opt/cloudbeaver/workspace
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 8978
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 8978
+  runAsGroup: 8978
+securityContext:
+  capabilities:
+    drop:
+      - ALL

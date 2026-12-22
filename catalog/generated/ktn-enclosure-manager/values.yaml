@@ -1,0 +1,43 @@
+---
+# KTN Enclosure Manager: generated from the TrueNAS apps catalog
+# (community/ktn-enclosure-manager 1.0.5, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+# Not carried over from TrueNAS (set these yourself if the app needs them):
+#   - TrueNAS sets KTN_ENCLOSURE_ALLOWLIST from a setting that cannot be read; add it if needed.
+image:
+  repository: ghcr.io/mechanicalcoderx/ktn-enclosure-manager
+  tag: 1.6.5@sha256:cb36bb416afa1ea470c93d932c391afade2f2e952142109b066500a0c29a0b7f
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  KTN_DATA_DIR: /data
+  KTN_PORT: '30598'
+  KTN_SYSFS_ROOT: /sys
+  KTN_IDENT_HELPER_SOCKET: /run/ktn/ident.sock
+  KTN_AUTH_REQUIRED: 'true'
+  KTN_ALLOW_ANONYMOUS_IDENT: 'false'
+service:
+  ports:
+    http:
+      port: 30598
+ingress:
+  enabled: false
+persistence:
+  run-ktn:
+    type: emptyDir
+    mountPath: /run/ktn
+  data:
+    mountPath: /data
+    size: 5Gi
+podSecurityContext:
+  runAsUser: 0
+  runAsGroup: 0
+securityContext:
+  capabilities:
+    drop:
+      - ALL
+    add:
+      - SETGID
+      - SETUID

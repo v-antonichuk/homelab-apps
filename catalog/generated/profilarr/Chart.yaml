@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: profilarr
+description: Profilarr is a Configuration Management Platform for Radarr/Sonarr
+type: application
+version: 2.0.22
+appVersion: 2.3.1
+home: https://dictionarry.dev/
+icon: https://media.sys.truenas.net/apps/profilarr/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/profilarr
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Profilarr
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

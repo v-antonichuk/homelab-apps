@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: handbrake
+description: HandBrake is a tool for converting video from nearly any format to a selection of modern,
+  widely supported codecs.
+type: application
+version: 2.3.26
+appVersion: v26.12.1
+home: https://github.com/jlesage/docker-handbrake
+icon: https://media.sys.truenas.net/apps/handbrake/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/handbrake
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Handbrake
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

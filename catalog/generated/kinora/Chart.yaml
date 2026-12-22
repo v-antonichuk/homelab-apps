@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: kinora
+description: Kinora is a self-hosted media server for your movies and series, with a friendly web client,
+  profiles, watch parties and hardware-accelerated transcoding.
+type: application
+version: 1.0.14
+appVersion: v1.2.4
+home: https://github.com/ScotyLucas/kinora
+icon: https://media.sys.truenas.net/apps/kinora/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/kinora
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Kinora
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

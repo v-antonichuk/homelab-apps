@@ -1,0 +1,48 @@
+---
+# DDNS Updater: generated from the TrueNAS apps catalog
+# (community/ddns-updater 1.3.26, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+# Not carried over from TrueNAS (set these yourself if the app needs them):
+#   - TrueNAS sets SHOUTRRR_ADDRESSES from a setting that cannot be read; add it if needed.
+#   - TrueNAS sets CONFIG from a setting that cannot be read; add it if needed.
+image:
+  repository: ghcr.io/qdm12/ddns-updater
+  tag: v2.10.0@sha256:3e2aa558946b5a293def4d73008fa4651c072b2c12932cecd02126fb23979831
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  LISTENING_ADDRESS: :30007
+  DATADIR: /updater/data
+  BACKUP_DIRECTORY: /updater/data
+  PERIOD: 5m
+  BACKUP_PERIOD: 24h
+  HTTP_TIMEOUT: 10s
+  UPDATE_COOLDOWN_PERIOD: 5m
+  PUBLICIP_DNS_TIMEOUT: 3s
+service:
+  ports:
+    http:
+      port: 30007
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /updater/data
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

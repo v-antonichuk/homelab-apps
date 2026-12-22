@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: cbzforge
+description: CBZForge scrapes comic metadata into CBZ archives (ComicInfo.xml), converts CBR, PDF and
+  EPUB to CBZ, and renames files into series folders.
+type: application
+version: 1.0.4
+appVersion: 1.0.1
+home: https://github.com/chevalierbenoit/cbzforge
+icon: https://media.sys.truenas.net/apps/cbzforge/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/cbzforge
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: CBZForge
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

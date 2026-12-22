@@ -1,0 +1,48 @@
+---
+# Donetick: generated from the TrueNAS apps catalog
+# (community/donetick 1.1.27, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+# Not carried over from TrueNAS (set these yourself if the app needs them):
+#   - TrueNAS sets DT_SERVER_SERVE_FRONTEND from a setting that cannot be read; add it if needed.
+#   - TrueNAS sets DT_DATABASE_MIGRATION from a setting that cannot be read; add it if needed.
+image:
+  repository: donetick/donetick
+  tag: v0.1.91@sha256:2a9bc9ef5e874d74351b8711d2950bb4cd7df83ab24cf6cbab5f97b1450a5673
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  DT_ENV: selfhosted
+  DT_SERVER_PORT: '30353'
+  DT_JWT_SECRET: ''
+  DT_DATABASE_TYPE: sqlite
+  DT_SQLITE_PATH: /donetick-data/donetick.db
+service:
+  ports:
+    http:
+      port: 30353
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /donetick-data
+    size: 5Gi
+  config:
+    mountPath: /config
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

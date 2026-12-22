@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: arrowloop
+description: ArrowLoop keeps two folders in sync in both directions, lists every change before a run and
+  stops a run that would delete more than half the known files.
+type: application
+version: 1.0.6
+appVersion: 3.4.0
+home: https://github.com/junkerderprovinz/arrowloop
+icon: https://media.sys.truenas.net/apps/arrowloop/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/arrowloop
+keywords:
+  - storage
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: ArrowLoop
+  homelab-apps/category: Storage
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

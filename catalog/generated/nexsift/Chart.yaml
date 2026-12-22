@@ -1,0 +1,25 @@
+---
+apiVersion: v2
+name: nexsift
+description: The filter for your homelab's notifications. Services report to nexsift instead of to your
+  phone, through doors that answer like Gotify, ntfy, a Discord webhook, SMTP or syslog. nexsift sorts
+  everything into one inbox, bundles the routine and passes on only what matters, through ntfy, Gotify,
+  Telegr
+type: application
+version: 1.0.17
+appVersion: 0.14.0
+home: https://github.com/DerKezorm/nexsift
+icon: https://media.sys.truenas.net/apps/nexsift/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/nexsift
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: nexsift
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

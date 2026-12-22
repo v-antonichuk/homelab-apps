@@ -1,0 +1,24 @@
+---
+apiVersion: v2
+name: cantinarr
+description: Media requests and server management in one app. Household members browse and request movies,
+  shows, books, and music, follow downloads, and get notified when content is ready. Administrators manage
+  connected services, review approvals, and investigate stuck downloads.
+type: application
+version: 1.0.34
+appVersion: 1.4.0
+home: https://cantinarr.com
+icon: https://media.sys.truenas.net/apps/cantinarr/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/cantinarr
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Cantinarr
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

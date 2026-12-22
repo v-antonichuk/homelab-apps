@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: waha
+description: WhatsApp HTTP API (REST API) that you can configure in a click, with multiple engines (WEBJS,
+  NOWEB, GOWS), a built-in dashboard and webhooks.
+type: application
+version: 1.0.4
+appVersion: latest-2026.11.1
+home: https://waha.devlike.pro
+icon: https://media.sys.truenas.net/apps/waha/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/waha
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: WAHA
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

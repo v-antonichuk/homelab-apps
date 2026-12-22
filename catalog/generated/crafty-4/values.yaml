@@ -1,0 +1,43 @@
+---
+# Crafty 4: generated from the TrueNAS apps catalog
+# (community/crafty-4 1.1.28, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: arcadiatechnology/crafty-4
+  tag: 4.11.2@sha256:defbbae3688bf0b448cc8cc9c6f44c5644826b3b7fe01af3cde812673b3a8866
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+service:
+  ports:
+    http:
+      port: 8443
+ingress:
+  enabled: false
+persistence:
+  config:
+    mountPath: /crafty/app/config
+    size: 5Gi
+  servers:
+    mountPath: /crafty/servers
+    size: 5Gi
+  logs:
+    mountPath: /crafty/logs
+    size: 5Gi
+  backups:
+    mountPath: /crafty/backups
+    size: 5Gi
+  import:
+    mountPath: /crafty/import
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 1000
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 1000
+  runAsGroup: 1000
+securityContext:
+  capabilities:
+    drop:
+      - ALL

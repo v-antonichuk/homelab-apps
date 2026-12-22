@@ -1,5 +1,16 @@
 # Changelog
 
+## [v0.4.0] - 22 Dec 2026
+
+### Added
+- 309 generated charts from the TrueNAS apps catalog (`catalog/generated/`, unverified) and the full app
+  list with deploy status (`docs/catalog/truenas.md`); generator in `tools/truenas/` (ADR 0002).
+- `common` 0.2.0: `command` (replaces the image entrypoint).
+- `scripts/vendor-common.sh`: package `common` once instead of `helm dependency build` per chart.
+
+### Fixed
+- `common`: `checksum/values` annotation quoted; a hash that looked like a number failed validation.
+
 ## [v0.3.0] - 22 Dec 2026
 
 ### Fixed

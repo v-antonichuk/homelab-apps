@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: shoko-server
+description: The All-in-One Cross-Platform Anime Management System Built For You
+type: application
+version: 1.1.18
+appVersion: v6.0.1
+home: https://shokoanime.com/
+icon: https://media.sys.truenas.net/apps/shoko-server/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/shoko-server
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Shoko Server
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

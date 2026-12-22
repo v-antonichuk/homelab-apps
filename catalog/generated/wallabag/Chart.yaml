@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: wallabag
+description: 'wallabag is a self hostable application for saving web pages: Save and classify articles.
+  Read them later. Freely.'
+type: application
+version: 1.0.15
+appVersion: 2.6.19
+home: https://wallabag.org/
+icon: https://media.sys.truenas.net/apps/wallabag/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/wallabag
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: wallabag
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

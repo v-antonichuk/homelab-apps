@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: nexdesign
+description: Design posts, flyers, cards, slides and moving pictures from a thousand templates on your
+  own server, and download them as an image, PDF, PowerPoint or video.
+type: application
+version: 1.0.5
+appVersion: 0.7.1
+home: https://github.com/DerKezorm/nexdesign
+icon: https://media.sys.truenas.net/apps/nexdesign/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/nexdesign
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: nexdesign
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

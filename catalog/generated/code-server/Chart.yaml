@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: code-server
+description: Code Server is VS Code in the browser
+type: application
+version: 1.1.61
+appVersion: 4.151.0
+home: https://coder.com
+icon: https://media.sys.truenas.net/apps/code-server/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/code-server
+keywords:
+  - development
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Code Server
+  homelab-apps/category: Development
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

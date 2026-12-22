@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: qui
+description: Modern alternative webUI for qBittorrent, with multi-instance support. Written in Go/React.
+type: application
+version: 1.1.45
+appVersion: v1.40.0
+home: https://github.com/autobrr/qui
+icon: https://media.sys.truenas.net/apps/qui/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/qui
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: qui
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

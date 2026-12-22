@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: teamspeak
+description: TeamSpeak is software for quality voice communication via the Internet.
+type: application
+version: 1.1.20
+appVersion: 3.13.9
+home: https://teamspeak.com
+icon: https://media.sys.truenas.net/apps/teamspeak/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/teamspeak
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Teamspeak
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

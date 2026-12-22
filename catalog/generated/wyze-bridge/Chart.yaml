@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: wyze-bridge
+description: Create a local WebRTC, RTSP, RTMP, or HLS/Low-Latency HLS stream for most of your Wyze cameras
+type: application
+version: 1.1.16
+appVersion: 2.10.3
+home: https://github.com/mrlt8/docker-wyze-bridge
+icon: https://media.sys.truenas.net/apps/wyze-bridge/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/wyze-bridge
+keywords:
+  - security
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Wyze Bridge
+  homelab-apps/category: Security
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

@@ -1,0 +1,48 @@
+---
+# LLDAP: generated from the TrueNAS apps catalog
+# (community/lldap 1.1.18, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/lldap/lldap
+  tag: v0.6.4-alpine-rootless@sha256:98f9d3d5f73e8390fdb4a01bb571e3aa8a0b317724e7641f4bbb5f4219e37e58
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  LLDAP_DATABASE_URL: sqlite:///data/users.db?mode=rwc
+  LLDAP_KEY_FILE: ''
+  LLDAP_KEY_SEED: ''
+  LLDAP_JWT_SECRET: ''
+  LLDAP_HTTP_HOST: 0.0.0.0
+  LLDAP_HTTP_PORT: '30325'
+  LLDAP_LDAP_PORT: '30326'
+  LLDAP_LDAP_USER_DN: ''
+  LLDAP_LDAP_USER_EMAIL: ''
+  LLDAP_LDAP_USER_PASS: ''
+  LLDAP_LDAP_BASE_DN: dc=example,dc=com
+service:
+  ports:
+    http:
+      port: 30325
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /data
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

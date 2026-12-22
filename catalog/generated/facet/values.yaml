@@ -1,0 +1,45 @@
+---
+# Facet: generated from the TrueNAS apps catalog
+# (community/facet 1.0.0, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+# Not carried over from TrueNAS (set these yourself if the app needs them):
+#   - TrueNAS sets APP_URL from a setting that cannot be read; add it if needed.
+image:
+  repository: ghcr.io/jesposito/facet
+  tag: 3.9.0@sha256:ad41e172d135facc38764bdf7fdaa95a6145538a18d94b53037351771af973ad
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  FACET_PORT: '30682'
+  ADMIN_EMAILS: ''
+  ADMIN_PASSWORD: ''
+service:
+  ports:
+    http:
+      port: 30682
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /data
+    size: 5Gi
+  uploads:
+    mountPath: /uploads
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

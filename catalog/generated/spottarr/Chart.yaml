@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: spottarr
+description: Spottarr is a small application that can index the spotnet messages (spots) and exposes them
+  as a newznab indexer.
+type: application
+version: 1.1.22
+appVersion: 1.21.0
+home: https://github.com/Spottarr/Spottarr
+icon: https://media.sys.truenas.net/apps/spottarr/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/spottarr
+keywords:
+  - networking
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Spottarr
+  homelab-apps/category: Networking
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

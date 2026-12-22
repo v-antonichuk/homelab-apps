@@ -1,0 +1,24 @@
+---
+apiVersion: v2
+name: ferret
+description: Self-hosted home inventory for the whole family. Add things by photo, barcode or a walk through
+  a room, find them by what they are, print QR labels, and keep warranties, manuals, maintenance and an
+  insurance report. REST API and MCP server; optional AI on your own models.
+type: application
+version: 1.0.22
+appVersion: 2026.12.6
+home: https://github.com/ferret-project/ferret
+icon: https://media.sys.truenas.net/apps/ferret/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/ferret
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Ferret
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: three-proxy
+description: 3proxy is a powerful and lightweight HTTP/SOCKS proxy server.
+type: application
+version: 1.1.27
+appVersion: 2.9.0
+home: https://github.com/3proxy/3proxy
+icon: https://media.sys.truenas.net/apps/three-proxy/icons/icon.webp
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/three-proxy
+keywords:
+  - networking
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: 3proxy
+  homelab-apps/category: Networking
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

@@ -1,0 +1,34 @@
+---
+# TinyBench.Tools: generated from the TrueNAS apps catalog
+# (community/tinybench 1.0.1, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/techeretic/tinybench
+  tag: 1.7.1@sha256:d8fabdcb5cde341864bb461ed617ae95fbaf5b43a957eab0a7818a70bd5b8996
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  SERVER_PORT: '30680'
+service:
+  ports:
+    http:
+      port: 30680
+ingress:
+  enabled: false
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

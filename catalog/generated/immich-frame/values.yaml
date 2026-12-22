@@ -1,0 +1,41 @@
+---
+# Immich Frame: generated from the TrueNAS apps catalog
+# (community/immich-frame 1.0.18, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+# Not carried over from TrueNAS (set these yourself if the app needs them):
+#   - TrueNAS sets ImmichServerUrl from a setting that cannot be read; add it if needed.
+image:
+  repository: ghcr.io/immichframe/immichframe
+  tag: v1.0.40.0@sha256:907902c8be42629ea71b13e5f5b7996d83f2420270e2c404ebf282d2fd00c39a
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  ASPNETCORE_HTTP_PORTS: '30425'
+  ApiKey: ''
+service:
+  ports:
+    http:
+      port: 30425
+ingress:
+  enabled: false
+persistence:
+  config:
+    mountPath: /app/Config
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

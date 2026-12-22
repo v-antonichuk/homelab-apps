@@ -1,0 +1,45 @@
+---
+# Open Terminal: generated from the TrueNAS apps catalog
+# (community/open-terminal 1.0.63, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/open-webui/open-terminal
+  tag: 0.19.4@sha256:348666ae902584b3945156006965034d5e9007548d9f252a53c587c0a316457b
+args:
+  - run
+  - --port
+  - '30377'
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  HOME: /home/user
+  OPEN_TERMINAL_API_KEY: ''
+service:
+  ports:
+    http:
+      port: 30377
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /home/user
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL
+    add:
+      - SETGID

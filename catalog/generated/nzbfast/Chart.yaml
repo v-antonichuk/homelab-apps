@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: nzbfast
+description: nzbfast is a speed-focused Usenet (NZB) downloader with a web dashboard and a SABnzbd-compatible
+  API.
+type: application
+version: 1.0.25
+appVersion: 1.11.0
+home: https://nzbfast.github.io/nzbfast/
+icon: https://media.sys.truenas.net/apps/nzbfast/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/nzbfast
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: nzbfast
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

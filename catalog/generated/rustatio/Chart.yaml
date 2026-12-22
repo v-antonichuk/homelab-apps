@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: rustatio
+description: Rustatio simulates BitTorrent client activity and tracker announces through a web interface.
+type: application
+version: 1.0.3
+appVersion: 2.19.2
+home: https://github.com/takitsu21/rustatio
+icon: https://media.sys.truenas.net/apps/rustatio/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/rustatio
+keywords:
+  - networking
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Rustatio
+  homelab-apps/category: Networking
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

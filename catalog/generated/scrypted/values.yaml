@@ -1,0 +1,32 @@
+---
+# Scrypted: generated from the TrueNAS apps catalog
+# (community/scrypted 1.1.26, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/koush/scrypted
+  tag: v0.151.0-noble-full@sha256:ae9f3de631d1e0946ca0c5603de3023b1d5c0a8b6aa63559a868c0758fef2ff5
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  SCRYPTED_SECURE_PORT: '30131'
+  SCRYPTED_INSECURE_PORT: '30130'
+  SCRYPTED_NVR_VOLUME: /nvr
+service:
+  ports:
+    http:
+      port: 30131
+ingress:
+  enabled: false
+persistence:
+  nvr:
+    mountPath: /nvr
+    size: 5Gi
+  server:
+    mountPath: /server/volume
+    size: 5Gi
+securityContext:
+  capabilities:
+    drop:
+      - ALL

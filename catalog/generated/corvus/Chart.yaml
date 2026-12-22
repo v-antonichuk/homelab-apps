@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: corvus
+description: Self-hosted reverse proxy and web application firewall with a web console
+type: application
+version: 1.0.32
+appVersion: 1.12.1
+home: https://corvus-gateway.github.io/corvus/
+icon: https://media.sys.truenas.net/apps/corvus/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/corvus
+keywords:
+  - networking
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Corvus
+  homelab-apps/category: Networking
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

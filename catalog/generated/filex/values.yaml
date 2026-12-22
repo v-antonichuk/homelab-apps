@@ -1,0 +1,47 @@
+---
+# filex: generated from the TrueNAS apps catalog
+# (community/filex 1.0.22, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/brf-tech/filex
+  tag: v0.73.2@sha256:2f087f895715f0e719c88004ca9c109bdef3e4adca148acbd093994a9ca2f18b
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  FILEX_LISTEN: 0.0.0.0:30588
+  FILEX_DATA_DIR: /data
+  FILEX_SECRET_KEY: ''
+  FILEX_ADMIN_EMAIL: admin@local
+  FILEX_ADMIN_PASSWORD: ''
+  FILEX_DEFAULT_STORAGE_DRIVER: local
+  FILEX_DEFAULT_STORAGE_PATH: /srv/files
+service:
+  ports:
+    http:
+      port: 30588
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /data
+    size: 5Gi
+  files:
+    mountPath: /srv/files
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

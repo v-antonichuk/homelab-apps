@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: futo-notes
+description: FUTO Notes Server is a self-hosted, end-to-end encrypted sync server for FUTO Notes.
+type: application
+version: 1.0.12
+appVersion: v0.8.1
+home: https://notes.futo.tech/
+icon: https://media.sys.truenas.net/apps/futo-notes/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/futo-notes
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: FUTO Notes
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

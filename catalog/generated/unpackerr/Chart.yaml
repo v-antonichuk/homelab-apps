@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: unpackerr
+description: Extracts downloads for Radarr, Sonarr, Lidarr, Readarr, and/or a Watch folder - Deletes extracted
+  files after import
+type: application
+version: 1.1.25
+appVersion: v1.1.1
+home: https://unpackerr.zip/
+icon: https://media.sys.truenas.net/apps/unpackerr/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/unpackerr
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Unpackerr
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: arr-dashboard
+description: A unified dashboard for managing and monitoring media services including Sonarr, Radarr,
+  Lidarr, Readarr, Prowlarr, Plex, Tautulli, Jellyfin, Emby, and Seerr.
+type: application
+version: 1.0.16
+appVersion: 2.25.4
+home: https://github.com/Kha-kis/arr-dashboard
+icon: https://media.sys.truenas.net/apps/arr-dashboard/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/arr-dashboard
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Arr Dashboard
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

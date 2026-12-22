@@ -1,0 +1,24 @@
+---
+apiVersion: v2
+name: nexview
+description: Media discovery and request dashboard for a household. Browse new releases from TMDB, see
+  what is already in your library, and hand requests to Radarr and Sonarr, with accounts, approvals, quotas
+  and a per-user age restriction.
+type: application
+version: 1.0.39
+appVersion: 1.11.3
+home: https://nexview.nexapps.dev
+icon: https://media.sys.truenas.net/apps/nexview/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/nexview
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Nexview
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

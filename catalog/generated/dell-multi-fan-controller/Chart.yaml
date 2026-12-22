@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: dell-multi-fan-controller
+description: Control your entire Dell PowerEdge fleet from one container with a live Web UI, smart fan
+  curves/PID, Home Assistant MQTT, and Prometheus metrics.
+type: application
+version: 1.0.0
+appVersion: 1.13.1
+home: https://github.com/BlueBlock/dell-multi-fan-controller
+icon: https://media.sys.truenas.net/apps/dell-multi-fan-controller/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/dell-multi-fan-controller
+keywords:
+  - monitoring
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Dell Multi-Fan Controller
+  homelab-apps/category: Monitoring
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

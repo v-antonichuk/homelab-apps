@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: itemized
+description: Self-hosted household inventory management, expiration tracking, barcode scanning, push notifications,
+  and universal QR label printing.
+type: application
+version: 1.0.15
+appVersion: 1.18.0
+home: https://itemizedapp.com
+icon: https://media.sys.truenas.net/apps/itemized/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/itemized
+keywords:
+  - management
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Itemized
+  homelab-apps/category: Management
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

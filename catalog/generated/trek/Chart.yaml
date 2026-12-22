@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: trek
+description: A self-hosted, collaborative travel planner with interactive maps, itineraries, bookings,
+  budgets, and packing lists.
+type: application
+version: 1.0.8
+appVersion: 5.3.0
+home: https://demo.liketrek.com/
+icon: https://media.sys.truenas.net/apps/trek/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/trek
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: TREK
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

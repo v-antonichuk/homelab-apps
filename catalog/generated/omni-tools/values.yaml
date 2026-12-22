@@ -1,0 +1,28 @@
+---
+# Omni Tools: generated from the TrueNAS apps catalog
+# (community/omni-tools 1.1.15, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: iib0011/omni-tools
+  tag: 0.7.0@sha256:85f0e052a97326396c753e39de0ef74631c0783999ccca81ebc36262903ec9fa
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+service:
+  ports:
+    http:
+      port: 80
+ingress:
+  enabled: false
+securityContext:
+  capabilities:
+    drop:
+      - ALL
+    add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETGID
+      - SETUID

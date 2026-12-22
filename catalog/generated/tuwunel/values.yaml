@@ -1,0 +1,42 @@
+---
+# Tuwunel: generated from the TrueNAS apps catalog
+# (community/tuwunel 1.0.6, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/matrix-construct/tuwunel
+  tag: v2.1.1@sha256:9f6c4e472b63fb0be4c81ad346c32cd596adc9a4370e7b455a7d4c481d869c42
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  TUWUNEL_HTTP__LISTEN__ADDRESS: 0.0.0.0
+  TUWUNEL_HTTP__LISTEN__PORT: '30567'
+  TUWUNEL_DATABASE_PATH: /var/lib/tuwunel
+  TUWUNEL_SERVER_NAME: ''
+  TUWUNEL_FEDERATION__ENABLE: 'false'
+service:
+  ports:
+    http:
+      port: 30567
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /var/lib/tuwunel
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

@@ -1,0 +1,44 @@
+---
+# Rowflare: generated from the TrueNAS apps catalog
+# (community/rowflare 1.0.5, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/rowflare-oss/rowflare
+  tag: 0.1.0@sha256:8489e4f4196ee688fa8c44b66608253e70b7216ca9f4f7b63ffb899350def8fb
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  NODE_ENV: production
+  HOST: 0.0.0.0
+  PORT: '30604'
+  DATA_DIR: /data
+  MODE: selfhost
+  ALLOW_SIGNUP: 'false'
+  SECRET_KEY: ''
+service:
+  ports:
+    http:
+      port: 30604
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /data
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

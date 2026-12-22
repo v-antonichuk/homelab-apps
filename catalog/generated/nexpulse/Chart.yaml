@@ -1,0 +1,24 @@
+---
+apiVersion: v2
+name: nexpulse
+description: Speed test tracker for the homelab. Measures on a schedule with Cloudflare, LibreSpeed or
+  optionally Ookla, shows every test live, keeps the history with charts and sends alerts over ntfy, Gotify
+  or a webhook when the line is slower than your plan.
+type: application
+version: 1.0.19
+appVersion: 0.6.0
+home: https://github.com/DerKezorm/nexpulse
+icon: https://media.sys.truenas.net/apps/nexpulse/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/nexpulse
+keywords:
+  - monitoring
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: nexpulse
+  homelab-apps/category: Monitoring
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

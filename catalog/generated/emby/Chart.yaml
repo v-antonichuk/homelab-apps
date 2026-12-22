@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: emby
+description: Emby is designed to help you manage your personal media library, such as home videos and
+  photos
+type: application
+version: 1.4.18
+appVersion: 4.10.3.0
+home: https://emby.media/
+icon: https://media.sys.truenas.net/apps/emby/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/stable/emby
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Emby Server
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/stable

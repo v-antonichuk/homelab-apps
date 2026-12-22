@@ -1,4 +1,5 @@
 charts/*/*/charts/
+catalog/*/*/charts/
 *.tgz
 .DS_Store
 __pycache__/

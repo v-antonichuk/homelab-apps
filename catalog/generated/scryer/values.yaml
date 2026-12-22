@@ -1,0 +1,43 @@
+---
+# Scryer: generated from the TrueNAS apps catalog
+# (community/scryer 1.0.13, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+# Not carried over from TrueNAS (set these yourself if the app needs them):
+#   - TrueNAS sets SCRYER_DISABLE_SELF_UPGRADE from a setting that cannot be read; add it if needed.
+image:
+  repository: ghcr.io/scryer-media/scryer
+  tag: 0.24.0@sha256:3069b889b7bd9b055197f151d43d29ffe5254f622ec0bb6d30232c3fecbb764a
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  SCRYER_BIND: 0.0.0.0:30548
+  SCRYER_DB_PATH: /config/scryer.db
+  SCRYER_ADMIN_USERNAME: admin
+  SCRYER_ADMIN_PASSWORD: ''
+service:
+  ports:
+    http:
+      port: 30548
+ingress:
+  enabled: false
+persistence:
+  config:
+    mountPath: /config
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

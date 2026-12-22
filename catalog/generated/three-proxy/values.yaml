@@ -1,0 +1,29 @@
+---
+# 3proxy: generated from the TrueNAS apps catalog
+# (community/three-proxy 1.1.27, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/tarampampam/3proxy
+  tag: 2.9.0@sha256:275b266deb07eefdf244a378640e20741f6949a94839a533825caa61980cb11f
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PROXY_PORT: '30388'
+  SOCKS_PORT: '30389'
+service:
+  ports:
+    http:
+      port: 30388
+ingress:
+  enabled: false
+podSecurityContext:
+  fsGroup: 10001
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 10001
+  runAsGroup: 10001
+securityContext:
+  capabilities:
+    drop:
+      - ALL

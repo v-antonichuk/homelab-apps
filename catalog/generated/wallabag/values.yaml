@@ -1,0 +1,38 @@
+---
+# wallabag: generated from the TrueNAS apps catalog
+# (community/wallabag 1.0.15, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+# Not carried over from TrueNAS (set these yourself if the app needs them):
+#   - TrueNAS sets SYMFONY__ENV__DOMAIN_NAME from a setting that cannot be read; add it if needed.
+image:
+  repository: ghcr.io/wallabag/docker
+  tag: 2.6.19@sha256:957dd984804462367132482c37d7bd1512cabe8a9503ec22e06efddc2872942b
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  SYMFONY__ENV__DATABASE_DRIVER: pdo_sqlite
+service:
+  ports:
+    http:
+      port: 80
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /var/www/wallabag/data
+    size: 5Gi
+  images:
+    mountPath: /var/www/wallabag/web/assets/images
+    size: 5Gi
+securityContext:
+  capabilities:
+    drop:
+      - ALL
+    add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETGID
+      - SETUID

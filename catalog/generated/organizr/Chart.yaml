@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: organizr
+description: Organizr is a HTPC/Homelab Services Organizer - Written in PHP
+type: application
+version: 1.3.18
+appVersion: latest
+home: https://github.com/causefx/Organizr
+icon: https://media.sys.truenas.net/apps/organizr/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/organizr
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Organizr
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

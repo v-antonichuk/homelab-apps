@@ -1,0 +1,47 @@
+---
+# Qdrant: generated from the TrueNAS apps catalog
+# (community/qdrant 1.0.31, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+# Not carried over from TrueNAS (set these yourself if the app needs them):
+#   - TrueNAS sets QDRANT__SERVICE__ENABLE_TLS from a setting that cannot be read; add it if needed.
+image:
+  repository: ghcr.io/qdrant/qdrant/qdrant
+  tag: v1.21.0@sha256:0c2963c680638326be99a754444297aee920b624976c6663d331cd796ea1ec93
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  QDRANT__STORAGE__STORAGE_PATH: /qdrant/storage
+  QDRANT__STORAGE__SNAPSHOT_PATH: /qdrant/snapshots
+  QDRANT__SERVICE__HTTP_PORT: '30413'
+  QDRANT__SERVICE__GRPC_PORT: '30414'
+  QDRANT__SERVICE__ENABLE_CORS: 'true'
+service:
+  ports:
+    http:
+      port: 30413
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /qdrant/storage
+    size: 5Gi
+  snapshots:
+    mountPath: /qdrant/snapshots
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

@@ -1,0 +1,24 @@
+---
+apiVersion: v2
+name: openhabits
+description: A self-hosted habit tracker built around Atomic Habits. Build habits or break them, start
+  small and grow them, and keep every device in sync with your own server. Apps for iPhone, iPad, Mac,
+  Windows and Linux.
+type: application
+version: 1.0.6
+appVersion: 0.4.0
+home: https://github.com/Veggies/openhabits
+icon: https://media.sys.truenas.net/apps/openhabits/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/openhabits
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: OpenHabits
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

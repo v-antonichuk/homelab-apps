@@ -1,0 +1,38 @@
+---
+# Requestrr: generated from the TrueNAS apps catalog
+# (community/requestrr 1.1.19, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: thomst08/requestrr
+  tag: v2.1.12@sha256:28cde58f7dd0314feb74ac73ee84937fbeba7a1332703ad5bd0700a2302a8093
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  REQUESTRR_PORT: '30217'
+service:
+  ports:
+    http:
+      port: 30217
+ingress:
+  enabled: false
+persistence:
+  config:
+    mountPath: /root/config
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: evcc
+description: evcc is an extensible EV Charge Controller and Home Energy Management System with support
+  for solar charging.
+type: application
+version: 1.0.60
+appVersion: 0.321.1
+home: https://evcc.io
+icon: https://media.sys.truenas.net/apps/evcc/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/evcc
+keywords:
+  - home-automation
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: evcc
+  homelab-apps/category: Home Automation
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

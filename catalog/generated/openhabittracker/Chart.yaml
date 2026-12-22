@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: openhabittracker
+description: Take notes, plan tasks, track habits - free, ad-free, open source, all data on your server.
+  Native apps for Windows, Linux, Android, iOS and macOS sync to it.
+type: application
+version: 1.0.12
+appVersion: 1.2.7
+home: https://openhabittracker.net
+icon: https://media.sys.truenas.net/apps/openhabittracker/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/openhabittracker
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: OpenHabitTracker
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

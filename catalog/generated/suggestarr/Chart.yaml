@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: suggestarr
+description: Finds movies and TV shows similar to what you watch on Jellyfin, Plex or Emby, and requests
+  them to Seerr automatically.
+type: application
+version: 1.0.8
+appVersion: v3.8.0
+home: https://github.com/giuseppe99barchetta/SuggestArr
+icon: https://media.sys.truenas.net/apps/suggestarr/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/suggestarr
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: SuggestArr
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

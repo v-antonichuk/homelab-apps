@@ -1,0 +1,45 @@
+---
+# LibreDB Studio: generated from the TrueNAS apps catalog
+# (community/libredb-studio 1.0.35, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+# Not carried over from TrueNAS (set these yourself if the app needs them):
+#   - TrueNAS sets AUTH_COOKIE_SECURE from a setting that cannot be read; add it if needed.
+image:
+  repository: ghcr.io/libredb/libredb-studio
+  tag: 2.5.0@sha256:50ced4daf2d0f424b4a528a7f9033778fe28129ac4ff79dfe92a1f587fbd2984
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  PORT: '30469'
+  STORAGE_PROVIDER: sqlite
+  STORAGE_SQLITE_PATH: /app/data/libredb-storage.db
+  ADMIN_EMAIL: ''
+  ADMIN_PASSWORD: ''
+  JWT_SECRET: ''
+service:
+  ports:
+    http:
+      port: 30469
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /app/data
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

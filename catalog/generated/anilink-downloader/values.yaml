@@ -1,0 +1,43 @@
+---
+# AniLink-Downloader: generated from the TrueNAS apps catalog
+# (community/anilink-downloader 1.1.8, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+# Not carried over from TrueNAS (set these yourself if the app needs them):
+#   - TrueNAS sets Debrid_ApiKey from a setting that cannot be read; add it if needed.
+#   - TrueNAS sets ASPNETCORE_URLS from a setting that cannot be read; add it if needed.
+image:
+  repository: ghcr.io/mcmodersd/anilink-downloader
+  tag: 3.3.4@sha256:42bd6fd69c4f5941362f4a435bae5ff595d7cd18413e27cf9d332dfdee3b7a38
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  Downloads__Root: /downloads
+  Debrid_Request_Delay: '500'
+  Concurrent_Downloads: '3'
+service:
+  ports:
+    http:
+      port: 30549
+ingress:
+  enabled: false
+persistence:
+  downloads:
+    mountPath: /downloads
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

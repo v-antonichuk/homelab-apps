@@ -1,0 +1,47 @@
+---
+# Kinora: generated from the TrueNAS apps catalog
+# (community/kinora 1.0.14, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+# Not carried over from TrueNAS (set these yourself if the app needs them):
+#   - TrueNAS sets KINORA_JELLYFIN_COMPAT from a setting that cannot be read; add it if needed.
+image:
+  repository: ghcr.io/scotylucas/kinora
+  tag: v1.2.4@sha256:0c95a027badc764556d9159ada1c643e837eaf3cf502158673339a57efbc8aa4
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  KINORA_ADDR: :30605
+  KINORA_DATA: /config
+  KINORA_CACHE: /cache
+  KINORA_MEDIA_ROOT: /media
+  KINORA_JELLYFIN_ADDR: :30619
+service:
+  ports:
+    http:
+      port: 30605
+ingress:
+  enabled: false
+persistence:
+  config:
+    mountPath: /config
+    size: 5Gi
+  cache:
+    mountPath: /cache
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

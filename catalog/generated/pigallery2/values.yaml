@@ -1,0 +1,57 @@
+---
+# PiGallery2: generated from the TrueNAS apps catalog
+# (community/pigallery2 1.3.21, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+# Not carried over from TrueNAS (set these yourself if the app needs them):
+#   - TrueNAS sets PI_DOCKER from a setting that cannot be read; add it if needed.
+image:
+  repository: bpatrik/pigallery2
+  tag: 4.0.0@sha256:1fd57f8475f051f9a9c21d5af0ded4b38ac438cdefbbb810b91e2b96015982e5
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  PORT: '30099'
+  NODE_ENV: production
+  Server-port: '30099'
+  Server-applicationTitle: PiGallery 2
+  Database-type: sqlite
+  Database-sqlite-DBFileName: sqlite.db
+  Database-dbFolder: /app/data/db
+  Media-folder: /app/data/media
+  Media-tempFolder: /app/data/thumbnails
+service:
+  ports:
+    http:
+      port: 30099
+ingress:
+  enabled: false
+persistence:
+  config:
+    mountPath: /app/data/config
+    size: 5Gi
+  db:
+    mountPath: /app/data/db
+    size: 5Gi
+  thumbnails:
+    mountPath: /app/data/thumbnails
+    size: 5Gi
+  media:
+    mountPath: /app/data/media
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

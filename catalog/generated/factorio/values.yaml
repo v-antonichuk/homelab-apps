@@ -1,0 +1,51 @@
+---
+# Factorio Server: generated from the TrueNAS apps catalog
+# (community/factorio 1.1.26, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+# Not carried over from TrueNAS (set these yourself if the app needs them):
+#   - TrueNAS sets USERNAME from a setting that cannot be read; add it if needed.
+#   - TrueNAS sets TOKEN from a setting that cannot be read; add it if needed.
+image:
+  repository: factoriotools/factorio
+  tag: stable-2.1.28@sha256:0c4bba99edee394dd026fa1518f56a2496c3048b23b7b5885d7b9858a5104c7c
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  PORT: '34197'
+  RCON_PORT: '27015'
+  GENERATE_NEW_SAVE: 'false'
+  LOAD_LATEST_SAVE: 'true'
+  SAVE_NAME: _autosave1
+  UPDATE_MODS_ON_START: 'false'
+  DLC_SPACE_AGE: 'true'
+service:
+  ports:
+    http:
+      port: 27015
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /factorio
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+securityContext:
+  capabilities:
+    drop:
+      - ALL
+    add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETGID
+      - SETUID

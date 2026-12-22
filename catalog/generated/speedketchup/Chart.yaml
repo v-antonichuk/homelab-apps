@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: speedketchup
+description: SpeedKetchup runs periodic internet speed tests, stores the results and shows them with charts
+  in a builtin web page.
+type: application
+version: 1.0.10
+appVersion: 0.10.0
+home: https://speedketchup.com
+icon: https://media.sys.truenas.net/apps/speedketchup/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/speedketchup
+keywords:
+  - networking
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: SpeedKetchup
+  homelab-apps/category: Networking
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

@@ -1,0 +1,40 @@
+---
+# Zerobyte: generated from the TrueNAS apps catalog
+# (community/zerobyte 1.1.51, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+# Not carried over from TrueNAS (set these yourself if the app needs them):
+#   - TrueNAS sets BASE_URL from a setting that cannot be read; add it if needed.
+image:
+  repository: ghcr.io/nicotsx/zerobyte
+  tag: v0.47.1@sha256:0254d6cdfcd56e77f10d26c12736ad24be2a167016e0ed42c18c945c4859aeb3
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  APP_SECRET: ''
+service:
+  ports:
+    http:
+      port: 4096
+ingress:
+  enabled: false
+persistence:
+  config:
+    mountPath: /var/lib/zerobyte
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

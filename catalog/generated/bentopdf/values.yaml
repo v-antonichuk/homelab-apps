@@ -1,0 +1,27 @@
+---
+# BentoPDF: generated from the TrueNAS apps catalog
+# (community/bentopdf 1.1.32, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/alam00000/bentopdf-simple
+  tag: 2.8.12@sha256:f96da8c4a347880b891d66aa2ebfa6b63f76277dafcfcdfa40c8e6b92c59ef44
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+service:
+  ports:
+    http:
+      port: 8080
+ingress:
+  enabled: false
+podSecurityContext:
+  fsGroup: 101
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 101
+  runAsGroup: 101
+securityContext:
+  capabilities:
+    drop:
+      - ALL

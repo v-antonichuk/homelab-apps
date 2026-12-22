@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: sftpgo
+description: SFTPGo is a fully featured and highly configurable SFTP server with optional HTTP/S, FTP/S
+  and WebDAV support - S3, Google Cloud Storage, Azure Blob
+type: application
+version: 1.3.23
+appVersion: v2.8.0
+home: https://github.com/drakkan/sftpgo
+icon: https://media.sys.truenas.net/apps/sftpgo/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/sftpgo
+keywords:
+  - storage
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: SFTPGo
+  homelab-apps/category: Storage
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

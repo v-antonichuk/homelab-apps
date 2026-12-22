@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: bookfetch
+description: BookFetch is a self-hosted application for downloading authorized EPUB, CBZ and audio files,
+  managing download queues, and exporting EPUB and audio files to a library.
+type: application
+version: 1.0.0
+appVersion: 2.1.0
+home: https://github.com/NyxorLabs/BookFetch
+icon: https://media.sys.truenas.net/apps/bookfetch/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/bookfetch
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: BookFetch
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

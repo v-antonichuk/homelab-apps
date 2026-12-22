@@ -1,0 +1,31 @@
+---
+# Cockpit WS: generated from the TrueNAS apps catalog
+# (community/cockpit-ws 1.1.30, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: quay.io/cockpit/ws
+  tag: '375'
+command:
+  - /container/label-run
+args:
+  - --port
+  - '30137'
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+service:
+  ports:
+    http:
+      port: 30137
+ingress:
+  enabled: false
+persistence:
+  root-ssh:
+    type: emptyDir
+    mountPath: /root/.ssh
+securityContext:
+  capabilities:
+    drop:
+      - ALL

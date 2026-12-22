@@ -1,0 +1,42 @@
+---
+# Continuwuity: generated from the TrueNAS apps catalog
+# (community/continuwuity 1.0.32, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/continuwuity/continuwuity
+  tag: v26.11.1@sha256:85e6ebbd27532cc71c7be3cd41357fb13c03ddf8cffce348eda396caf45e2fc2
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  CONTINUWUITY_ADDRESS: 0.0.0.0
+  CONTINUWUITY_PORT: '30394'
+  CONTINUWUITY_DATABASE_PATH: /var/lib/continuwuity
+  CONTINUWUITY_SERVER_NAME: ''
+  CONTINUWUITY_ALLOW_FEDERATION: 'false'
+service:
+  ports:
+    http:
+      port: 30394
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /var/lib/continuwuity
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

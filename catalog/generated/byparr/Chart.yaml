@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: byparr
+description: Byparr is a FlareSolverr drop-in replacement with FastAPI and nodriver
+type: application
+version: 1.1.20
+appVersion: 3.1.1
+home: https://github.com/ThePhaseless/Byparr
+icon: https://media.sys.truenas.net/apps/byparr/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/byparr
+keywords:
+  - networking
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Byparr
+  homelab-apps/category: Networking
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

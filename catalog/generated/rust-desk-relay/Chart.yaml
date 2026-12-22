@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: rust-desk-relay
+description: Rust Desk is an open-source remote desktop, and alternative to TeamViewer.
+type: application
+version: 1.0.27
+appVersion: 1.1.16
+home: https://rustdesk.com
+icon: https://media.sys.truenas.net/apps/rust-desk-relay/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/rust-desk-relay
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Rust Desk Relay
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

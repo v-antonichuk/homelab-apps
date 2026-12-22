@@ -1,0 +1,32 @@
+---
+# Termix: generated from the TrueNAS apps catalog
+# (community/termix 1.2.46, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/termix-ssh/termix
+  tag: 26.12.2@sha256:7d91608715874d2739ddb3f8a5510046ee155fee125559d08174b4b24380a314
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PORT: '30351'
+service:
+  ports:
+    http:
+      port: 30351
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /app/data
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 1000
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 1000
+  runAsGroup: 1000
+securityContext:
+  capabilities:
+    drop:
+      - ALL

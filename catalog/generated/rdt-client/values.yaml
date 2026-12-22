@@ -1,0 +1,46 @@
+---
+# RDT Client: generated from the TrueNAS apps catalog
+# (community/rdt-client 1.1.34, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/rogerfar/rdtclient
+  tag: 2.0.147@sha256:c5555733c9096b771be1c4c0d350c4b80e1862373f074dd2bdba062ac8f08d79
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+service:
+  ports:
+    http:
+      port: 6500
+ingress:
+  enabled: false
+persistence:
+  db:
+    mountPath: /data/db
+    size: 5Gi
+  downloads:
+    mountPath: /data/downloads
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL
+    add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETGID
+      - SETUID

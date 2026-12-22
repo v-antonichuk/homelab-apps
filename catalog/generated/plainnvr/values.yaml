@@ -1,0 +1,48 @@
+---
+# PlainNVR: generated from the TrueNAS apps catalog
+# (community/plainnvr 1.0.19, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/endless1233214/plainnvr
+  tag: 0.1.10@sha256:a459ac14e49d5e9c97108611bda6b34af29f62bc646ddbc6e46f4ea37d2f72ac
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  NVR_HOST: 0.0.0.0
+  NVR_PORT: '30452'
+  NVR_GO2RTC_RTSP_HOST: 0.0.0.0
+  NVR_GO2RTC_RTSP_PORT: '30453'
+  NVR_GO2RTC_WEBRTC_PORT: '30454'
+  NVR_DATA_DIR: /data
+  NVR_RECORDINGS_DIR: /recordings
+  NVR_DEFAULT_SEGMENT_SECONDS: '60'
+service:
+  ports:
+    http:
+      port: 30452
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /data
+    size: 5Gi
+  recordings:
+    mountPath: /recordings
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

@@ -11,7 +11,7 @@ sources:
 keywords: [arr, movies]
 dependencies:
   - name: common
-    version: 0.1.1
+    version: 0.2.0
     repository: file://../../library/common
 annotations:
   homelab-apps/display-name: Radarr

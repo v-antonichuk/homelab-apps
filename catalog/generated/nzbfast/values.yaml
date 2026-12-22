@@ -1,0 +1,48 @@
+---
+# nzbfast: generated from the TrueNAS apps catalog
+# (community/nzbfast 1.0.25, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/nzbfast/nzbfast
+  tag: 1.11.0@sha256:49bf17d1d5a005c83248e1aab1f9493c7fcc9d0d3163974e9468e90a5fceab41
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  NZBFAST_PORT: '30474'
+  NZBFAST_PORT_LOCKED: '1'
+  NZBFAST_OUT: /downloads
+  NZBFAST_WATCH: /watch
+  NZBFAST_APIKEY: ''
+service:
+  ports:
+    http:
+      port: 30474
+ingress:
+  enabled: false
+persistence:
+  config:
+    mountPath: /config
+    size: 5Gi
+  downloads:
+    mountPath: /downloads
+    size: 5Gi
+  watch:
+    mountPath: /watch
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

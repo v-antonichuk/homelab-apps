@@ -1,0 +1,30 @@
+---
+# Fladder: generated from the TrueNAS apps catalog
+# (community/fladder 1.0.19, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+# Not carried over from TrueNAS (set these yourself if the app needs them):
+#   - TrueNAS sets BASE_URL from a setting that cannot be read; add it if needed.
+#   - TrueNAS sets SEERR_BASE_URL from a setting that cannot be read; add it if needed.
+image:
+  repository: ghcr.io/donutware/fladder-rootless
+  tag: v0.12.1@sha256:19d7165b7531fdc808ace7bdbf7a2656a01007544bf2801439b005f113b1cb49
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+service:
+  ports:
+    http:
+      port: 8080
+ingress:
+  enabled: false
+podSecurityContext:
+  fsGroup: 101
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 101
+  runAsGroup: 101
+securityContext:
+  capabilities:
+    drop:
+      - ALL

@@ -1,0 +1,24 @@
+---
+apiVersion: v2
+name: nexcrate
+description: Movies, shows and music in one app, in place of Radarr, Sonarr and Lidarr. A movie or a show
+  can have several versions, such as Full HD and 4K, each with its own profile and folder. Profiles from
+  everyday questions with the TRaSH Guides rules inside, search over Newznab and Torznab indexers, downloa
+type: application
+version: 1.0.39
+appVersion: 1.10.1
+home: https://github.com/DerKezorm/nexcrate
+icon: https://media.sys.truenas.net/apps/nexcrate/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/nexcrate
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: nexcrate
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

@@ -1,0 +1,50 @@
+---
+# TREK: generated from the TrueNAS apps catalog
+# (community/trek 1.0.8, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+# Not carried over from TrueNAS (set these yourself if the app needs them):
+#   - TrueNAS sets ADMIN_EMAIL from a setting that cannot be read; add it if needed.
+#   - TrueNAS sets ADMIN_PASSWORD from a setting that cannot be read; add it if needed.
+image:
+  repository: mauriceboe/trek
+  tag: 5.3.0@sha256:f65ad939cf6edc8528b5648bd065e554b252fc23a0664494fb891ecddceccf7d
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  NODE_ENV: production
+  PORT: '30573'
+  COOKIE_SECURE: 'false'
+  XDG_CACHE_HOME: /tmp/kf6-cache
+service:
+  ports:
+    http:
+      port: 30573
+ingress:
+  enabled: false
+persistence:
+  tmp:
+    type: emptyDir
+    mountPath: /tmp
+  data:
+    mountPath: /app/data
+    size: 5Gi
+  uploads:
+    mountPath: /app/uploads
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

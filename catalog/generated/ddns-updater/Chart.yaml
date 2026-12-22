@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: ddns-updater
+description: Lightweight universal DDNS Updater with web UI
+type: application
+version: 1.3.26
+appVersion: v2.10.0
+home: https://github.com/qdm12/ddns-updater
+icon: https://media.sys.truenas.net/apps/ddns-updater/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/ddns-updater
+keywords:
+  - networking
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: DDNS Updater
+  homelab-apps/category: Networking
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

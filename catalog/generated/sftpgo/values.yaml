@@ -1,0 +1,51 @@
+---
+# SFTPGo: generated from the TrueNAS apps catalog
+# (community/sftpgo 1.3.23, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+# Not carried over from TrueNAS (set these yourself if the app needs them):
+#   - TrueNAS sets SFTPGO_HTTPD__BINDINGS__0__ENABLE_WEB_ADMIN from a setting that cannot be read; add it if needed.
+image:
+  repository: ghcr.io/drakkan/sftpgo
+  tag: v2.8.0@sha256:0696fa76dce518256ab2defbe64be3a2cc8ec3c64e419069ba35a877cc3f236a
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  SFTPGO_CONFIG_DIR: /var/lib/sftpgo
+  SFTPGO_DATA_PROVIDER__USERS_BASE_DIR: /srv/sftpgo/data
+  SFTPGO_DATA_PROVIDER__BACKUPS_PATH: /srv/sftpgo/backups
+  SFTPGO_GRACE_TIME: '60'
+  SFTPGO_HTTPD__BINDINGS__0__PORT: '30112'
+  SFTPGO_HTTPD__BINDINGS__0__ADDRESS: ''
+service:
+  ports:
+    http:
+      port: 30112
+ingress:
+  enabled: false
+persistence:
+  config:
+    mountPath: /var/lib/sftpgo
+    size: 5Gi
+  data:
+    mountPath: /srv/sftpgo/data
+    size: 5Gi
+  backups:
+    mountPath: /srv/sftpgo/backups
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

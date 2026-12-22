@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: change-detection
+description: Page change monitoring with alerts a breeze. The best way to monitor website changes.
+type: application
+version: 1.1.54
+appVersion: 0.71.4
+home: https://changedetection.io/
+icon: https://media.sys.truenas.net/apps/change-detection/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/change-detection
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: ChangeDetection.io
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

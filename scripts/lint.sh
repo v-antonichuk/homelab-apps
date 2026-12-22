@@ -5,14 +5,15 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 cd "$ROOT"
 
 python3 tools/sync.py --check
+python3 -P -m unittest discover -s tools/truenas -q
 yamllint -s .
 helm lint charts/library/common
+scripts/vendor-common.sh
 
 fail=0
 for chart in charts/apps/*/ catalog/generated/*/; do
   [[ -f "$chart/Chart.yaml" ]] || continue
   name=$(basename "$chart")
-  helm dependency build "$chart" >/dev/null
   if ! helm lint "$chart" -f clusters/homelab/global.yaml >/dev/null; then
     echo "LINT FAIL $name"; helm lint "$chart" -f clusters/homelab/global.yaml; fail=1; continue
   fi

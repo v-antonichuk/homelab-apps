@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: boxarr
+description: Boxarr is an automated box office tracking application that integrates with Radarr to monitor,
+  add, and manage the latest theatrical releases.
+type: application
+version: 1.0.24
+appVersion: 2.4.0
+home: https://github.com/iongpt/boxarr
+icon: https://media.sys.truenas.net/apps/boxarr/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/boxarr
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Boxarr
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

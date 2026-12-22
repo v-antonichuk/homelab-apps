@@ -1,0 +1,40 @@
+---
+# nexlore: generated from the TrueNAS apps catalog
+# (community/nexlore 1.0.31, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/derkezorm/nexlore
+  tag: 1.25.0@sha256:995449c9b9949d836cf28a16f47c9e87a79d57ee90f5d824e94eca9bddf97305
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  NEXLORE_SECRET_KEY: ''
+  NEXLORE_PORT: '30520'
+  NEXLORE_VAULT_DIR: /data/vault
+service:
+  ports:
+    http:
+      port: 30520
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /data
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

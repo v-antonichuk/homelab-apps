@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: cloudgate
+description: Publish self-hosted services through Cloudflare Tunnels and playit.gg, without port forwarding
+type: application
+version: 1.0.14
+appVersion: v0.10.2
+home: https://github.com/Elias02345/CloudGate
+icon: https://media.sys.truenas.net/apps/cloudgate/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/cloudgate
+keywords:
+  - networking
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: CloudGate
+  homelab-apps/category: Networking
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

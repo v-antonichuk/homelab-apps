@@ -1,0 +1,24 @@
+---
+apiVersion: v2
+name: pulsarr
+description: Pulsarr - Real-time Plex watchlist monitoring and content acquisition tool. Seamlessly sync
+  Plex watchlists with Sonarr and Radarr, featuring intelligent predicated content routing, multi-instance
+  support, Discord, and Apprise notifications. Automate your media library management with a modern, user
+type: application
+version: 1.0.44
+appVersion: 1.2.0
+home: https://github.com/jamcalli/Pulsarr
+icon: https://media.sys.truenas.net/apps/pulsarr/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/pulsarr
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Pulsarr
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

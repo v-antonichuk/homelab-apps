@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: tracefinity
+description: Generate custom 3D-printable Gridfinity bins from photos of your tools using AI
+type: application
+version: 1.0.19
+appVersion: 0.12.0
+home: https://www.tracefinity.net
+icon: https://media.sys.truenas.net/apps/tracefinity/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/tracefinity
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Tracefinity
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

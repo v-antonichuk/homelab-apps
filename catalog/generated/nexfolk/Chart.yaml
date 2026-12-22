@@ -1,0 +1,24 @@
+---
+apiVersion: v2
+name: nexfolk
+description: Contacts for families and small groups on your own server. Several address books per person,
+  shared with members to read or to change, birthdays in view, and a CardDAV account for iPhones and Android
+  phones.
+type: application
+version: 1.0.8
+appVersion: 0.10.1
+home: https://github.com/DerKezorm/nexfolk
+icon: https://media.sys.truenas.net/apps/nexfolk/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/nexfolk
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: nexfolk
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

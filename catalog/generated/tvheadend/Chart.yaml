@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: tvheadend
+description: TVHeadend works as a proxy server, is a TV streaming server and recorder
+type: application
+version: 1.1.28
+appVersion: 8837853a-ls288
+home: https://tvheadend.org
+icon: https://media.sys.truenas.net/apps/tvheadend/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/tvheadend
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: TVHeadend
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

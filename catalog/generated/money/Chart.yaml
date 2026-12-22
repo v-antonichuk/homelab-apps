@@ -1,0 +1,24 @@
+---
+apiVersion: v2
+name: money
+description: A modern, mobile-friendly frontend for Firefly III. Dashboard, forecast, transactions with
+  keyboard shortcuts and bulk edit, budgets, bills, rules and reports, installable as an app on phones.
+  The Firefly III token stays on the server.
+type: application
+version: 1.0.20
+appVersion: 2.8.1
+home: https://github.com/Muffy0906/firefly-money
+icon: https://media.sys.truenas.net/apps/money/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/money
+keywords:
+  - financial
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Money
+  homelab-apps/category: Financial
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

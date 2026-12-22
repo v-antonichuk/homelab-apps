@@ -1,0 +1,54 @@
+---
+# Gameyfin: generated from the TrueNAS apps catalog
+# (community/gameyfin 1.0.20, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+# Not carried over from TrueNAS (set these yourself if the app needs them):
+#   - TrueNAS sets APP_KEY from a setting that cannot be read; add it if needed.
+image:
+  repository: ghcr.io/gameyfin/gameyfin
+  tag: 2.8.2@sha256:c5645e82904cf86b291eb31ecc72441b88e2774fc2a49d9619d0601971180503
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  SERVER_PORT: '30424'
+  MANAGEMENT_SERVER_PORT: '9999'
+service:
+  ports:
+    http:
+      port: 30424
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /opt/gameyfin/data
+    size: 5Gi
+  db:
+    mountPath: /opt/gameyfin/db
+    size: 5Gi
+  logs:
+    mountPath: /opt/gameyfin/logs
+    size: 5Gi
+  plugin-data:
+    mountPath: /opt/gameyfin/plugindata
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+securityContext:
+  capabilities:
+    drop:
+      - ALL
+    add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETGID
+      - SETUID

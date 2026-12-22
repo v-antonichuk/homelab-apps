@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: actuallyfreecd
+description: Web-based audio CD ripping server with MusicBrainz metadata, AccurateRip verification, FLAC/MP3
+  encoding, artwork, logging, and optical-drive control.
+type: application
+version: 1.0.12
+appVersion: 1.0.5
+home: https://github.com/D69wookie/ActuallyFreeCD-Server
+icon: https://media.sys.truenas.net/apps/actuallyfreecd/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/actuallyfreecd
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: ActuallyFreeCD Server
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

@@ -1,0 +1,43 @@
+---
+# ActuallyFreeCD Server: generated from the TrueNAS apps catalog
+# (community/actuallyfreecd 1.0.12, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/d69wookie/actuallyfreecd-server
+  tag: 1.0.5@sha256:60d5a212f34faedc77b90556737da9e41be886101e69ff2e4a7d9556f5b7bb46
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  DEVICE_ROOT: /hostdev
+  MUSIC_ROOT: /music
+service:
+  ports:
+    http:
+      port: 8080
+ingress:
+  enabled: false
+persistence:
+  music:
+    mountPath: /music
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+securityContext:
+  capabilities:
+    drop:
+      - ALL
+    add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETGID
+      - SETUID

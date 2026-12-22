@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: makemkv
+description: MakeMKV is your one-click solution to convert video that you own into free and patents-unencumbered
+  format that can be played everywhere
+type: application
+version: 1.1.28
+appVersion: v26.12.2
+home: https://www.makemkv.com/
+icon: https://media.sys.truenas.net/apps/makemkv/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/makemkv
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: MakeMKV
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

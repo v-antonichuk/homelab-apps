@@ -1,0 +1,42 @@
+---
+# Actual Budget: generated from the TrueNAS apps catalog
+# (community/actual-budget 1.4.29, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/actualbudget/actual-server
+  tag: 26.12.0@sha256:8d54b6672b0f006b24280899baa16feb84f68b4e79b14040aaaed4227ebe3316
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  ACTUAL_PORT: '31012'
+  ACTUAL_HOSTNAME: 0.0.0.0
+  ACTUAL_SERVER_FILES: /data/server-files
+  ACTUAL_USER_FILES: /data/user-files
+  NODE_ENV: production
+service:
+  ports:
+    http:
+      port: 31012
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /data
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

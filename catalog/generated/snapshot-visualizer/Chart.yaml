@@ -1,0 +1,25 @@
+---
+apiVersion: v2
+name: snapshot-visualizer
+description: Visualise ZFS snapshots like WinDirStat. A cushion treemap, a timeline and sortable tables
+  show which datasets, snapshots and periodic snapshot tasks use your space, sorted by size, age and naming
+  schema. Reads data through the TrueNAS API; deleting selected snapshots from the web UI is optional.
+  HT
+type: application
+version: 1.0.4
+appVersion: 1.5.0
+home: https://github.com/synecho/truenas-snapshot-visualizer
+icon: https://media.sys.truenas.net/apps/snapshot-visualizer/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/snapshot-visualizer
+keywords:
+  - monitoring
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Snapshot Visualizer
+  homelab-apps/category: Monitoring
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

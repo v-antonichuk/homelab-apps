@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: libredb-studio
+description: LibreDB Studio is an open-source, self-hosted SQL IDE. A web-based client to browse, query,
+  and manage your SQL databases.
+type: application
+version: 1.0.35
+appVersion: 2.5.0
+home: https://libredb.org
+icon: https://media.sys.truenas.net/apps/libredb-studio/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/libredb-studio
+keywords:
+  - database
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: LibreDB Studio
+  homelab-apps/category: Database
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: nginx-proxy-manager
+description: Expose your services easily and securely
+type: application
+version: 1.3.22
+appVersion: 2.17.1
+home: https://nginxproxymanager.com/
+icon: https://media.sys.truenas.net/apps/nginx-proxy-manager/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/nginx-proxy-manager
+keywords:
+  - networking
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Nginx Proxy Manager
+  homelab-apps/category: Networking
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

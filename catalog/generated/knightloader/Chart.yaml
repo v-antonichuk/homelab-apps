@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: knightloader
+description: KnightLoader downloads from hosters, debrid services, torrents, Usenet and video sites in
+  one queue, fed from its web UI, a browser extension or a phone app.
+type: application
+version: 1.0.4
+appVersion: 3.1.6
+home: https://github.com/junkerderprovinz/knightloader
+icon: https://media.sys.truenas.net/apps/knightloader/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/knightloader
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: KnightLoader
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

@@ -1,0 +1,42 @@
+---
+# Tiny Media Manager: generated from the TrueNAS apps catalog
+# (community/tiny-media-manager 1.3.28, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+# Not carried over from TrueNAS (set these yourself if the app needs them):
+#   - A storage mount (/var/log/nginx) could not be read; add it if needed.
+image:
+  repository: tinymediamanager/tinymediamanager
+  tag: 5.3.6@sha256:0b8c559c9848cfb3f611aed1cbb9ba7569facb1e5ad7e1626eec615b728669e1
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  PASSWORD: ''
+service:
+  ports:
+    http:
+      port: 4000
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /data
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+securityContext:
+  capabilities:
+    drop:
+      - ALL
+    add:
+      - CHOWN
+      - SETGID
+      - SETUID

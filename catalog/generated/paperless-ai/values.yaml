@@ -1,0 +1,28 @@
+---
+# Paperless AI: generated from the TrueNAS apps catalog
+# (community/paperless-ai 1.1.34, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/clusterzx/paperless-ai
+  tag: 4.12.0@sha256:7b2e0ebbcb908eeaf8565786fba6ed6490c440bdfdb5845ff5e1a527285fb9cd
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  NODE_ENV: production
+  PAPERLESS_AI_PORT: '30226'
+service:
+  ports:
+    http:
+      port: 30226
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /app/data
+    size: 5Gi
+securityContext:
+  capabilities:
+    drop:
+      - ALL

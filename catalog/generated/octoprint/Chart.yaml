@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: octoprint
+description: Octoprint provides a snappy web interface for controlling consumer 3D printers.
+type: application
+version: 1.1.18
+appVersion: 2.0.2
+home: https://octoprint.org
+icon: https://media.sys.truenas.net/apps/octoprint/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/octoprint
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Octoprint
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

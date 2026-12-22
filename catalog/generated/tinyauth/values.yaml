@@ -1,0 +1,43 @@
+---
+# TinyAuth: generated from the TrueNAS apps catalog
+# (community/tinyauth 1.1.30, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+# Not carried over from TrueNAS (set these yourself if the app needs them):
+#   - TrueNAS sets TINYAUTH_APPURL from a setting that cannot be read; add it if needed.
+#   - TrueNAS sets TINYAUTH_AUTH_USERS from a setting that cannot be read; add it if needed.
+image:
+  repository: ghcr.io/tinyauthapp/tinyauth
+  tag: v5.2.0@sha256:220aa235c76393a73fece831d7ba967b8698d3907fd8e3c4c952f699c7b142a5
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  TINYAUTH_SERVER_ADDRESS: '[::]'
+  TINYAUTH_SERVER_PORT: '30310'
+  TINYAUTH_DATABASE_PATH: /data/tinyauth.db
+service:
+  ports:
+    http:
+      port: 30310
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /data
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

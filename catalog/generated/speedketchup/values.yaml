@@ -1,0 +1,42 @@
+---
+# SpeedKetchup: generated from the TrueNAS apps catalog
+# (community/speedketchup 1.0.10, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: gatispei/speedketchup
+  tag: 0.10.0@sha256:cc54f5a7a17b1134b9d937dfac91599ce17e4d1d07f1da87dd35f65065f9f6df
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  SPEEDKETCHUP_ADDRESS: 0.0.0.0
+  SPEEDKETCHUP_PORT: '30535'
+  SPEEDKETCHUP_FILE: /data/speedketchup-results.csv
+  SPEEDKETCHUP_INTERVAL: '10'
+  SPEEDKETCHUP_SERVER: ''
+service:
+  ports:
+    http:
+      port: 30535
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /data
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

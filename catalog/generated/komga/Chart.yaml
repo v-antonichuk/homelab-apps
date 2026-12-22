@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: komga
+description: Komga is a free and open source comics/mangas server.
+type: application
+version: 1.4.33
+appVersion: 1.30.3
+home: https://komga.org
+icon: https://media.sys.truenas.net/apps/komga/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/komga
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Komga
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

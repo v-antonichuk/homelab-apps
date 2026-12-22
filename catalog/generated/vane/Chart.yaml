@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: vane
+description: Vane is a privacy-focused AI search engine that runs locally, combining web search with LLMs
+  to deliver cited answers.
+type: application
+version: 1.0.11
+appVersion: slim-v1.12.2
+home: https://github.com/ItzCrazyKns/Vane
+icon: https://media.sys.truenas.net/apps/vane/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/vane
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Vane
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

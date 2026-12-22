@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: dropgate-server
+description: A self-hosted, privacy-first file sharing system with both hosted upload and direct P2P transfer
+  capabilities.
+type: application
+version: 1.0.16
+appVersion: 3.0.13
+home: https://diamonddigital.dev/projects/dropgate
+icon: https://media.sys.truenas.net/apps/dropgate-server/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/dropgate-server
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Dropgate Server
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

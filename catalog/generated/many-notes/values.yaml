@@ -1,0 +1,43 @@
+---
+# Many Notes: generated from the TrueNAS apps catalog
+# (community/many-notes 1.1.22, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+# Not carried over from TrueNAS (set these yourself if the app needs them):
+#   - TrueNAS sets APP_URL from a setting that cannot be read; add it if needed.
+image:
+  repository: brufdev/many-notes
+  tag: 0.19@sha256:d7565c292ed320fc2d45806c2bb66570d9d8a2e5bc0ee6048b76f9c381ed2bea
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  APP_TIMEZONE: Etc/UTC
+service:
+  ports:
+    http:
+      port: 8080
+ingress:
+  enabled: false
+persistence:
+  database:
+    mountPath: /var/www/html/database/sqlite
+    size: 5Gi
+  logs:
+    mountPath: /var/www/html/storage/logs
+    size: 5Gi
+  private:
+    mountPath: /var/www/html/storage/app/private
+    size: 5Gi
+  typesense:
+    mountPath: /var/www/html/typesense
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 33
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 33
+  runAsGroup: 33
+securityContext:
+  capabilities:
+    drop:
+      - ALL

@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: tinybench
+description: 'A toolbox of 100+ small tools that run in your browser: PDF, image, media, developer and
+  on-device AI tools.'
+type: application
+version: 1.0.1
+appVersion: 1.7.1
+home: https://tinybench.tools
+icon: https://media.sys.truenas.net/apps/tinybench/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/tinybench
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: TinyBench.Tools
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

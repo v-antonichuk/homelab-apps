@@ -1,0 +1,50 @@
+---
+# eMule Qt: generated from the TrueNAS apps catalog
+# (community/emuleqt 1.0.3, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+# Not carried over from TrueNAS (set these yourself if the app needs them):
+#   - TrueNAS sets EMULEQT_UPNP from a setting that cannot be read; add it if needed.
+#   - TrueNAS sets EMULEQT_WEB_PASSWORD from a setting that cannot be read; add it if needed.
+#   - TrueNAS sets EMULEQT_GUI from a setting that cannot be read; add it if needed.
+image:
+  repository: ghcr.io/moddermule/emuleqt
+  tag: 0.8.26@sha256:b5e3c917b0bb20ded1fd794f076edbd1e5228c1c0e828b4349f42e8daa41a3ef
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  EMULEQT_TCP_PORT: '4662'
+  EMULEQT_BT_PORT: '6881'
+  EMULEQT_WEB_PORT: '30711'
+  EMULEQT_IPC_PORT: '30712'
+  EMULEQT_GUI_PORT: '30683'
+  EMULEQT_NICK: ''
+service:
+  ports:
+    http:
+      port: 30711
+ingress:
+  enabled: false
+persistence:
+  config:
+    mountPath: /config
+    size: 5Gi
+  data:
+    mountPath: /data
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

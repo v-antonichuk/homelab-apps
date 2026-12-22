@@ -1,0 +1,24 @@
+---
+apiVersion: v2
+name: stackyard
+description: Stackyard is a self-hosted homelab dashboard. It shows your apps as a grid of tiles and folders,
+  with widgets for media, downloads, DNS, backups, disk health and weather, and health badges that appear
+  only when a service has a problem.
+type: application
+version: 1.0.10
+appVersion: 1.28.0
+home: https://stackyard.sandobserver.com
+icon: https://media.sys.truenas.net/apps/stackyard/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/stackyard
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Stackyard
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

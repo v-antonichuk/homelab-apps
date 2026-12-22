@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: searxng
+description: SearXNG is a privacy-respecting, hackable metasearch engine
+type: application
+version: 1.4.174
+appVersion: 2026.12.22-3d7dbb6a3
+home: https://github.com/searxng/searxng
+icon: https://media.sys.truenas.net/apps/searxng/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/searxng
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: SearXNG
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

@@ -1,0 +1,58 @@
+---
+# Messer Swipe (Swiparr): generated from the TrueNAS apps catalog
+# (community/swiparr 1.0.20, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/jakobbjelver/messer-swipe
+  tag: 2.7.0@sha256:420dc4998a8f615d6a6c4aaf0f62334493a634a6a710369c644227aaa7e383cc
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  URL_BASE_PATH: ''
+  PORT: '30462'
+  AUTH_SECRET: ''
+  ADMIN_USERNAME: ''
+  DATABASE_URL: file:/app/data/swiparr.db
+  PROVIDER: jellyfin
+  PROVIDER_LOCK: 'true'
+  ALLOW_PRIVATE_PROVIDER_URLS: 'false'
+  JELLYFIN_URL: ''
+  JELLYFIN_PUBLIC_URL: ''
+  JELLYFIN_USE_WATCHLIST: 'false'
+  JELLYFIN_ADMIN_USERNAME: ''
+  EMBY_URL: ''
+  EMBY_PUBLIC_URL: ''
+  EMBY_ADMIN_USERNAME: ''
+  PLEX_URL: ''
+  PLEX_PUBLIC_URL: ''
+  PLEX_TOKEN: ''
+  PLEX_ADMIN_USERNAME: ''
+  TMDB_ACCESS_TOKEN: ''
+  TMDB_DEFAULT_REGION: ''
+service:
+  ports:
+    http:
+      port: 30462
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /app/data
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

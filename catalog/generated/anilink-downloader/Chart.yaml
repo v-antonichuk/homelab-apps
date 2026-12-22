@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: anilink-downloader
+description: Download and unpack archives from hoster links via Debrid-Link
+type: application
+version: 1.1.8
+appVersion: 3.3.4
+home: https://github.com/MCmoderSD/AniLink-Downloader
+icon: https://media.sys.truenas.net/apps/anilink-downloader/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/anilink-downloader
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: AniLink-Downloader
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

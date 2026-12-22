@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: anki-sync-server
+description: Self-hosted Anki sync server with multi-user support, automated backups, and monitoring.
+  Built from official Anki source.
+type: application
+version: 1.2.22
+appVersion: 26.09.5
+home: https://github.com/chrislongros/anki-sync-server-enhanced
+icon: https://media.sys.truenas.net/apps/anki-sync-server/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/anki-sync-server
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Anki Sync Server
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

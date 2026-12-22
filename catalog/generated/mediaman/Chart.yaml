@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: mediaman
+description: Organizes, imports and transcodes a Jellyfin media library, keeping HDR, Dolby Vision and
+  every audio and subtitle track.
+type: application
+version: 1.0.11
+appVersion: 1.12.0
+home: https://github.com/MJWaters1985/MediaMan
+icon: https://media.sys.truenas.net/apps/mediaman/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/mediaman
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: MediaMan
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: plex-repairman
+description: A Discord assistant for diagnosing and repairing Plex, Sonarr and Radarr media issues, with
+  optional Seerr requests.
+type: application
+version: 1.0.4
+appVersion: 0.2.5
+home: https://github.com/chrisstoll1/plex-repair-discord-bot
+icon: https://media.sys.truenas.net/apps/plex-repairman/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/plex-repairman
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Plex Repairman
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

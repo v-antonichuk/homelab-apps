@@ -1,0 +1,43 @@
+---
+# ClamAV: generated from the TrueNAS apps catalog
+# (community/clamav 1.4.27, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: clamav/clamav
+  tag: 1.5.5@sha256:46eb6eaa5c37f92e472b9347090a5bb09f6d2ed57a0fce36af0843ddea98eddd
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  CLAMAV_NO_CLAMD: 'false'
+  CLAMAV_NO_FRESHCLAMD: 'false'
+  CLAMAV_NO_MILTERD: 'true'
+  CLAMD_STARTUP_TIMEOUT: '1800'
+  FRESHCLAMD_CHECKS: '1'
+service:
+  ports:
+    http:
+      port: 3310
+ingress:
+  enabled: false
+persistence:
+  sigdb:
+    mountPath: /var/lib/clamav
+    size: 5Gi
+  scandir:
+    mountPath: /scandir
+    size: 5Gi
+  tmp:
+    type: emptyDir
+    mountPath: /tmp
+securityContext:
+  capabilities:
+    drop:
+      - ALL
+    add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETGID
+      - SETUID

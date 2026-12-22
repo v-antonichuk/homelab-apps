@@ -1,6 +1,6 @@
 dependencies:
 - name: common
   repository: file://../../library/common
-  version: 0.1.1
-digest: sha256:a69928b3ef999602d2fed3a81ca72d9b362307dd813d7c29c721fd7e698a144d
-generated: "2026-12-22T10:46:49.053802-05:00"
+  version: 0.2.0
+digest: sha256:844dcce086d66873b76371e12d26b8219ec68f07d25b3f6cd3fe50dfca12e798
+generated: "2026-12-22T11:12:13.622181-05:00"

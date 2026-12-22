@@ -1,0 +1,24 @@
+---
+apiVersion: v2
+name: databasus
+description: Databasus is a free, open source and self-hosted tool to backup databases (with focus on
+  PostgreSQL). Make backups with different storages (S3, Google Drive, FTP, etc.) and notifications about
+  progress (Slack, Discord, Telegram, etc.)
+type: application
+version: 1.0.80
+appVersion: v3.84.0
+home: https://databasus.com
+icon: https://media.sys.truenas.net/apps/databasus/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/databasus
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Databasus
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

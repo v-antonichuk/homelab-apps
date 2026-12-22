@@ -1,0 +1,49 @@
+---
+# mitmproxy: generated from the TrueNAS apps catalog
+# (community/mitmproxy 1.1.20, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/mitmproxy/mitmproxy
+  tag: 12.3.2@sha256:1287b9c8624fb66542863408db36775f990404ad3963df85557ad430057e7687
+args:
+  - mitmweb
+  - --web-host
+  - 0.0.0.0
+  - --web-port
+  - '30138'
+  - --listen-port
+  - '30139'
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+service:
+  ports:
+    http:
+      port: 30138
+ingress:
+  enabled: false
+persistence:
+  config:
+    mountPath: /home/mitmproxy/.mitmproxy
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+securityContext:
+  capabilities:
+    drop:
+      - ALL
+    add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETGID
+      - SETUID

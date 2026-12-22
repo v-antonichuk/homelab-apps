@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: opentodo
+description: OpenTodo is a self-hosted, local-first task manager with offline sync across devices.
+type: application
+version: 1.0.33
+appVersion: 1.25.2
+home: https://open-todo.app
+icon: https://media.sys.truenas.net/apps/opentodo/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/opentodo
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: OpenTodo
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

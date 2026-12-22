@@ -1,0 +1,47 @@
+---
+# DroppedNeedle: generated from the TrueNAS apps catalog
+# (community/droppedneedle 1.0.2, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+# Not carried over from TrueNAS (set these yourself if the app needs them):
+#   - TrueNAS sets CONFIG_DIR from a setting that cannot be read; add it if needed.
+#   - TrueNAS sets CACHE_DIR from a setting that cannot be read; add it if needed.
+#   - A storage mount (config_path) could not be read; add it if needed.
+#   - A storage mount (cache_path) could not be read; add it if needed.
+#   - A storage mount (plugins_path) could not be read; add it if needed.
+#   - A storage mount (imports_path) could not be read; add it if needed.
+image:
+  repository: ghcr.io/droppedneedle/droppedneedle
+  tag: v3.5.0@sha256:c72e1043697c1653382a71cd54fd55ca8f2b6d6e496bcd2baa3913eb2b184eae
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  PORT: '30653'
+  ROOT_APP_DIR: /app
+  SHUTDOWN_GRACE_PERIOD: '20'
+service:
+  ports:
+    http:
+      port: 30653
+ingress:
+  enabled: false
+persistence:
+  media:
+    mountPath: /data
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

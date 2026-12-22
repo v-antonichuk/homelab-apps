@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: filehub
+description: Filehub is a lightweight, self-hosted file manager for sharing folders among users on your
+  own server.
+type: application
+version: 1.0.9
+appVersion: 0.4.32
+home: https://github.com/ericleung001/nas-filehub
+icon: https://media.sys.truenas.net/apps/filehub/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/filehub
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Filehub
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

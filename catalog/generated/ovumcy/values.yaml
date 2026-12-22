@@ -1,0 +1,47 @@
+---
+# Ovumcy: generated from the TrueNAS apps catalog
+# (community/ovumcy 1.0.8, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+# Not carried over from TrueNAS (set these yourself if the app needs them):
+#   - TrueNAS sets SECRET_KEY from a setting that cannot be read; add it if needed.
+image:
+  repository: ghcr.io/ovumcy/ovumcy-web
+  tag: v3.0.1@sha256:feb525ea5b7d20b465739bf5bdd1eff59a77059fce210eb3dfd04b35f2db5efb
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  PORT: '30586'
+  COOKIE_SECURE: 'false'
+service:
+  ports:
+    http:
+      port: 30586
+ingress:
+  enabled: false
+persistence:
+  tmp:
+    type: emptyDir
+    mountPath: /tmp
+  data:
+    mountPath: /app/data
+    size: 5Gi
+  fence:
+    mountPath: /app/fence
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

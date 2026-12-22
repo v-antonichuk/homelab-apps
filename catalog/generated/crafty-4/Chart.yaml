@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: crafty-4
+description: Crafty 4 is the next iteration of our Minecraft Server Wrapper/Controller/Launcher
+type: application
+version: 1.1.28
+appVersion: 4.11.2
+home: https://craftycontrol.com/
+icon: https://media.sys.truenas.net/apps/crafty-4/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/crafty-4
+keywords:
+  - games
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Crafty 4
+  homelab-apps/category: Games
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

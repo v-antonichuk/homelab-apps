@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: requestrr
+description: Requestrr is a Discord chatbot used to connect users to Sonarr/Radarr/Lidarr/Overseerr/Ombi!
+type: application
+version: 1.1.19
+appVersion: v2.1.12
+home: https://github.com/thomst08/requestrr
+icon: https://media.sys.truenas.net/apps/requestrr/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/requestrr
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Requestrr
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

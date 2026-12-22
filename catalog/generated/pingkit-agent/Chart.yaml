@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: pingkit-agent
+description: PingKit Agent watches your own network and alerts PingKit on your iPhone when the internet
+  goes down, a new device joins or a device goes offline.
+type: application
+version: 1.0.3
+appVersion: 1.0.1
+home: https://pingkit.app/agent/docker/
+icon: https://media.sys.truenas.net/apps/pingkit-agent/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/pingkit-agent
+keywords:
+  - networking
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: PingKit Agent
+  homelab-apps/category: Networking
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

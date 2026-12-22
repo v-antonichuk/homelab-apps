@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: trilium-notes
+description: Trilium Notes is a free and open-source, cross-platform hierarchical note taking application
+  with focus on building large personal knowledge bases.
+type: application
+version: 1.1.28
+appVersion: v0.108.1
+home: https://github.com/TriliumNext/Trilium
+icon: https://media.sys.truenas.net/apps/trilium-notes/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/trilium-notes
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Trilium Notes
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

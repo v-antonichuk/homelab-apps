@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: twofactor-auth
+description: 2FAuth is a web based self-hosted alternative to One Time Passcode (OTP) generators like
+  Google Authenticator, designed for both mobile and desktop.
+type: application
+version: 1.3.30
+appVersion: 10.0.0
+home: https://docs.2fauth.app/
+icon: https://media.sys.truenas.net/apps/twofactor-auth/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/twofactor-auth
+keywords:
+  - security
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: 2FAuth
+  homelab-apps/category: Security
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

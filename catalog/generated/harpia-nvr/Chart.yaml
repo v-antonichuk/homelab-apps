@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: harpia-nvr
+description: Self-hosted RTSP NVR with a PWA camera wall, kiosk mode, DVR-style playback, PTZ, audit log,
+  per-camera access, and two-factor sign-in.
+type: application
+version: 1.1.0
+appVersion: 2.0.0
+home: https://github.com/gugagaribaldo/harpia-nvr
+icon: https://media.sys.truenas.net/apps/harpia-nvr/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/harpia-nvr
+keywords:
+  - security
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Harpia NVR
+  homelab-apps/category: Security
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: nevu
+description: Nevu is a complete redesign of Plex's UI using the plex media server API.
+type: application
+version: 1.1.18
+appVersion: 1.4.3
+home: https://github.com/Ipmake/NevuForPlex
+icon: https://media.sys.truenas.net/apps/nevu/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/nevu
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Nevu
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: next-explorer
+description: A modern, self-hosted file explorer with secure access control, polished UX, and a Docker-friendly
+  deployment story.
+type: application
+version: 1.1.23
+appVersion: v4.0.1
+home: https://github.com/vikramsoni2/nextExplorer
+icon: https://media.sys.truenas.net/apps/next-explorer/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/next-explorer
+keywords:
+  - storage
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Next Explorer
+  homelab-apps/category: Storage
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

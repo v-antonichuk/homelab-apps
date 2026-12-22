@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: open-speed-test
+description: SpeedTest by OpenSpeedTest™ is a Free and Open-Source HTML5 Network Performance Estimation
+  Tool
+type: application
+version: 1.1.16
+appVersion: v2.0.9
+home: https://openspeedtest.com
+icon: https://media.sys.truenas.net/apps/open-speed-test/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/open-speed-test
+keywords:
+  - networking
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Open Speed Test
+  homelab-apps/category: Networking
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

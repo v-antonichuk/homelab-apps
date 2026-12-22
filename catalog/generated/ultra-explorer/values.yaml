@@ -1,0 +1,46 @@
+---
+# Ultra Explorer: generated from the TrueNAS apps catalog
+# (community/ultra-explorer 1.0.34, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+# Not carried over from TrueNAS (set these yourself if the app needs them):
+#   - TrueNAS sets ULTRA_LOCAL_ROOTS from a setting that cannot be read; add it if needed.
+image:
+  repository: ghcr.io/sudo-rahman/ultra-explorer
+  tag: 1.7.0@sha256:35ef54e7bb03e114723b8df2c3df1a5f0aa500d3d63e114651eef21926250ab9
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  ULTRA_BIND: 0.0.0.0:30526
+  ULTRA_DATA_DIR: /data
+  ULTRA_ADMIN_PASSWORD: ''
+  ULTRA_SECURE_COOKIES: 'false'
+service:
+  ports:
+    http:
+      port: 30526
+ingress:
+  enabled: false
+persistence:
+  tmp:
+    type: emptyDir
+    mountPath: /tmp
+  data:
+    mountPath: /data
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

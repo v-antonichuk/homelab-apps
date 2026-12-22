@@ -1,0 +1,43 @@
+---
+# Jelu: generated from the TrueNAS apps catalog
+# (community/jelu 1.1.36, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+# Not carried over from TrueNAS (set these yourself if the app needs them):
+#   - TrueNAS sets SERVER_SSL_ENABLED from a setting that cannot be read; add it if needed.
+image:
+  repository: wabayang/jelu
+  tag: 0.90.5@sha256:412d4182aef1c306b29eabd2c5c0ff01dc461133008463332fae737e32580189
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  JELU_DATABASE_PATH: /database
+  JELU_FILES_IMAGES: /files/images
+  JELU_FILES_IMPORTS: /files/imports
+service:
+  ports:
+    http:
+      port: 11111
+ingress:
+  enabled: false
+persistence:
+  config:
+    mountPath: /config
+    size: 5Gi
+  database:
+    mountPath: /database
+    size: 5Gi
+  files-images:
+    mountPath: /files/images
+    size: 5Gi
+  files-imports:
+    mountPath: /files/imports
+    size: 5Gi
+podSecurityContext:
+  runAsUser: 0
+  runAsGroup: 0
+securityContext:
+  capabilities:
+    drop:
+      - ALL

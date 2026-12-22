@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: npmplus
+description: Nginx Proxy Manager but better!
+type: application
+version: 1.1.31
+appVersion: 2026-12-19-r1
+home: https://github.com/ZoeyVid/NPMplus/
+icon: https://media.sys.truenas.net/apps/npmplus/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/npmplus
+keywords:
+  - networking
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Nginx Proxy Manager Plus
+  homelab-apps/category: Networking
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

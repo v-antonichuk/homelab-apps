@@ -1,0 +1,32 @@
+---
+# stdapi.ai: generated from the TrueNAS apps catalog
+# (community/stdapi-ai 1.0.32, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/stdapi-ai/stdapi.ai-community
+  tag: 1.20.2@sha256:7bb171eae0173b082a21ffae5c5195f3cf91c9ced63dc1e21dd1c526a6605f8f
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  ENABLE_DOCS: 'false'
+  ENABLE_REDOC: 'false'
+  GRANIAN_PORT: '30397'
+  AWS_ACCESS_KEY_ID: ''
+  AWS_SECRET_ACCESS_KEY: ''
+service:
+  ports:
+    http:
+      port: 30397
+ingress:
+  enabled: false
+podSecurityContext:
+  fsGroup: 65532
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 65532
+  runAsGroup: 65532
+securityContext:
+  capabilities:
+    drop:
+      - ALL

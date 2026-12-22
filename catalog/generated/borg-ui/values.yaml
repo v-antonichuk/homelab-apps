@@ -1,0 +1,55 @@
+---
+# Borg UI: generated from the TrueNAS apps catalog
+# (community/borg-ui 1.0.5, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+# Not carried over from TrueNAS (set these yourself if the app needs them):
+#   - TrueNAS sets LOCAL_MOUNT_POINTS from a setting that cannot be read; add it if needed.
+image:
+  repository: ainullcode/borg-ui
+  tag: 2.4.14@sha256:48a12403c0923bb7cc513d214e1d7e8acf76f9a2c059199eb5e1abfb0567a470
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  ENVIRONMENT: production
+  BASE_PATH: /
+  REDIS_HOST: disabled
+  DATA_DIR: /data
+  BORG_CACHE_DIR: /home/borg/.cache/borg
+  PORT: '30617'
+  INITIAL_ADMIN_PASSWORD: ''
+service:
+  ports:
+    http:
+      port: 30617
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /data
+    size: 5Gi
+  cache:
+    mountPath: /home/borg/.cache/borg
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL
+    add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETGID
+      - SETUID

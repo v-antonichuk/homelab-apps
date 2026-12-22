@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: subsimail
+description: Self-hosted cold email outreach that runs on your own server, not someone else's.
+type: application
+version: 1.0.23
+appVersion: 8.1.1
+home: https://subsimail.com
+icon: https://media.sys.truenas.net/apps/subsimail/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/subsimail
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: SubsiMail
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

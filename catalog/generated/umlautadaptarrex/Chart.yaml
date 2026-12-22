@@ -1,0 +1,24 @@
+---
+apiVersion: v2
+name: umlautadaptarrex
+description: UmlautAdaptarrEX presents itself to the *arrs as an indexer, sits between the *arrs and the
+  real indexers, and corrects both searches and results so that releases with umlauts or German titles
+  are reliably found, downloaded and imported.
+type: application
+version: 1.0.17
+appVersion: 1.6.0
+home: https://github.com/xpsony/UmlautAdaptarrEX
+icon: https://media.sys.truenas.net/apps/umlautadaptarrex/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/umlautadaptarrex
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: UmlautAdaptarrEX
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

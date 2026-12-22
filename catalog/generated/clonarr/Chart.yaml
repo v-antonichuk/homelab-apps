@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: clonarr
+description: Sync, build and manage quality profiles and custom formats for Radarr and Sonarr - powered
+  by TRaSH Guides.
+type: application
+version: 1.0.20
+appVersion: v3.7.0
+home: https://github.com/ProphetSe7en/clonarr
+icon: https://media.sys.truenas.net/apps/clonarr/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/clonarr
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Clonarr
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

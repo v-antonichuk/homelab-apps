@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: fladder
+description: A Simple Jellyfin frontend built on top of Flutter.
+type: application
+version: 1.0.19
+appVersion: v0.12.1
+home: https://donutware.github.io/Fladder/
+icon: https://media.sys.truenas.net/apps/fladder/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/fladder
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Fladder
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

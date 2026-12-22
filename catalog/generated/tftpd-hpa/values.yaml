@@ -1,0 +1,35 @@
+---
+# TFTP Server: generated from the TrueNAS apps catalog
+# (community/tftpd-hpa 1.3.17, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+# Not carried over from TrueNAS (set these yourself if the app needs them):
+#   - TrueNAS sets CREATE from a setting that cannot be read; add it if needed.
+#   - A storage mount (/tftpboot) could not be read; add it if needed.
+image:
+  repository: ghcr.io/truenas/containers/tftpd-hpa
+  tag: 1.0.2@sha256:b0419dc0d787e1b129258522563e74592ebfba8e9d269698f5b873eed95d146c
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  MAPFILE: ''
+  SECURE: '1'
+service:
+  ports:
+    http:
+      port: 69
+ingress:
+  enabled: false
+podSecurityContext:
+  runAsUser: 0
+  runAsGroup: 0
+securityContext:
+  capabilities:
+    drop:
+      - ALL
+    add:
+      - NET_BIND_SERVICE
+      - SETGID
+      - SETUID
+      - SYS_CHROOT

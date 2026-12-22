@@ -1,0 +1,54 @@
+---
+# Iceberg Catalog UI: generated from the TrueNAS apps catalog
+# (community/iceberg-catalog-ui 1.0.4, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+# Not carried over from TrueNAS (set these yourself if the app needs them):
+#   - TrueNAS sets AISTOR_UI_SERVER_PUBLIC_URL from a setting that cannot be read; add it if needed.
+#   - TrueNAS sets AISTOR_UI_SERVER_TLS_SELF_SIGNED from a setting that cannot be read; add it if needed.
+#   - TrueNAS sets AISTOR_UI_SERVER_TLS_CERT_FILE from a setting that cannot be read; add it if needed.
+#   - TrueNAS sets AISTOR_UI_SERVER_TLS_KEY_FILE from a setting that cannot be read; add it if needed.
+#   - TrueNAS sets AISTOR_UI_SESSION_KEY_GENERATE from a setting that cannot be read; add it if needed.
+#   - TrueNAS sets AISTOR_UI_CLUSTER_ENDPOINT from a setting that cannot be read; add it if needed.
+#   - TrueNAS sets AISTOR_UI_AUTH_ADMIN_USERS from a setting that cannot be read; add it if needed.
+#   - TrueNAS sets AISTOR_UI_SERVER_EXTRA_ORIGINS from a setting that cannot be read; add it if needed.
+image:
+  repository: ghcr.io/arturborycki/aistore-ui
+  tag: 0.5.0@sha256:0d2a126053d5aabb3e26b59aec2d2a995ad873f4cd4dbcde662eaae001ba47a4
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  AISTOR_UI_SERVER_LISTEN: :30621
+  AISTOR_UI_SERVER_METRICS_LISTEN: :9090
+  AISTOR_UI_SESSION_KEY_FILE: /var/lib/aistor-ui/session.key
+  AISTOR_UI_AUTH_BUILTIN_ENABLED: 'true'
+  AISTOR_UI_CLUSTER_ID: aistor
+  AISTOR_UI_CLUSTER_NAME: AIStor
+  AISTOR_UI_SEMANTIC_ENABLED: 'false'
+  AISTOR_UI_SEMANTIC_BUCKET: aistor-semantics
+service:
+  ports:
+    http:
+      port: 30621
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /var/lib/aistor-ui
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

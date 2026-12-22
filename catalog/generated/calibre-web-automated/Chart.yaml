@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: calibre-web-automated
+description: A web application for managing Calibre eBook libraries with automated book ingestion.
+type: application
+version: 1.0.10
+appVersion: v4.0.8
+home: https://github.com/crocodilestick/Calibre-Web-Automated
+icon: https://media.sys.truenas.net/apps/calibre-web-automated/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/calibre-web-automated
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Calibre-Web Automated
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

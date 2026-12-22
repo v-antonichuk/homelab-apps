@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: nextrans
+description: Hand over files for a while on your own server. Drawers expire by themselves, shared with
+  accounts or through a link for guests, with a mailbox for files from others.
+type: application
+version: 1.0.1
+appVersion: 0.1.1
+home: https://github.com/DerKezorm/nextrans
+icon: https://media.sys.truenas.net/apps/nextrans/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/nextrans
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: nextrans
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

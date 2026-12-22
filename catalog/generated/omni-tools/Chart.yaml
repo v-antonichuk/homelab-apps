@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: omni-tools
+description: Self-hosted collection of powerful web-based tools for everyday tasks. No ads, no tracking,
+  just fast, accessible utilities right from your browser!
+type: application
+version: 1.1.15
+appVersion: 0.7.0
+home: https://omnitools.app/
+icon: https://media.sys.truenas.net/apps/omni-tools/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/omni-tools
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Omni Tools
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

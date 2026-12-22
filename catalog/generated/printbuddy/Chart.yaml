@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: printbuddy
+description: One modern self-hosted dashboard for your 3D printer fleet.
+type: application
+version: 1.0.8
+appVersion: v0.2.5.6
+home: https://wiki.printbuddy.tech
+icon: https://media.sys.truenas.net/apps/printbuddy/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/printbuddy
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: PrintBuddy
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

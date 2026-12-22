@@ -1,0 +1,24 @@
+---
+apiVersion: v2
+name: nexdeck
+description: Live dashboard for the homelab. Cards show what Proxmox, Docker, the media and download stack,
+  DNS filters, backups and many more services are doing right now, with actions for administrators, kiosk
+  displays and notifications, in a single container with one SQLite database.
+type: application
+version: 1.0.57
+appVersion: 1.14.0
+home: https://nexdeck.nexapps.dev
+icon: https://media.sys.truenas.net/apps/nexdeck/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/nexdeck
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: nexdeck
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: kontolupe
+description: Kontolupe is a self-hosted dashboard for your comdirect bank accounts and depot with budgets,
+  forecasts, subscription radar and tax overview.
+type: application
+version: 1.0.1
+appVersion: 1.2.0
+home: https://github.com/t0m5d1n3r/kontolupe-server
+icon: https://media.sys.truenas.net/apps/kontolupe/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/kontolupe
+keywords:
+  - financial
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Kontolupe
+  homelab-apps/category: Financial
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

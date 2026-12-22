@@ -1,0 +1,24 @@
+---
+apiVersion: v2
+name: silo-s3
+description: Silo is a community-maintained fork of the MinIO server (maintained by PGSTY). S3-compatible
+  object storage with the full web console, compatible with existing MinIO data directories, MINIO_* variables
+  and mc clients.
+type: application
+version: 1.0.6
+appVersion: RELEASE.2026-12-16T00-00-00Z
+home: https://silo.pgsty.com
+icon: https://media.sys.truenas.net/apps/silo-s3/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/silo-s3
+keywords:
+  - storage
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Silo S3
+  homelab-apps/category: Storage
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

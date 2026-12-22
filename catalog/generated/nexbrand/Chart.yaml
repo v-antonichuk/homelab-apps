@@ -1,0 +1,24 @@
+---
+apiVersion: v2
+name: nexbrand
+description: 'The corporate design of your clients in one place, on your own server. Colours with print
+  values, fonts with their licence, logos, a type scale, rules and example files per client and per project,
+  with every version kept on a timeline. Contrast checks by WCAG 2.2, client reviews through a link, and '
+type: application
+version: 1.0.13
+appVersion: 0.3.0
+home: https://www.nexbrand.de
+icon: https://media.sys.truenas.net/apps/nexbrand/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/nexbrand
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: nexbrand
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: phvalheim-server
+description: Host multiple Valheim worlds, manage mods in your browser, and keep your group's mods and
+  settings in sync.
+type: application
+version: 1.0.4
+appVersion: '2.63'
+home: https://phvalheim.com
+icon: https://media.sys.truenas.net/apps/phvalheim-server/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/phvalheim-server
+keywords:
+  - games
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: PhValheim Server
+  homelab-apps/category: Games
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

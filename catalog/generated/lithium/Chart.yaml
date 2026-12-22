@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: lithium
+description: Lithium is a media server for movies, shows and music, with apps for desktop, phones and
+  TVs.
+type: application
+version: 1.0.2
+appVersion: 0.9.8
+home: https://lithium.stream
+icon: https://media.sys.truenas.net/apps/lithium/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/lithium
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Lithium
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

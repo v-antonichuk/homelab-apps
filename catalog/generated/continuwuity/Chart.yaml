@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: continuwuity
+description: Continuwuity, the official community driven continuation of conduwuit & Conduit, focusing
+  on user experience and new features.
+type: application
+version: 1.0.32
+appVersion: v26.11.1
+home: https://continuwuity.org/
+icon: https://media.sys.truenas.net/apps/continuwuity/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/continuwuity
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Continuwuity
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

@@ -1,0 +1,60 @@
+---
+# Fireshare: generated from the TrueNAS apps catalog
+# (community/fireshare 1.1.57, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: shaneisrael/fireshare
+  tag: 1.10.2@sha256:4b6d82316e8aa562acc8bd57de2b453f3bc482564d6426bc1b71da8962c896cd
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  ADMIN_USERNAME: ''
+  ADMIN_PASSWORD: ''
+  SECRET_KEY: ''
+  MINUTES_BETWEEN_VIDEO_SCANS: '5'
+  THUMBNAIL_VIDEO_LOCATION: '0'
+  DOMAIN: ''
+  DATA_DIRECTORY: /data
+  IMAGE_DIRECTORY: /images
+  VIDEO_DIRECTORY: /videos
+  PROCESSED_DIRECTORY: /processed
+service:
+  ports:
+    http:
+      port: 80
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /data
+    size: 5Gi
+  processed:
+    mountPath: /processed
+    size: 5Gi
+  videos:
+    mountPath: /videos
+    size: 5Gi
+  images:
+    mountPath: /images
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+securityContext:
+  capabilities:
+    drop:
+      - ALL
+    add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETGID
+      - SETUID

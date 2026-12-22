@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: parson
+description: Parson is a local-first music app for your own collection.
+type: application
+version: 1.0.0
+appVersion: 1.0.1
+home: https://parson.dev
+icon: https://media.sys.truenas.net/apps/parson/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/parson
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Parson
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

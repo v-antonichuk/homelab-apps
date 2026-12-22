@@ -1,0 +1,41 @@
+---
+# RTSP Stream Hub: generated from the TrueNAS apps catalog
+# (community/rtsp-stream-hub 1.0.12, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+# Not carried over from TrueNAS (set these yourself if the app needs them):
+#   - TrueNAS sets JWT_SECRET from a setting that cannot be read; add it if needed.
+image:
+  repository: ghcr.io/daddelgreis74/rtsp-stream-hub
+  tag: 1.2.1@sha256:b6f786c5726f7624ead9530c0fe3d67ad98be16d4b1290c5df27fde42519d75a
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  PORT: '30475'
+  DISABLE_VAAPI: 'false'
+service:
+  ports:
+    http:
+      port: 30475
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /usr/src/app/data
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

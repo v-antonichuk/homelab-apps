@@ -28,11 +28,12 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p dist
+          scripts/vendor-common.sh
           for chart in charts/apps/*/ catalog/generated/*/; do
             [ -f "$chart/Chart.yaml" ] || continue
-            helm dependency build "$chart"
-            helm package "$chart" -d dist
+            helm package "$chart" -d dist >/dev/null
           done
+          ls dist | wc -l
       - name: Push charts to GHCR
         env:
           OWNER: ${{ github.repository_owner }}

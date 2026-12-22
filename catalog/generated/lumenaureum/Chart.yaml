@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: lumenaureum
+description: Studio management for photographers, on a computer you own. Clients, sessions, galleries
+  and backups, all encrypted.
+type: application
+version: 1.0.23
+appVersion: 1.9.0
+home: https://lumenaureum.org
+icon: https://media.sys.truenas.net/apps/lumenaureum/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/lumenaureum
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Lumen Aureum
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

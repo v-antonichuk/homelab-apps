@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: tiny-media-manager
+description: Tiny Media Manager is a media management tool written in Java/Swing.
+type: application
+version: 1.3.28
+appVersion: 5.3.6
+home: https://www.tinymediamanager.org/
+icon: https://media.sys.truenas.net/apps/tiny-media-manager/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/tiny-media-manager
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Tiny Media Manager
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

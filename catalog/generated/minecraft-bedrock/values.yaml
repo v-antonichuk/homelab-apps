@@ -1,0 +1,58 @@
+---
+# Minecraft Server (Bedrock): generated from the TrueNAS apps catalog
+# (community/minecraft-bedrock 1.2.10, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+# Not carried over from TrueNAS (set these yourself if the app needs them):
+#   - TrueNAS sets EULA from a setting that cannot be read; add it if needed.
+#   - TrueNAS sets SERVER_UDP_PORTS from a setting that cannot be read; add it if needed.
+#   - TrueNAS sets FORCE_GAMEMODE from a setting that cannot be read; add it if needed.
+#   - TrueNAS sets ALLOW_CHEATS from a setting that cannot be read; add it if needed.
+#   - TrueNAS sets EMIT_SERVER_TELEMETRY from a setting that cannot be read; add it if needed.
+#   - TrueNAS sets ENABLE_LAN_VISIBILITY from a setting that cannot be read; add it if needed.
+#   - TrueNAS sets TEXTUREPACK_REQUIRED from a setting that cannot be read; add it if needed.
+image:
+  repository: ghcr.io/itzg/minecraft-bedrock-server
+  tag: 2026.12.2@sha256:d69fe0e4e1af551fcf3191800d35e4417002e89c5c69da07a03ead9585f58ed3
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  VERSION: LATEST
+  SERVER_NAME: Minecraft Bedrock Server
+  SERVER_PORT: '19132'
+  GAMEMODE: survival
+  DIFFICULTY: easy
+  LEVEL_TYPE: DEFAULT
+  MAX_PLAYERS: '10'
+  ONLINE_MODE: 'true'
+  VIEW_DISTANCE: '32'
+  TICK_DISTANCE: '4'
+  PLAYER_IDLE_TIMEOUT: '30'
+  LEVEL_NAME: Bedrock level
+  DEFAULT_PLAYER_PERMISSION_LEVEL: member
+service:
+  ports:
+    http:
+      port: 19132
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /data
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

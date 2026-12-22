@@ -1,0 +1,39 @@
+---
+# Itemized: generated from the TrueNAS apps catalog
+# (community/itemized 1.0.15, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/itemizedapp/itemized
+  tag: 1.18.0@sha256:ecd59e1684f4115a131d711fb1c33149be8064ce1bce0809d9ea1b1d950dee8a
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  PORT: '30639'
+  DB_PATH: /data/itemized.db
+service:
+  ports:
+    http:
+      port: 30639
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /data
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

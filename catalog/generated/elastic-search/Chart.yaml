@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: elastic-search
+description: Elasticsearch is the distributed, RESTful search and analytics engine at the heart of the
+  Elastic Stack.
+type: application
+version: 1.4.34
+appVersion: 9.6.0
+home: https://www.elastic.co
+icon: https://media.sys.truenas.net/apps/elastic-search/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/stable/elastic-search
+keywords:
+  - monitoring
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Elastic Search
+  homelab-apps/category: Monitoring
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/stable

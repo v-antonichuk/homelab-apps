@@ -1,0 +1,38 @@
+---
+# Element Web: generated from the TrueNAS apps catalog
+# (community/element-web 1.1.44, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/element-hq/element-web
+  tag: v1.12.38@sha256:12705b22eedb9345ea42b882e6296730b4c335e4dc02b7831ca2abeb79a9b99f
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  ELEMENT_WEB_PORT: '30246'
+service:
+  ports:
+    http:
+      port: 30246
+ingress:
+  enabled: false
+persistence:
+  etc-nginx-conf-d:
+    type: emptyDir
+    mountPath: /etc/nginx/conf.d
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

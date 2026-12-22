@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: kiwix-server
+description: Kiwix Server is a ZIM compatible Web server.
+type: application
+version: 1.1.17
+appVersion: 3.8.2
+home: https://github.com/kiwix/kiwix-tools
+icon: https://media.sys.truenas.net/apps/kiwix-server/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/kiwix-server
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Kiwix Server
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

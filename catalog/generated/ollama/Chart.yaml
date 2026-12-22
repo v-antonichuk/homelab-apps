@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: ollama
+description: Get up and running with Llama 3.2, Mistral, Gemma 2, and other large language models.
+type: application
+version: 1.2.104
+appVersion: 0.40.25
+home: https://github.com/ollama/ollama
+icon: https://media.sys.truenas.net/apps/ollama/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/ollama
+keywords:
+  - ai
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Ollama
+  homelab-apps/category: Ai
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

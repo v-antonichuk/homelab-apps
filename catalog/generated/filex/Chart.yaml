@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: filex
+description: filex is a self-hosted file manager with a web UI for local folders, S3, SFTP, WebDAV, FTP
+  and SMB storage, with share links, trash and versions, and full-text search.
+type: application
+version: 1.0.22
+appVersion: v0.73.2
+home: https://filex.sh
+icon: https://media.sys.truenas.net/apps/filex/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/filex
+keywords:
+  - storage
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: filex
+  homelab-apps/category: Storage
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: jackett
+description: API Support for your favorite torrent trackers
+type: application
+version: 1.1.232
+appVersion: 0.25.232
+home: https://github.com/Jackett/Jackett
+icon: https://media.sys.truenas.net/apps/jackett/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/jackett
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Jackett
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

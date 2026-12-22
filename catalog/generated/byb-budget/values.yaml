@@ -1,0 +1,40 @@
+---
+# BYB! Budget: generated from the TrueNAS apps catalog
+# (community/byb-budget 1.0.14, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+image:
+  repository: ghcr.io/johnrbrady/byb-budget
+  tag: 1.0.2@sha256:86b8672d00b4bb05c3ae21297e9988e92f421b684030705b6cd0759e1a2f6635
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  BYB_DATA_DIR: /data
+  BYB_PORT: '30473'
+  BYB_SESSION_TTL_HOURS: '720'
+service:
+  ports:
+    http:
+      port: 30473
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /data
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

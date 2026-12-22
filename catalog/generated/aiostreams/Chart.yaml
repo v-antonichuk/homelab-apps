@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: aiostreams
+description: AIOStreams consolidates multiple Stremio addons and debrid services into a single, highly
+  customisable super-addon.
+type: application
+version: 1.0.58
+appVersion: v2.39.2
+home: https://github.com/Viren070/AIOStreams
+icon: https://media.sys.truenas.net/apps/aiostreams/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/aiostreams
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: AIOStreams
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

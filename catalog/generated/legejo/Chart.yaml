@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: legejo
+description: A self-hosted EPUB library with a web reader, OPDS, Kobo sync and KOReader sync.
+type: application
+version: 1.0.25
+appVersion: 1.51.2
+home: https://github.com/jularboolean/legejo
+icon: https://media.sys.truenas.net/apps/legejo/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/legejo
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Legejo
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

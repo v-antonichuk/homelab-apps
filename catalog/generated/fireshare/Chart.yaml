@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: fireshare
+description: Share your game clips, videos, or other media via unique links.
+type: application
+version: 1.1.57
+appVersion: 1.10.2
+home: https://github.com/ShaneIsrael/fireshare
+icon: https://media.sys.truenas.net/apps/fireshare/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/fireshare
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Fireshare
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

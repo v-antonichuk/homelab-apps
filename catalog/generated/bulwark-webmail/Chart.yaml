@@ -1,0 +1,24 @@
+---
+apiVersion: v2
+name: bulwark-webmail
+description: Bulwark is a modern, self-hosted webmail suite built for Stalwart Mail Server and powered
+  by the JMAP protocol. It provides webmail, calendar, contacts, and file access through a browser-based
+  interface.
+type: application
+version: 1.0.46
+appVersion: 1.24.0
+home: https://bulwarkmail.org/
+icon: https://media.sys.truenas.net/apps/bulwark-webmail/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/bulwark-webmail
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Bulwark Webmail
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

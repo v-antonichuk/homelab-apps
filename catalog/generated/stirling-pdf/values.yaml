@@ -1,0 +1,56 @@
+---
+# Stirling PDF: generated from the TrueNAS apps catalog
+# (community/stirling-pdf 1.1.50, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+# Not carried over from TrueNAS (set these yourself if the app needs them):
+#   - TrueNAS sets LANGS from a setting that cannot be read; add it if needed.
+image:
+  repository: ghcr.io/stirling-tools/stirling-pdf
+  tag: 3.6.2@sha256:0f41c2a866925e049394adcc1cd00347501038ee30cacddf4b3a74fb0aae9660
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  DOCKER_ENABLE_SECURITY: 'false'
+service:
+  ports:
+    http:
+      port: 8080
+ingress:
+  enabled: false
+persistence:
+  tesseract-data:
+    mountPath: /usr/share/tessdata
+    size: 5Gi
+  configs:
+    mountPath: /configs
+    size: 5Gi
+  custom-files:
+    mountPath: /customFiles
+    size: 5Gi
+  logs:
+    mountPath: /logs
+    size: 5Gi
+  pipeline:
+    mountPath: /pipeline
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+securityContext:
+  capabilities:
+    drop:
+      - ALL
+    add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETGID
+      - SETUID

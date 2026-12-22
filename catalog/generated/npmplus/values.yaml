@@ -1,0 +1,46 @@
+---
+# Nginx Proxy Manager Plus: generated from the TrueNAS apps catalog
+# (community/npmplus 1.1.31, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+# Not carried over from TrueNAS (set these yourself if the app needs them):
+#   - TrueNAS sets DISABLE_HTTP from a setting that cannot be read; add it if needed.
+image:
+  repository: ghcr.io/zoeyvid/npmplus
+  tag: 2026-12-19-r1@sha256:86ca6aa6fac2fa0c9070ac7a4097f4e1588f99a72c0c8973efee05784170531a
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  HTTP_PORT: '30361'
+  HTTPS_PORT: '30362'
+  NPM_PORT: '30360'
+service:
+  ports:
+    http:
+      port: 30360
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /data
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+securityContext:
+  capabilities:
+    drop:
+      - ALL
+    add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETGID
+      - SETUID

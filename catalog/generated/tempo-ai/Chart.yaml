@@ -1,0 +1,24 @@
+---
+apiVersion: v2
+name: tempo-ai
+description: Tempo AI forecasts the French Tempo electricity tariff color (blue, white or red) two to
+  four days ahead with a small local LightGBM model trained on public RTE and Open-Meteo data. It checks
+  its own forecasts every day and exposes a REST API and a web page.
+type: application
+version: 1.0.4
+appVersion: 0.1.0
+home: https://github.com/lgm42/tempo-ai
+icon: https://media.sys.truenas.net/apps/tempo-ai/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/tempo-ai
+keywords:
+  - home-automation
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Tempo AI
+  homelab-apps/category: Home Automation
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

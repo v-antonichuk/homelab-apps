@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: bindery
+description: A self-hosted ebook and audiobook manager. It watches authors, searches indexers, sends grabs
+  to a download client and imports the result into your library.
+type: application
+version: 1.0.8
+appVersion: v1.57.0
+home: https://getbindery.dev/
+icon: https://media.sys.truenas.net/apps/bindery/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/bindery
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Bindery
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

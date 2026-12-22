@@ -1,0 +1,50 @@
+---
+# Papra: generated from the TrueNAS apps catalog
+# (community/papra 1.1.30, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+# Not carried over from TrueNAS (set these yourself if the app needs them):
+#   - TrueNAS sets APP_BASE_URL from a setting that cannot be read; add it if needed.
+#   - TrueNAS sets IS_FREE_PLAN_UNLIMITED from a setting that cannot be read; add it if needed.
+image:
+  repository: ghcr.io/papra-hq/papra
+  tag: 26.8.0-rootless@sha256:05f71d94948fb63b3db76154e292cf5a81521ee15f9f0289a39633b6f2f5e678
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  AUTH_SECRET: ''
+  PORT: '30312'
+  PROCESS_MODE: all
+  DOCUMENT_STORAGE_DRIVER: filesystem
+  DATABASE_URL: file:/app/app-data/db/db.sqlite
+  DOCUMENT_STORAGE_FILESYSTEM_ROOT: /app/app-data/documents
+  INGESTION_FOLDER_ROOT_PATH: /app/ingestion
+  INGESTION_FOLDER_ERROR_FOLDER_PATH: /app/ingestion/ingestion-error
+  INGESTION_FOLDER_POST_PROCESSING_MOVE_FOLDER_PATH: /app/ingestion/ingestion-done
+  INGESTION_FOLDER_IS_ENABLED: 'true'
+service:
+  ports:
+    http:
+      port: 30312
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /app/app-data
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

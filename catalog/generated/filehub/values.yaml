@@ -1,0 +1,49 @@
+---
+# Filehub: generated from the TrueNAS apps catalog
+# (community/filehub 1.0.9, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+# Not carried over from TrueNAS (set these yourself if the app needs them):
+#   - TrueNAS sets THUMB_ENABLE from a setting that cannot be read; add it if needed.
+#   - TrueNAS sets THUMB_VAAPI from a setting that cannot be read; add it if needed.
+image:
+  repository: ghcr.io/ericleung001/nas-filehub
+  tag: 0.4.32@sha256:9661121379b75397d4fc8e0de87d5bd2a054e7d3989508a090cfffeb9b8d6915
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  PUID: '568'
+  UID: '568'
+  USER_ID: '568'
+  PGID: '568'
+  GID: '568'
+  GROUP_ID: '568'
+  LISTEN_ADDR: :30568
+  DATA_ROOT: /data/files
+  DB_PATH: /data/filehub.db
+  THUMB_CACHE_DIR: /data/thumbs
+  SECURE_COOKIES: 'false'
+  ADMIN_USER: admin
+  ADMIN_PASSWORD: ''
+  CREDENTIALS_FILE: /data/admin-credentials.txt
+  DOTENV_FILE: /data/.env
+service:
+  ports:
+    http:
+      port: 30568
+ingress:
+  enabled: false
+persistence:
+  data:
+    mountPath: /data
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 568
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 568
+  runAsGroup: 568
+securityContext:
+  capabilities:
+    drop:
+      - ALL

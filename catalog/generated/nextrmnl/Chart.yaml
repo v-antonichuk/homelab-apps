@@ -1,0 +1,24 @@
+---
+apiVersion: v2
+name: nextrmnl
+description: SSH and SFTP in the browser for the machines in your own network. A terminal with tabs, jump
+  hosts and copy and paste like PuTTY, file transfer next to it, a vault per account for keys and passwords
+  that only the account's password opens, host keys that are checked and remembered, accounts by invita
+type: application
+version: 1.0.18
+appVersion: 0.6.1
+home: https://nextrmnl.nexapps.dev
+icon: https://media.sys.truenas.net/apps/nextrmnl/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/nextrmnl
+keywords:
+  - utilities
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: nextrmnl
+  homelab-apps/category: Utilities
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

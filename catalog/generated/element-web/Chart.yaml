@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: element-web
+description: Element-Web is a glossy Matrix collaboration client for the web.
+type: application
+version: 1.1.44
+appVersion: v1.12.38
+home: https://element.io/
+icon: https://media.sys.truenas.net/apps/element-web/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/element-web
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Element Web
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

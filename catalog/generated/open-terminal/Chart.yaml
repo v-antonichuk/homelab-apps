@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: open-terminal
+description: Open Terminal is a lightweight, self-hosted terminal that gives AI agents and automation
+  tools a dedicated environment to run commands, manage files, and execute code all through a simple API.
+type: application
+version: 1.0.63
+appVersion: 0.19.4
+home: https://github.com/open-webui/open-terminal
+icon: https://media.sys.truenas.net/apps/open-terminal/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/open-terminal
+keywords:
+  - ai
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Open Terminal
+  homelab-apps/category: Ai
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

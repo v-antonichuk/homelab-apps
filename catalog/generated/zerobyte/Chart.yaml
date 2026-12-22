@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: zerobyte
+description: Backup automation for self-hosters
+type: application
+version: 1.1.51
+appVersion: v0.47.1
+home: https://github.com/nicotsx/zerobyte
+icon: https://media.sys.truenas.net/apps/zerobyte/icons/icon.svg
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/zerobyte
+keywords:
+  - storage
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Zerobyte
+  homelab-apps/category: Storage
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

@@ -1,0 +1,42 @@
+---
+# Elastic Search: generated from the TrueNAS apps catalog
+# (stable/elastic-search 1.4.34, truenas/apps 2ce6529) by tools/truenas/generate.py.
+# Unverified: review before relying on it. Regenerate instead of editing; put overrides in
+# clusters/<cluster>/<app>.yaml. Ingress is off: enable it once the app has a login.
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+# Not carried over from TrueNAS (set these yourself if the app needs them):
+#   - TrueNAS sets ES_SETTING_XPACK_SECURITY_ENABLED from a setting that cannot be read; add it if needed.
+#   - TrueNAS sets ES_SETTING_XPACK_SECURITY_TRANSPORT_SSL_ENABLED from a setting that cannot be read; add it if needed.
+image:
+  repository: docker.elastic.co/elasticsearch/elasticsearch
+  tag: 9.6.0@sha256:af6b869f3145a0f58406a780a6a212e50f54ab52f7eee94b402790d45858cb17
+env:
+  UMASK: '002'
+  UMASK_SET: '002'
+  ES_HEAP_SIZE: 512m
+  ELASTIC_PASSWORD: ''
+  ES_SETTING_HTTP_PORT: '30003'
+  ES_SETTING_NODE_NAME: elastic_search_node
+  ES_SETTING_DISCOVERY_TYPE: single-node
+service:
+  ports:
+    http:
+      port: 30003
+ingress:
+  enabled: false
+persistence:
+  usr-share-elasticsearch-config-c:
+    type: emptyDir
+    mountPath: /usr/share/elasticsearch/config/certs
+  data:
+    mountPath: /usr/share/elasticsearch/data
+    size: 5Gi
+podSecurityContext:
+  fsGroup: 1000
+  fsGroupChangePolicy: OnRootMismatch
+  runAsUser: 1000
+  runAsGroup: 1000
+securityContext:
+  capabilities:
+    drop:
+      - ALL

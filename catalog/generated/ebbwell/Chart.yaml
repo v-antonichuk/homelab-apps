@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: ebbwell
+description: Private, self-hosted period tracker and ovulation estimator with symptothermal rules, reminders,
+  app lock, partner sharing, single sign-on and local accounts.
+type: application
+version: 1.0.14
+appVersion: 0.7.6
+home: https://github.com/Maxren2/ebbwell
+icon: https://media.sys.truenas.net/apps/ebbwell/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/ebbwell
+keywords:
+  - health
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Ebbwell
+  homelab-apps/category: Health
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

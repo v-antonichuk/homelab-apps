@@ -1,0 +1,22 @@
+---
+apiVersion: v2
+name: travelbuff
+description: Self-hosted, offline-first travel planner, location tracker, and itinerary manager.
+type: application
+version: 1.0.22
+appVersion: 8.0.1
+home: https://travelbuff.app
+icon: https://media.sys.truenas.net/apps/travelbuff/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/travelbuff
+keywords:
+  - productivity
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: TravelBuff
+  homelab-apps/category: Productivity
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community

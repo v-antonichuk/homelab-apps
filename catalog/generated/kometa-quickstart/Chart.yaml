@@ -1,0 +1,23 @@
+---
+apiVersion: v2
+name: kometa-quickstart
+description: A full interactive environment for configuring Kometa, running built-in Kometa-Team apps,
+  and reviewing their results.
+type: application
+version: 1.0.15
+appVersion: v0.10.18
+home: https://github.com/Kometa-Team/Quickstart
+icon: https://media.sys.truenas.net/apps/kometa-quickstart/icons/icon.png
+sources:
+  - https://github.com/truenas/apps/tree/master/ix-dev/community/kometa-quickstart
+keywords:
+  - media
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../../charts/library/common
+annotations:
+  homelab-apps/display-name: Kometa Quickstart
+  homelab-apps/category: Media
+  homelab-apps/tier: generated
+  homelab-apps/source: truenas/community
