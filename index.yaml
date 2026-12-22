@@ -33,6 +33,31 @@ entries:
       homelab-apps/tier: curated
     apiVersion: v2
     appVersion: 3.5.2
+    created: "2026-12-22T15:55:46.123377265Z"
+    dependencies:
+    - name: common
+      repository: file://../../library/common
+      version: 0.1.1
+    description: Solves Cloudflare challenges for Prowlarr indexers (internal, http://flaresolverr:8191).
+    digest: 26ef9503c0930abc6ad5caf7c7f6dbb7bced6e15cf108ccc5f709a876e7fbf34
+    home: https://github.com/FlareSolverr/FlareSolverr
+    icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/flaresolverr.svg
+    keywords:
+    - arr
+    - proxy
+    name: flaresolverr
+    sources:
+    - https://github.com/FlareSolverr/FlareSolverr
+    type: application
+    urls:
+    - https://v-antonichuk.github.io/homelab-apps/flaresolverr-0.1.1.tgz
+    version: 0.1.1
+  - annotations:
+      homelab-apps/category: Media Management
+      homelab-apps/display-name: FlareSolverr
+      homelab-apps/tier: curated
+    apiVersion: v2
+    appVersion: 3.5.2
     created: "2026-12-22T14:33:29.225612937Z"
     dependencies:
     - name: common
@@ -266,4 +291,4 @@ entries:
     urls:
     - https://v-antonichuk.github.io/homelab-apps/sonarr-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-22T14:33:29.224454887Z"
+generated: "2026-12-22T15:55:46.12272801Z"
