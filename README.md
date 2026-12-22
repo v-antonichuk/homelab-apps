@@ -102,6 +102,21 @@ set a username and password in the app first (port-forward:
 Jellyfin and Seerr give admin rights to whoever completes their setup wizard first: finish it
 right after installing.
 
+## Cluster add-ons: DNS names and certificates
+
+`infra/` holds the values for two add-ons installed once per cluster (via Portainer → Helm):
+
+| Add-on | What it does | Files |
+|---|---|---|
+| external-dns + OPNsense webhook | creates an Unbound host override (plus a TXT ownership record) for every Ingress under `avpit.net`, and removes it when the Ingress is deleted | `infra/external-dns/` |
+| cert-manager + Let's Encrypt | keeps a wildcard `*.avpit.net` certificate in `traefik/traefik-default-tls`, Traefik's default, so every Ingress gets a trusted certificate without per-app settings | `infra/cert-manager/` |
+
+Secrets are created by hand and never committed: `external-dns/external-dns-opnsense-secret`
+(OPNsense API key, user in a group with the `Services: Unbound` privilege) and
+`cert-manager/cloudflare-api-token` (Cloudflare token: Zone DNS Write + Zone Read on `avpit.net` only).
+Apply `infra/cert-manager/issuers.yaml` and `certificate.yaml` with `kubectl apply` after installing cert-manager.
+See ADR 0003.
+
 ## TrueNAS apps (generated)
 
 [docs/catalog/truenas.md](docs/catalog/truenas.md) lists every TrueNAS app with whether it can be

@@ -1,5 +1,11 @@
 # Changelog
 
+## [v0.6.0] - 22 Dec 2026
+
+### Added
+- `infra/external-dns/`: OPNsense Unbound host overrides for every Ingress, removed with the Ingress (ADR 0003).
+- `infra/cert-manager/`: Let's Encrypt wildcard `*.avpit.net` as Traefik's default certificate (DNS-01 via Cloudflare).
+
 ## [v0.5.0] - 22 Dec 2026
 
 ### Changed

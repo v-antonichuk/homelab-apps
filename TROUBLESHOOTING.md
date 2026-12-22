@@ -73,3 +73,27 @@ or `persistence.<name>.size` in `clusters/<cluster>/<app>.yaml`, then reinstall.
 **Symptom**: lint fails for one chart after a values change.
 **Cause**: `common` < 0.2.0 left the hash unquoted; some hashes parse as numbers.
 **Fix**: `common` 0.2.0 quotes it; rebuild the chart's `charts/` with `scripts/vendor-common.sh`.
+
+## Problem: external-dns pod in CrashLoopBackOff with "service/status was not successful: 403"
+**Symptom**: the `webhook` container exits; `external-dns` logs "connection refused localhost:8888".
+**Cause**: the OPNsense API user lacks `Services: Unbound`; `Unbound DNS: General` and `Edit Host and Domain
+Override` don't cover `api/unbound/service/*`.
+**Fix**: add `Services: Unbound` to the user's group, then `kubectl -n external-dns rollout restart deploy/external-dns-opnsense`.
+
+## Problem: external-dns webhook fails with "x509: certificate signed by unknown authority" or a name mismatch
+**Symptom**: webhook exits on start after OPNsense changed its web certificate.
+**Cause**: the webhook trusts only `infra/external-dns/opnsense-ca.pem` (OPNsense's self-signed cert, `OPNsense.internal`, expires Sep 2027).
+**Fix**: `openssl s_client -connect 192.168.0.1:443 </dev/null | openssl x509 > infra/external-dns/opnsense-ca.pem`, then
+`kubectl -n external-dns create configmap opnsense-ca --from-file=ca.pem=infra/external-dns/opnsense-ca.pem --dry-run=client -o yaml | kubectl apply -f -`
+and restart the deployment. `hostAliases` names must be lowercase (Portainer upgrade returns 500 otherwise).
+
+## Problem: hand-made OPNsense host overrides disappear
+**Symptom**: overrides you added in OPNsense are deleted a minute later.
+**Cause**: external-dns with `registry: noop` (the webhook README example) and `policy: sync` treats every record as its own.
+**Fix**: keep `registry: txt` as in `infra/external-dns/values.yaml`; it only deletes records with a `homelab` TXT owner record.
+
+## Problem: browser shows "TRAEFIK DEFAULT CERT" or the certificate expired
+**Symptom**: `https://<app>.avpit.net` warns about the certificate.
+**Cause**: secret `traefik/traefik-default-tls` is missing or stale; usually the Cloudflare token was revoked or expired.
+**Fix**: `kubectl -n traefik describe certificate wildcard-avpit-net` and `kubectl -n traefik get challenges`; replace
+`cert-manager/cloudflare-api-token` (key `api-token`) with a new token (Zone DNS Write + Zone Read on avpit.net).

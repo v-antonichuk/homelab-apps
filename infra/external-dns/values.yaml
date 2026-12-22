@@ -1,0 +1,62 @@
+# external-dns -> OPNsense Unbound host overrides for every Ingress under avpit.net.
+# Chart: external-dns/external-dns 1.24.0 (https://kubernetes-sigs.github.io/external-dns/).
+# Secret external-dns-opnsense-secret (api_key, api_secret) is created by hand, never committed.
+fullnameOverride: external-dns-opnsense
+logLevel: info
+interval: 1m
+provider:
+  name: webhook
+  webhook:
+    image:
+      repository: ghcr.io/crutonjohn/external-dns-opnsense-webhook
+      tag: v1.0.0
+    env:
+      - name: OPNSENSE_API_KEY
+        valueFrom:
+          secretKeyRef:
+            name: external-dns-opnsense-secret
+            key: api_key
+      - name: OPNSENSE_API_SECRET
+        valueFrom:
+          secretKeyRef:
+            name: external-dns-opnsense-secret
+            key: api_secret
+      # The OPNsense web certificate (self-signed) names only OPNsense.internal: reach it by that
+      # name (hostAliases) and trust that certificate alone (ConfigMap opnsense-ca, from opnsense-ca.pem).
+      - name: OPNSENSE_HOST
+        value: https://opnsense.internal
+      - name: OPNSENSE_SKIP_TLS_VERIFY
+        value: "false"
+      - name: SSL_CERT_FILE
+        value: /etc/opnsense-ca/ca.pem
+    extraVolumeMounts:
+      - name: opnsense-ca
+        mountPath: /etc/opnsense-ca
+        readOnly: true
+    livenessProbe:
+      httpGet:
+        path: /healthz
+        port: http-webhook
+      initialDelaySeconds: 10
+      timeoutSeconds: 5
+    readinessProbe:
+      httpGet:
+        path: /readyz
+        port: http-webhook
+      initialDelaySeconds: 10
+      timeoutSeconds: 5
+hostAliases:
+  - ip: 192.168.0.1
+    hostnames: ["opnsense.internal"]
+extraVolumes:
+  - name: opnsense-ca
+    configMap:
+      name: opnsense-ca
+extraArgs:
+  - --ignore-ingress-tls-spec
+sources: ["ingress"]
+domainFilters: ["avpit.net"]
+# sync deletes records whose Ingress is gone; the txt registry limits that to records it created.
+policy: sync
+registry: txt
+txtOwnerId: homelab

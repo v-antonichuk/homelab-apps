@@ -1,0 +1,8 @@
+# cert-manager for a Let's Encrypt wildcard *.avpit.net (DNS-01 via Cloudflare).
+# Chart: jetstack/cert-manager v1.22.0 (https://charts.jetstack.io), release cert-manager, namespace cert-manager.
+crds:
+  enabled: true
+# Check the _acme-challenge record on public resolvers, not OPNsense, which also answers for avpit.net.
+extraArgs:
+  - --dns01-recursive-nameservers-only
+  - --dns01-recursive-nameservers=1.1.1.1:53,8.8.8.8:53
