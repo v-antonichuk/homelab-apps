@@ -1,0 +1,269 @@
+apiVersion: v1
+entries:
+  bazarr:
+  - annotations:
+      homelab-apps/category: Media Management
+      homelab-apps/display-name: Bazarr
+      homelab-apps/tier: curated
+    apiVersion: v2
+    appVersion: 1.6.3
+    created: "2026-12-22T14:33:29.225100317Z"
+    dependencies:
+    - name: common
+      repository: file://../../library/common
+      version: 0.1.0
+    description: Subtitle manager for Sonarr and Radarr libraries.
+    digest: 20e2dc0ed6a53329fafbea7a2a513f68e7f08b815ff737b99e37037f6ce98849
+    home: https://www.bazarr.media
+    icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/bazarr.svg
+    keywords:
+    - arr
+    - subtitles
+    name: bazarr
+    sources:
+    - https://github.com/morpheus65535/bazarr
+    type: application
+    urls:
+    - https://v-antonichuk.github.io/homelab-apps/bazarr-0.2.0.tgz
+    version: 0.2.0
+  flaresolverr:
+  - annotations:
+      homelab-apps/category: Media Management
+      homelab-apps/display-name: FlareSolverr
+      homelab-apps/tier: curated
+    apiVersion: v2
+    appVersion: 3.5.2
+    created: "2026-12-22T14:33:29.225612937Z"
+    dependencies:
+    - name: common
+      repository: file://../../library/common
+      version: 0.1.0
+    description: Solves Cloudflare challenges for Prowlarr indexers (internal, http://flaresolverr:8191).
+    digest: d998623c4377083ce49288a627503b5f046464bfb1894b5dc822b677e7d7556b
+    home: https://github.com/FlareSolverr/FlareSolverr
+    icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/flaresolverr.svg
+    keywords:
+    - arr
+    - proxy
+    name: flaresolverr
+    sources:
+    - https://github.com/FlareSolverr/FlareSolverr
+    type: application
+    urls:
+    - https://v-antonichuk.github.io/homelab-apps/flaresolverr-0.1.0.tgz
+    version: 0.1.0
+  jellyfin:
+  - annotations:
+      homelab-apps/category: Media Servers
+      homelab-apps/display-name: Jellyfin
+      homelab-apps/tier: curated
+    apiVersion: v2
+    appVersion: "12.4"
+    created: "2026-12-22T14:33:29.226118194Z"
+    dependencies:
+    - name: common
+      repository: file://../../library/common
+      version: 0.1.0
+    description: 'Free media server: streams your movies, TV and music to TVs, phones
+      and browsers.'
+    digest: 66bccb9c5b7c8b584112a16210c96f94a097b81bd772787de5f043daa55d4868
+    home: https://jellyfin.org
+    icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/jellyfin.svg
+    keywords:
+    - media
+    - streaming
+    name: jellyfin
+    sources:
+    - https://github.com/jellyfin/jellyfin
+    type: application
+    urls:
+    - https://v-antonichuk.github.io/homelab-apps/jellyfin-0.1.0.tgz
+    version: 0.1.0
+  lidarr:
+  - annotations:
+      homelab-apps/category: Media Management
+      homelab-apps/display-name: Lidarr
+      homelab-apps/tier: curated
+    apiVersion: v2
+    appVersion: 3.1.6.5079
+    created: "2026-12-22T14:33:29.226609996Z"
+    dependencies:
+    - name: common
+      repository: file://../../library/common
+      version: 0.1.0
+    description: Music collection manager for Usenet and torrents.
+    digest: 921e63b4073b48ca46acafe3a6152b33098707b1d9e96867bed0a14f6a773fa3
+    home: https://lidarr.audio
+    icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/lidarr.svg
+    keywords:
+    - arr
+    - music
+    name: lidarr
+    sources:
+    - https://github.com/Lidarr/Lidarr
+    type: application
+    urls:
+    - https://v-antonichuk.github.io/homelab-apps/lidarr-0.1.0.tgz
+    version: 0.1.0
+  prowlarr:
+  - annotations:
+      homelab-apps/category: Media Management
+      homelab-apps/display-name: Prowlarr
+      homelab-apps/tier: curated
+    apiVersion: v2
+    appVersion: 3.2.1.5871
+    created: "2026-12-22T14:33:29.227020886Z"
+    dependencies:
+    - name: common
+      repository: file://../../library/common
+      version: 0.1.0
+    description: Indexer manager that syncs Usenet and torrent indexers to the other
+      *arr apps.
+    digest: 45226277634b5c06226fd8d7a661168c3971b92ec3f9114c1fdf18a2b204d5f1
+    home: https://prowlarr.com
+    icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/prowlarr.svg
+    keywords:
+    - arr
+    - indexer
+    name: prowlarr
+    sources:
+    - https://github.com/Prowlarr/Prowlarr
+    type: application
+    urls:
+    - https://v-antonichuk.github.io/homelab-apps/prowlarr-0.1.0.tgz
+    version: 0.1.0
+  qbittorrent:
+  - annotations:
+      homelab-apps/category: Downloaders
+      homelab-apps/display-name: qBittorrent
+      homelab-apps/tier: curated
+    apiVersion: v2
+    appVersion: 5.3.1
+    created: "2026-12-22T14:33:29.227491037Z"
+    dependencies:
+    - name: common
+      repository: file://../../library/common
+      version: 0.1.0
+    description: BitTorrent client with a web UI. Temporary admin password is printed
+      in the pod log on first start.
+    digest: 9fcbda4edc2e01093633b82fe2cf76a460ac6d3818078260eccff358b77dccab
+    home: https://www.qbittorrent.org
+    icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/qbittorrent.svg
+    keywords:
+    - torrent
+    - download
+    name: qbittorrent
+    sources:
+    - https://github.com/qbittorrent/qBittorrent
+    type: application
+    urls:
+    - https://v-antonichuk.github.io/homelab-apps/qbittorrent-0.1.0.tgz
+    version: 0.1.0
+  radarr:
+  - annotations:
+      homelab-apps/category: Media Management
+      homelab-apps/display-name: Radarr
+      homelab-apps/tier: curated
+    apiVersion: v2
+    appVersion: 7.0.3.10918
+    created: "2026-12-22T14:33:29.227970797Z"
+    dependencies:
+    - name: common
+      repository: file://../../library/common
+      version: 0.1.0
+    description: 'Movie collection manager: finds, downloads and organises movies
+      via Usenet and torrents.'
+    digest: 369be9011ab71300691f88c2cb71eff2c9c9777cd9d2581bec96d4a940760e86
+    home: https://radarr.video
+    icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/radarr.svg
+    keywords:
+    - arr
+    - movies
+    name: radarr
+    sources:
+    - https://github.com/Radarr/Radarr
+    type: application
+    urls:
+    - https://v-antonichuk.github.io/homelab-apps/radarr-0.1.0.tgz
+    version: 0.1.0
+  sabnzbd:
+  - annotations:
+      homelab-apps/category: Downloaders
+      homelab-apps/display-name: SABnzbd
+      homelab-apps/tier: curated
+    apiVersion: v2
+    appVersion: 5.2.0
+    created: "2026-12-22T14:33:29.228477957Z"
+    dependencies:
+    - name: common
+      repository: file://../../library/common
+      version: 0.1.0
+    description: Usenet (NZB) downloader with a web UI.
+    digest: cac410cdd324a3854d0c42da984f2900dfd1df8888119a0721a7cce936eb9f1b
+    home: https://sabnzbd.org
+    icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/sabnzbd.svg
+    keywords:
+    - usenet
+    - download
+    name: sabnzbd
+    sources:
+    - https://github.com/sabnzbd/sabnzbd
+    type: application
+    urls:
+    - https://v-antonichuk.github.io/homelab-apps/sabnzbd-0.2.0.tgz
+    version: 0.2.0
+  seerr:
+  - annotations:
+      homelab-apps/category: Media Management
+      homelab-apps/display-name: Seerr
+      homelab-apps/tier: curated
+    apiVersion: v2
+    appVersion: 3.5.2
+    created: "2026-12-22T14:33:29.228913022Z"
+    dependencies:
+    - name: common
+      repository: file://../../library/common
+      version: 0.1.0
+    description: Request page for movies and TV shows, integrated with Jellyfin, Radarr
+      and Sonarr.
+    digest: 56d8efd028eb025db57d53a6975ff455f010e1a73361c82e2a9e3d489746218e
+    home: https://github.com/seerr-team/seerr
+    icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/seerr.svg
+    keywords:
+    - arr
+    - requests
+    name: seerr
+    sources:
+    - https://github.com/seerr-team/seerr
+    type: application
+    urls:
+    - https://v-antonichuk.github.io/homelab-apps/seerr-0.1.0.tgz
+    version: 0.1.0
+  sonarr:
+  - annotations:
+      homelab-apps/category: Media Management
+      homelab-apps/display-name: Sonarr
+      homelab-apps/tier: curated
+    apiVersion: v2
+    appVersion: 4.0.20.3014
+    created: "2026-12-22T14:33:29.229344862Z"
+    dependencies:
+    - name: common
+      repository: file://../../library/common
+      version: 0.1.0
+    description: 'TV series manager: monitors, downloads and organises episodes via
+      Usenet and torrents.'
+    digest: 6e06a284dfaa4d9e8adf824bbc91146fb98d5944424a4cab151ecd80ee623ad5
+    home: https://sonarr.tv
+    icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/sonarr.svg
+    keywords:
+    - arr
+    - tv
+    name: sonarr
+    sources:
+    - https://github.com/Sonarr/Sonarr
+    type: application
+    urls:
+    - https://v-antonichuk.github.io/homelab-apps/sonarr-0.1.0.tgz
+    version: 0.1.0
+generated: "2026-12-22T14:33:29.224454887Z"
