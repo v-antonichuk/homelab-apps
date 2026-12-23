@@ -1,5 +1,11 @@
 # Changelog
 
+## [v0.7.7] - 23 Dec 2026
+
+### Added
+- external-dns also reads Services: one annotated `external-dns.kubernetes.io/hostname` gets an OPNsense
+  record (Omni's LoadBalancer, `omni.avpit.net`). The `external-dns.alpha.` prefix is ignored by v0.24.
+
 ## [v0.7.6] - 23 Dec 2026
 
 ### Changed
