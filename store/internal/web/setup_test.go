@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"io"
 	"log/slog"
+	"maps"
 	"net/http"
 	"net/http/cookiejar"
 	"net/http/httptest"
@@ -39,6 +40,8 @@ type env struct {
 	mu      sync.Mutex
 	calls   []map[string]any // install bodies and uninstall requests Portainer received
 	expired bool
+	refuse  bool // Portainer rejects namespace creation (recorded 400)
+	cfg     *config.Config
 }
 
 func newEnv(t *testing.T) *env {
@@ -72,9 +75,11 @@ func newEnv(t *testing.T) *env {
 	}
 	pc, _ := portainer.New(pt.URL, pt.Client(), 1)
 	cfg := &config.Config{RepoURL: e.repo, Namespaces: []string{"media", "tools"}, IconHosts: []string{"127.0.0.1"},
-		TrustedProxies: []netip.Prefix{netip.MustParsePrefix("10.244.0.0/16")},
+		CategoryNamespaces: maps.Clone(config.DefaultCategoryNamespaces),
+		TrustedProxies:     []netip.Prefix{netip.MustParsePrefix("10.244.0.0/16")},
 		BaseValues: map[string]any{"global": map[string]any{"domain": "avpit.net", "timezone": "America/New_York"},
 			"ingress": map[string]any{"className": "traefik"}}}
+	e.cfg = cfg
 	srv := &Server{Cfg: cfg, Catalog: cat, Portainer: pc, IconHTTP: icons.Client(), Version: "test",
 		Log: slog.New(slog.NewTextHandler(io.Discard, nil))}
 	h, err := srv.Handler()
@@ -112,6 +117,10 @@ func (e *env) portainer(w http.ResponseWriter, r *http.Request) {
 		reply(http.StatusUnprocessableEntity, "auth-invalid.json", false)
 	case e.expired || r.Header.Get("Authorization") != "Bearer "+token:
 		w.WriteHeader(http.StatusUnauthorized)
+	case p == "/api/kubernetes/1/namespaces" && r.Method == http.MethodPost && e.refuse:
+		reply(http.StatusBadRequest, "namespace-invalid.json", false)
+	case p == "/api/kubernetes/1/namespaces" && r.Method == http.MethodPost:
+		e.calls = append(e.calls, map[string]any{"createNamespace": body["Name"]})
 	case p == "/api/kubernetes/1/namespaces":
 		reply(http.StatusOK, "namespaces.json", false)
 	case p == "/api/endpoints/1/kubernetes/helm" && r.Method == http.MethodGet:

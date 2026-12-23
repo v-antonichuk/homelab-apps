@@ -1,5 +1,12 @@
 # Changelog
 
+## [v0.8.0] - 23 Dec 2026
+
+### Added
+- App Store: each app goes to its category's namespace by default (`media`, `productivity`, `network`, …),
+  created through Portainer on its first install; `STORE_CATEGORY_NAMESPACES` changes the table (ADR 0005).
+  Chart `app-store` 0.1.6.
+
 ## [v0.7.9] - 23 Dec 2026
 
 ### Changed

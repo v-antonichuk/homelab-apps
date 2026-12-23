@@ -26,6 +26,29 @@ Installs start from `STORE_BASE_VALUES` (the cluster's `global.yaml`) and the fo
 fields it shows, so values set elsewhere (in Portainer's editor, say) survive *Configure*.
 An install never replaces an existing release with the same name and namespace.
 
+## Namespaces
+
+Each app goes to its category's namespace by default, created on its first install:
+
+| Namespace | Categories |
+|---|---|
+| `media` | Media, Media Management, Media Servers, Downloaders |
+| `productivity` | Productivity, Financial, Health, Utilities |
+| `network` | Networking |
+| `storage` | Storage, Backup |
+| `security` | Security, Authentication |
+| `games` | Games |
+| `observability` | Monitoring (the cluster's own `monitoring` is left alone) |
+| `ai` | Ai |
+| `home` | Home Automation |
+| `tools` | Management, Database, Development |
+
+The form offers the existing namespaces that `STORE_NAMESPACES` or this table allows, plus the app's own
+category namespace marked *(new)* when it doesn't exist yet. Only that one can be created, as you through
+Portainer, so its rights apply; a system namespace, `default` and `kube-*` never are. New namespaces get the
+cluster's default pod security (`baseline` on Talos). Uninstalling never removes a namespace, because the
+app's volumes stay in it.
+
 ## Settings
 
 All by environment variable; the chart's `values.yaml` sets the first three.
@@ -38,7 +61,8 @@ All by environment variable; the chart's `values.yaml` sets the first three.
 | `STORE_PORTAINER_CA_PEM` / `_CA_FILE` | system roots | CA that signed Portainer's certificate |
 | `STORE_PORTAINER_SERVER_NAME` | URL host | name in Portainer's certificate, when the URL uses another |
 | `STORE_BASE_VALUES` / `_FILE` | empty | YAML every install starts from |
-| `STORE_NAMESPACES` | all non-system | namespaces offered for installs (comma-separated) |
+| `STORE_NAMESPACES` | all non-system | existing namespaces offered for installs (comma-separated) |
+| `STORE_CATEGORY_NAMESPACES` | the table above | `Category=namespace,…` replaces the table; `off` creates none |
 | `STORE_TRUSTED_PROXIES` | none | CIDRs whose `X-Forwarded-For` is believed (for the login lockout) |
 | `STORE_ICON_HOSTS` | `media.sys.truenas.net` | hosts app icons may be fetched from |
 | `STORE_LISTEN` | `:8080` | listen address |

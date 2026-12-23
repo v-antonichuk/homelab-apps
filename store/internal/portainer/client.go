@@ -125,22 +125,26 @@ func (c *Client) Uninstall(ctx context.Context, jwt, namespace, name string) err
 	return c.do(ctx, jwt, http.MethodDelete, c.helmPath(name), url.Values{"namespace": {namespace}}, nil, nil)
 }
 
-// Namespaces lists the non-system namespaces the user can see.
-func (c *Client) Namespaces(ctx context.Context, jwt string) ([]string, error) {
-	var raw []struct {
-		Name     string `json:"Name"`
-		IsSystem bool   `json:"IsSystem"`
-	}
-	if err := c.do(ctx, jwt, http.MethodGet, "/api/kubernetes/"+strconv.Itoa(c.endpoint)+"/namespaces", nil, nil, &raw); err != nil {
-		return nil, err
-	}
-	var out []string
-	for _, n := range raw {
-		if !n.IsSystem {
-			out = append(out, n.Name)
-		}
-	}
-	return out, nil
+// Namespace is one namespace the user can see; System ones (kube-system, Portainer's own) are never offered.
+type Namespace struct {
+	Name   string `json:"Name"`
+	System bool   `json:"IsSystem"`
+}
+
+// Namespaces lists the namespaces the user can see.
+func (c *Client) Namespaces(ctx context.Context, jwt string) ([]Namespace, error) {
+	var out []Namespace
+	err := c.do(ctx, jwt, http.MethodGet, c.namespacesPath(), nil, nil, &out)
+	return out, err
+}
+
+// CreateNamespace creates a namespace; Portainer decides whether the user may.
+func (c *Client) CreateNamespace(ctx context.Context, jwt, name string) error {
+	return c.do(ctx, jwt, http.MethodPost, c.namespacesPath(), nil, map[string]string{"Name": name}, nil)
+}
+
+func (c *Client) namespacesPath() string {
+	return "/api/kubernetes/" + strconv.Itoa(c.endpoint) + "/namespaces"
 }
 
 func (c *Client) helmPath(name string) string {

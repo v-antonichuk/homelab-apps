@@ -187,3 +187,68 @@ func TestInstalledBannerSaysRemoved(t *testing.T) {
 		t.Fatal("uninstall banner shows the install message")
 	}
 }
+
+func TestCategoryNamespace(t *testing.T) {
+	e := newEnv(t)
+	csrf := e.login()
+	// Agent Hub is Monitoring: observability, which doesn't exist yet.
+	_, body, _ := e.get("/install?name=agent-hub")
+	if !strings.Contains(body, `<option value="observability" selected>observability (new)</option>`) ||
+		!strings.Contains(body, "created on install") {
+		t.Fatal("install form doesn't offer the new category namespace")
+	}
+	for _, not := range []string{">monitoring<", ">kube-system<", ">portainer<", ">games"} {
+		if strings.Contains(body, not) {
+			t.Errorf("namespace %s offered", not)
+		}
+	}
+	// Radarr is Media Management: media exists, nothing to create.
+	_, body, _ = e.get("/install?name=radarr")
+	if !strings.Contains(body, `<option value="media" selected>media</option>`) || strings.Contains(body, "(new)") {
+		t.Fatal("radarr form")
+	}
+
+	form := url.Values{"csrf": {csrf}, "app": {"agent-hub"}, "release": {"agent-hub"},
+		"q.AGENT_HUB_VIEWER_PASSWORD": {"correct-horse-battery"}, "vol.data.size": {"10Gi"}, "image.tag": {"0.8.0"}}
+	for _, ns := range []string{"games", "kube-system", "monitoring"} {
+		form.Set("namespace", ns)
+		if code, body, _ := e.post("/install", form); code != http.StatusUnprocessableEntity || !strings.Contains(body, "Choose one of the namespaces") {
+			t.Fatalf("namespace %s: %d", ns, code)
+		}
+	}
+	if len(e.calls) != 0 {
+		t.Fatalf("Portainer changed on a rejected form: %v", e.calls)
+	}
+
+	e.mu.Lock()
+	e.refuse = true
+	e.mu.Unlock()
+	form.Set("namespace", "observability")
+	if code, body, _ := e.post("/install", form); code != http.StatusUnprocessableEntity ||
+		!strings.Contains(body, "Portainer refused to create namespace observability") {
+		t.Fatalf("refused namespace: %d %s", code, body)
+	}
+	if len(e.calls) != 0 {
+		t.Fatalf("installed without its namespace: %v", e.calls)
+	}
+
+	e.mu.Lock()
+	e.refuse = false
+	e.mu.Unlock()
+	if code, _, _ := e.post("/install", form); code != http.StatusSeeOther {
+		t.Fatalf("install: %d", code)
+	}
+	if len(e.calls) != 2 || e.calls[0]["createNamespace"] != "observability" || e.calls[1]["namespace"] != "observability" {
+		t.Fatalf("calls = %v", e.calls)
+	}
+}
+
+func TestCategoryNamespaceNeverSystem(t *testing.T) {
+	e := newEnv(t)
+	e.login()
+	e.cfg.CategoryNamespaces["monitoring"] = "portainer" // a system namespace in the recorded list
+	_, body, _ := e.get("/install?name=agent-hub")
+	if strings.Contains(body, ">portainer") || strings.Contains(body, "(new)") {
+		t.Fatal("system namespace offered")
+	}
+}

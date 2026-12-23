@@ -18,7 +18,8 @@
     <input id="release" name="release" value="{{$p.Name}}" required maxlength="53" autocomplete="off" aria-describedby="release-help">
     <p class="help" id="release-help">Also the default web address: https://&lt;name&gt;.&lt;domain&gt;.</p>
     <label for="namespace">Namespace</label>
-    <select id="namespace" name="namespace">{{range $p.Namespaces}}<option value="{{.}}" {{if eq . $p.Namespace}}selected{{end}}>{{.}}</option>{{end}}</select>
+    <select id="namespace" name="namespace"{{if $p.Create}} aria-describedby="namespace-help"{{end}}>{{range $p.Namespaces}}<option value="{{.}}" {{if eq . $p.Namespace}}selected{{end}}>{{.}}{{if eq . $p.Create}} (new){{end}}</option>{{end}}</select>
+    {{with $p.Create}}<p class="help" id="namespace-help">{{.}} is this app's category namespace; it is created on install.</p>{{end}}
   {{end}}
   </fieldset>
   {{range $p.Form.Sections}}

@@ -9,6 +9,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 )
 
@@ -49,6 +50,10 @@ func fake(t *testing.T) (*Client, *[]call) {
 			reply(http.StatusOK, "release-it-tools.json")
 		case r.URL.Path == "/api/endpoints/1/kubernetes/helm/does-not-exist":
 			reply(http.StatusNotFound, "release-missing.json")
+		case r.URL.Path == "/api/kubernetes/1/namespaces" && r.Method == http.MethodPost && c.Body["Name"] == "ai":
+			reply(http.StatusOK, "")
+		case r.URL.Path == "/api/kubernetes/1/namespaces" && r.Method == http.MethodPost:
+			reply(http.StatusBadRequest, "namespace-invalid.json")
 		case r.URL.Path == "/api/kubernetes/1/namespaces":
 			reply(http.StatusOK, "namespaces.json")
 		case r.Method == http.MethodPost && r.URL.Path == "/api/endpoints/1/kubernetes/helm":
@@ -108,12 +113,11 @@ func TestReadCalls(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	system := map[string]bool{}
 	for _, n := range ns {
-		if n == "kube-system" || n == "kube-node-lease" {
-			t.Fatalf("system namespace %s listed", n)
-		}
+		system[n.Name] = n.System
 	}
-	if len(ns) != 10 {
+	if len(ns) != 14 || !system["kube-system"] || !system["portainer"] || system["media"] || system["monitoring"] {
 		t.Fatalf("namespaces = %v", ns)
 	}
 }
@@ -150,6 +154,18 @@ func TestWriteCalls(t *testing.T) {
 	if d := (*calls)[1]; d.Method != http.MethodDelete || d.Path != "/api/endpoints/1/kubernetes/helm/agent-hub" ||
 		d.Query != "namespace=tools" {
 		t.Fatalf("uninstall request = %+v", d)
+	}
+	if err := c.CreateNamespace(ctx, jwt, "ai"); err != nil {
+		t.Fatal(err)
+	}
+	if n := (*calls)[2]; n.Method != http.MethodPost || n.Path != "/api/kubernetes/1/namespaces" || n.Body["Name"] != "ai" ||
+		n.Auth != "Bearer "+jwt {
+		t.Fatalf("create namespace request = %+v", n)
+	}
+	var pe *Error
+	if err := c.CreateNamespace(ctx, jwt, "Bad_Name"); !errors.As(err, &pe) || pe.Status != http.StatusBadRequest ||
+		!strings.Contains(pe.Details, "RFC 1123") {
+		t.Fatalf("invalid namespace: %v", err)
 	}
 }
 

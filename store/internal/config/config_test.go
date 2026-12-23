@@ -61,3 +61,30 @@ func TestLoadRejects(t *testing.T) {
 		}
 	}
 }
+
+func TestCategoryNamespaces(t *testing.T) {
+	need := map[string]string{"STORE_REPO_URL": "https://v-antonichuk.github.io/homelab-apps",
+		"STORE_PORTAINER_URL": "https://portainer.portainer.svc:9443"}
+	c, err := Load(env(need))
+	if err != nil || c.CategoryNamespaces["media management"] != "media" || c.CategoryNamespaces["monitoring"] != "observability" {
+		t.Fatalf("default: %v %v", c.CategoryNamespaces, err)
+	}
+	c.CategoryNamespaces["media"] = "changed"
+	if DefaultCategoryNamespaces["media"] != "media" {
+		t.Fatal("Load handed out the shared default map")
+	}
+	need["STORE_CATEGORY_NAMESPACES"] = "Media Management=arr, Games=games"
+	if c, err = Load(env(need)); err != nil || len(c.CategoryNamespaces) != 2 || c.CategoryNamespaces["media management"] != "arr" {
+		t.Fatalf("override: %v %v", c.CategoryNamespaces, err)
+	}
+	need["STORE_CATEGORY_NAMESPACES"] = "off"
+	if c, err = Load(env(need)); err != nil || len(c.CategoryNamespaces) != 0 {
+		t.Fatalf("off: %v %v", c.CategoryNamespaces, err)
+	}
+	for _, bad := range []string{"Media=kube-system", "Media=default", "Media=Media_Apps", "Media", "=media"} {
+		need["STORE_CATEGORY_NAMESPACES"] = bad
+		if _, err := Load(env(need)); err == nil || !strings.Contains(err.Error(), "STORE_CATEGORY_NAMESPACES") {
+			t.Errorf("%q accepted", bad)
+		}
+	}
+}

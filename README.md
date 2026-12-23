@@ -124,7 +124,8 @@ See ADR 0003.
 (the TrueNAS questions for generated apps, plus web access, storage, resources and image tag) and
 install. *Installed* lists the releases in Portainer; those installed from this repo can be
 reconfigured, upgraded and uninstalled there (volumes are kept). Every action runs as your Portainer
-user, so Portainer's access rules apply and its activity log shows who did what.
+user, so Portainer's access rules apply and its activity log shows who did what. Each app goes to
+its category's namespace (`media`, `productivity`, `network`, …), created on its first install.
 
 ```bash
 kubectl create namespace app-store

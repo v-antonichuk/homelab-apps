@@ -2,6 +2,7 @@ package web
 
 import (
 	"context"
+	"maps"
 	"net/http"
 	"regexp"
 	"slices"
@@ -10,6 +11,7 @@ import (
 	"go.yaml.in/yaml/v3"
 
 	"github.com/v-antonichuk/homelab-apps/store/internal/catalog"
+	"github.com/v-antonichuk/homelab-apps/store/internal/config"
 	"github.com/v-antonichuk/homelab-apps/store/internal/form"
 	"github.com/v-antonichuk/homelab-apps/store/internal/portainer"
 )
@@ -23,6 +25,7 @@ type formPage struct {
 	Name       string
 	Namespace  string
 	Namespaces []string
+	Create     string // the app's category namespace when it doesn't exist yet: created on install
 	Configure  bool
 	Version    string   // chart version to install
 	Versions   []string // configure: the current version and the latest
@@ -40,7 +43,9 @@ func (s *Server) installPage(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	p.Name = a.Name
-	if len(p.Namespaces) > 0 {
+	if ns := s.Cfg.CategoryNamespaces[strings.ToLower(a.Category)]; slices.Contains(p.Namespaces, ns) {
+		p.Namespace = ns
+	} else if len(p.Namespaces) > 0 {
 		p.Namespace = p.Namespaces[0]
 	}
 	s.render(w, r, "form", http.StatusOK, map[string]any{"P": p})
@@ -77,6 +82,9 @@ func (s *Server) install(w http.ResponseWriter, r *http.Request) {
 			p.Error = p.Name + " already exists in " + p.Namespace + ": choose another name or configure it."
 		}
 	}
+	if p.Error == "" && p.Namespace == p.Create {
+		p.Error = s.createNamespace(r, p.Namespace)
+	}
 	if p.Error == "" {
 		p.Error = s.deploy(r, a.Name, p.Name, p.Namespace, a.Version, values)
 	}
@@ -103,30 +111,57 @@ func (s *Server) deploy(r *http.Request, chart, name, namespace, version string,
 	return ""
 }
 
+// createNamespace creates the app's category namespace as the signed-in user and returns a message for
+// the form on failure. One created meanwhile (another install, another user) is used, unless it's a system one.
+func (s *Server) createNamespace(r *http.Request, name string) string {
+	err := s.Portainer.CreateNamespace(r.Context(), session(r).JWT, name)
+	if err != nil {
+		all, lerr := s.Portainer.Namespaces(r.Context(), session(r).JWT)
+		if lerr != nil || !slices.Contains(all, portainer.Namespace{Name: name}) {
+			s.Log.Error("create namespace", "namespace", name, "err", err)
+			return "Portainer refused to create namespace " + name + ": " + err.Error()
+		}
+		return ""
+	}
+	s.Log.Info("create namespace", "user", session(r).User, "namespace", name)
+	return ""
+}
+
 func (s *Server) newFormPage(r *http.Request, a catalog.App, current map[string]any, configuring bool) (*formPage, error) {
 	chart, err := s.Catalog.Chart(r.Context(), a)
 	if err != nil {
 		return nil, err
 	}
-	ns, err := s.namespaces(r.Context(), session(r).JWT)
+	ns, create, err := s.namespaces(r.Context(), session(r).JWT, a)
 	if err != nil {
 		return nil, err
 	}
-	return &formPage{App: a, Namespaces: ns, Configure: configuring, Version: a.Version,
+	return &formPage{App: a, Namespaces: ns, Create: create, Configure: configuring, Version: a.Version,
 		Form: form.Build(chart, s.Catalog.Questions(a.Name), current, configuring)}, nil
 }
 
-// namespaces are the user's non-system namespaces, limited to STORE_NAMESPACES when set.
-func (s *Server) namespaces(ctx context.Context, jwt string) ([]string, error) {
+// namespaces offers the existing non-system namespaces that STORE_NAMESPACES (all, when empty) or a
+// category allows, plus the app's own category namespace; create names that one when it doesn't exist yet.
+func (s *Server) namespaces(ctx context.Context, jwt string, a catalog.App) (offer []string, create string, err error) {
 	all, err := s.Portainer.Namespaces(ctx, jwt)
-	if err != nil || len(s.Cfg.Namespaces) == 0 {
-		return all, err
+	if err != nil {
+		return nil, "", err
 	}
-	var out []string
-	for _, n := range s.Cfg.Namespaces {
-		if slices.Contains(all, n) {
-			out = append(out, n)
+	allowed := func(n string) bool {
+		return len(s.Cfg.Namespaces) == 0 || slices.Contains(s.Cfg.Namespaces, n) ||
+			slices.Contains(slices.Collect(maps.Values(s.Cfg.CategoryNamespaces)), n)
+	}
+	exists := false
+	own := s.Cfg.CategoryNamespaces[strings.ToLower(a.Category)]
+	for _, n := range all {
+		exists = exists || n.Name == own
+		if !n.System && allowed(n.Name) {
+			offer = append(offer, n.Name)
 		}
 	}
-	return out, nil
+	if own != "" && !exists && config.ValidCategoryNamespace(own) {
+		offer, create = append(offer, own), own
+	}
+	slices.Sort(offer)
+	return offer, create, nil
 }
