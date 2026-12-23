@@ -1,5 +1,11 @@
 # Changelog
 
+## [v0.7.5] - 23 Dec 2026
+
+### Security
+- App Store sign-in limiter: the evicted count is kept as a per-table floor for one lockout period, so a key
+  coming back through a slot freed by expiry (not eviction) doesn't restart from zero. Chart `app-store` 0.1.5.
+
 ## [v0.7.4] - 23 Dec 2026
 
 ### Security

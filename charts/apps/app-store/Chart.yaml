@@ -2,8 +2,8 @@ apiVersion: v2
 name: app-store
 description: "App Store for this catalog: browse apps and install or configure them through Portainer with forms."
 type: application
-version: 0.1.4
-appVersion: "0.7.4"
+version: 0.1.5
+appVersion: "0.7.5"
 home: https://github.com/v-antonichuk/homelab-apps/tree/main/store
 sources:
   - https://github.com/v-antonichuk/homelab-apps/tree/main/store

@@ -148,3 +148,30 @@ func TestLimiterEvictedUsernameKeepsItsCount(t *testing.T) {
 		t.Fatalf("admin got %d guesses through evictions, want at most 5", allowed)
 	}
 }
+
+// Admin is evicted with 1 failure, then comes back through a slot freed by a filler's expiry, not by
+// an eviction: it must still start from the evicted count (0.7.4 restarted it from zero).
+func TestLimiterReentryThroughExpiredSlotKeepsCount(t *testing.T) {
+	start := time.Date(2026, 12, 23, 7, 0, 0, 0, time.UTC)
+	now := start
+	l := newLimiter(5, 15*time.Minute)
+	l.size = 3
+	l.now = func() time.Time { return now }
+	at := func(min int) { now = start.Add(time.Duration(min) * time.Minute) }
+	l.reserve("user:fill1")
+	l.reserve("user:fill1")
+	at(10)
+	l.reserve("user:admin")
+	l.reserve("user:fill2")
+	l.reserve("user:fill2")
+	at(11)
+	l.reserve("user:new1") // table full, nothing stale: admin (fewest failures) is evicted
+	if _, ok := l.tables["user"]["user:admin"]; ok {
+		t.Fatal("setup: admin was not evicted")
+	}
+	at(16)
+	l.reserve("user:admin") // fill1 is stale now, so its slot frees up without an eviction
+	if got := l.tables["user"]["user:admin"].count; got < 2 {
+		t.Fatalf("admin count %d after 2 failures", got)
+	}
+}

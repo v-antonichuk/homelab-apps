@@ -15,9 +15,11 @@ import (
 type Limiter struct {
 	mu      sync.Mutex
 	max     int
+	size    int // records per table: maxTracked
 	lockout time.Duration
 	now     func() time.Time
 	tables  map[string]map[string]*failure // kind ("ip", "user") -> key -> record
+	floors  map[string]*failure            // kind -> highest count evicted in the last lockout period
 }
 
 type failure struct {
@@ -27,12 +29,13 @@ type failure struct {
 }
 
 // maxTracked bounds each table. When one is full, stale records go first, then the unlocked record
-// with the fewest failures (oldest on a tie), whose count the new key inherits; a table holding only
+// with the fewest failures (oldest on a tie), which raises the table's floor; a table holding only
 // lockouts refuses new keys.
 const maxTracked = 65536
 
 func newLimiter(maxFailures int, lockout time.Duration) *Limiter {
-	return &Limiter{max: maxFailures, lockout: lockout, now: time.Now, tables: map[string]map[string]*failure{}}
+	return &Limiter{max: maxFailures, size: maxTracked, lockout: lockout, now: time.Now, tables: map[string]map[string]*failure{},
+		floors: map[string]*failure{}}
 }
 
 func kind(key string) string {
@@ -59,28 +62,28 @@ func (l *Limiter) reserve(keys ...string) bool {
 			return false
 		}
 	}
-	inherit := map[string]int{}
 	for _, k := range keys {
 		t := l.table(k)
 		if _, ok := t[k]; ok {
 			continue
 		}
-		if len(t) >= maxTracked {
+		if len(t) >= l.size {
 			l.prune(t, now)
 		}
-		for len(t) >= maxTracked {
+		for len(t) >= l.size {
 			n, ok := l.evict(t, keys)
 			if !ok {
 				return false
 			}
-			inherit[k] = max(inherit[k], n)
+			fl := l.floor(k, now)
+			fl.count, fl.until = max(fl.count, n), now.Add(l.lockout)
 		}
 	}
 	for _, k := range keys {
 		t := l.table(k)
 		f, ok := t[k]
 		if !ok {
-			f = &failure{count: inherit[k]}
+			f = &failure{count: l.floor(k, now).count}
 			t[k] = f
 		}
 		f.count++
@@ -134,10 +137,21 @@ func (l *Limiter) prune(t map[string]*failure, now time.Time) {
 	}
 }
 
+// floor is the count every new key of k's kind starts from: the highest count evicted from that table
+// within the last lockout period (Space-Saving). However its slot was freed later (eviction, expiry,
+// refund), a key pushed out and back in is never counted lower than its real failures; under a flood
+// of new keys this can lock someone out early, never late.
+func (l *Limiter) floor(k string, now time.Time) *failure {
+	fl, ok := l.floors[kind(k)]
+	if !ok || now.After(fl.until) {
+		fl = &failure{}
+		l.floors[kind(k)] = fl
+	}
+	return fl
+}
+
 // evict drops the unlocked record with the fewest failures, never one of the current attempt's keys,
-// and returns its count. The key that takes its place starts from that count (Space-Saving), so a
-// key pushed out and back in is never counted lower than its real failures; under a flood of new
-// keys this can lock someone out early, never late.
+// and returns its count.
 func (l *Limiter) evict(t map[string]*failure, keep []string) (int, bool) {
 	var victim string
 	var vf *failure
