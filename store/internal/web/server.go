@@ -126,8 +126,8 @@ func (s *Server) login(w http.ResponseWriter, r *http.Request) {
 		s.render(w, r, "login", http.StatusUnauthorized, map[string]any{"Error": "Wrong username or password."})
 		return
 	}
-	// The username key holds even when the address is forged; Portainer usernames are case-insensitive.
-	keys := []string{"ip:" + client, "user:" + strings.ToLower(user)}
+	// The username key holds even when the address is forged; case-folded, so variants share it.
+	keys := []string{"ip:" + client, "user:" + foldKey(user)}
 	if !s.limiter.reserve(keys...) {
 		s.Log.Warn("sign-in refused: locked out", "client", client, "user", user)
 		s.render(w, r, "login", http.StatusTooManyRequests, map[string]any{"Error": "Too many failed attempts. Try again in 15 minutes."})

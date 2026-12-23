@@ -1,5 +1,14 @@
 # Changelog
 
+## [v0.7.2] - 23 Dec 2026
+
+### Security
+- App Store sign-in: usernames are case-folded like `strings.EqualFold` for the lockout key (`ſam` = `sam`);
+  a full limiter table evicts the oldest unlocked record instead of refusing every sign-in.
+
+### Fixed
+- App Store: uninstall showed the install message ("until it runs"); chart `app-store` 0.1.2.
+
 ## [v0.7.1] - 22 Dec 2026
 
 ### Security

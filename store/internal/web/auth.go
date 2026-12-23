@@ -9,6 +9,7 @@ import (
 	"strings"
 	"sync"
 	"time"
+	"unicode"
 )
 
 // Session is one signed-in browser. JWT is the user's Portainer token; it never leaves the server.
@@ -87,8 +88,8 @@ type failure struct {
 	last  time.Time
 }
 
-// maxTracked bounds memory when an attacker cycles through usernames or forged addresses; when it is
-// full of live records, sign-ins are refused until records expire (fail closed).
+// maxTracked bounds memory when an attacker cycles through usernames or forged addresses. When it is
+// full, the oldest record that isn't locked out goes; only a table of lockouts refuses sign-ins.
 const maxTracked = 65536
 
 func newLimiter(maxFailures int, lockout time.Duration) *Limiter {
@@ -107,9 +108,9 @@ func (l *Limiter) reserve(keys ...string) bool {
 	}
 	if len(l.failures) >= maxTracked {
 		l.prune(now)
-		if len(l.failures) >= maxTracked {
-			return false
-		}
+	}
+	if len(l.failures) >= maxTracked && !l.evictUnlocked() {
+		return false
 	}
 	for _, k := range keys {
 		f := l.current(k, now)
@@ -197,4 +198,30 @@ func isTrusted(a netip.Addr, trusted []netip.Prefix) bool {
 		}
 	}
 	return false
+}
+
+func (l *Limiter) evictUnlocked() bool {
+	var oldest string
+	for k, f := range l.failures {
+		if f.until.IsZero() && (oldest == "" || f.last.Before(l.failures[oldest].last)) {
+			oldest = k
+		}
+	}
+	if oldest == "" {
+		return false
+	}
+	delete(l.failures, oldest)
+	return true
+}
+
+// foldKey maps every rune to the smallest rune of its case-folding orbit, the equivalence
+// strings.EqualFold uses, so "Admin", "ADMIN" and "ſam" (long s) / "sam" share one key.
+func foldKey(s string) string {
+	return strings.Map(func(r rune) rune {
+		lo := r
+		for f := unicode.SimpleFold(r); f != r; f = unicode.SimpleFold(f) {
+			lo = min(lo, f)
+		}
+		return lo
+	}, s)
 }

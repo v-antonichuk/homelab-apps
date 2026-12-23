@@ -142,8 +142,9 @@ func TestConfigureAndUninstall(t *testing.T) {
 		t.Fatalf("wrong confirmation: %d", code)
 	}
 	del.Set("confirm", "it-tools")
-	if code, _, _ := e.post("/uninstall", del); code != http.StatusSeeOther || e.lastCall()["delete"] != "it-tools" {
-		t.Fatalf("uninstall: %d %v", code, e.lastCall())
+	if code, _, h := e.post("/uninstall", del); code != http.StatusSeeOther || e.lastCall()["delete"] != "it-tools" ||
+		h.Get("Location") != "/installed?removed=it-tools" {
+		t.Fatalf("uninstall: %d %v %s", code, e.lastCall(), h.Get("Location"))
 	}
 }
 
@@ -175,5 +176,14 @@ func TestClientIPBehindTrustedProxy(t *testing.T) {
 	r.RemoteAddr = "192.168.0.77:5000"
 	if got := clientIP(r, trusted); got != "192.168.0.77" {
 		t.Fatalf("untrusted peer must not be able to spoof: %s", got)
+	}
+}
+
+func TestInstalledBannerSaysRemoved(t *testing.T) {
+	e := newEnv(t)
+	e.login()
+	_, body, _ := e.get("/installed?removed=it-tools")
+	if !strings.Contains(body, "Removed it-tools") || strings.Contains(body, "until it runs") {
+		t.Fatal("uninstall banner shows the install message")
 	}
 }

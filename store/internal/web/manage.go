@@ -37,7 +37,7 @@ func (s *Server) installed(w http.ResponseWriter, r *http.Request) {
 		rows = append(rows, row)
 	}
 	slices.SortFunc(rows, func(a, b installedRow) int { return strings.Compare(a.Namespace+"/"+a.Name, b.Namespace+"/"+b.Name) })
-	data := map[string]any{"Rows": rows, "Done": r.URL.Query().Get("done")}
+	data := map[string]any{"Rows": rows, "Done": r.URL.Query().Get("done"), "Removed": r.URL.Query().Get("removed")}
 	if catErr != nil {
 		data["Warning"] = catErr.Error()
 	}
@@ -134,5 +134,5 @@ func (s *Server) uninstall(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	s.Log.Info("uninstall", "user", session(r).User, "release", d.Name, "namespace", d.Namespace)
-	http.Redirect(w, r, "/installed?done="+d.Name, http.StatusSeeOther)
+	http.Redirect(w, r, "/installed?removed="+d.Name, http.StatusSeeOther)
 }

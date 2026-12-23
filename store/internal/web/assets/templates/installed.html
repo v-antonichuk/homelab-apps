@@ -2,6 +2,7 @@
 {{define "content"}}
 <h1>Installed apps</h1>
 {{with .Done}}<p class="notice" role="status">Sent {{.}} to Portainer. It can take a minute until it runs.</p>{{end}}
+{{with .Removed}}<p class="notice" role="status">Removed {{.}}. Its volumes are kept; delete them in Portainer when no longer needed.</p>{{end}}
 <section class="card">
 <table>
   <thead><tr><th scope="col">Name</th><th scope="col">Namespace</th><th scope="col">Chart</th><th scope="col">Status</th><th scope="col">Updated</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>

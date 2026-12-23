@@ -65,13 +65,32 @@ func TestLimiterRefundAndExpiry(t *testing.T) {
 
 func TestLimiterBoundedMemory(t *testing.T) {
 	l := newLimiter(5, 15*time.Minute)
-	for i := range maxTracked {
-		l.reserve(fmt.Sprintf("user:u%d", i))
+	for range 5 {
+		l.reserve("user:locked")
 	}
-	if l.reserve("user:one-more") {
-		t.Fatal("tracked more than maxTracked keys")
+	for i := range maxTracked + 10 {
+		if !l.reserve(fmt.Sprintf("user:u%d", i)) {
+			t.Fatalf("attempt %d refused: a full table of unlocked records must evict", i)
+		}
 	}
 	if len(l.failures) > maxTracked {
 		t.Fatalf("%d keys tracked", len(l.failures))
+	}
+	if l.reserve("user:locked") {
+		t.Fatal("eviction dropped a lockout")
+	}
+}
+
+func TestFoldKeyMatchesEqualFold(t *testing.T) {
+	for _, v := range []string{"Admin", "ADMIN", "admin"} {
+		if foldKey(v) != foldKey("admin") {
+			t.Errorf("%q has its own key", v)
+		}
+	}
+	if foldKey("\u017fam") != foldKey("sam") || foldKey("\u212aate") != foldKey("kate") {
+		t.Error("long s / Kelvin sign variants have their own key")
+	}
+	if foldKey("alice") == foldKey("bob") {
+		t.Error("different names share a key")
 	}
 }
