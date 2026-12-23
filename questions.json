@@ -1,0 +1,3385 @@
+{
+ "source": "truenas/apps 2ce6529",
+ "apps": {
+  "agent-hub": [
+   {
+    "env": "AGENT_HUB_VIEWER_PASSWORD",
+    "label": "Viewer Password",
+    "type": "string",
+    "group": "Agent Hub Configuration",
+    "description": "Password for the dashboard (any user name). The dashboard shows the activity of every\nreporting machine, so it can't be turned off.\nIt is sent in clear text unless a TLS reverse proxy or VPN carries it.",
+    "required": true,
+    "private": true,
+    "minLength": 8
+   }
+  ],
+  "aiostreams": [
+   {
+    "env": "SECRET_KEY",
+    "label": "Secret Key",
+    "type": "string",
+    "group": "AIOStreams Configuration",
+    "description": "The secret key for AIOStreams (create with openssl rand -hex 32).",
+    "required": true,
+    "private": true,
+    "minLength": 32
+   }
+  ],
+  "aistor": [
+   {
+    "env": "MINIO_ROOT_USER",
+    "label": "AIStor™ Root User",
+    "type": "string",
+    "group": "AIStor™ Configuration",
+    "description": "Root user with access to all actions and resources on the deployment.\nIt doubles as the \"access key\" for the AIStor™ deployment.",
+    "required": true,
+    "private": true,
+    "minLength": 5,
+    "maxLength": 20
+   },
+   {
+    "env": "MINIO_ROOT_PASSWORD",
+    "label": "AIStor™ Root Password",
+    "type": "string",
+    "group": "AIStor™ Configuration",
+    "description": "Root password for the AIStor™ root user.\nIt doubles as the \"secret key\" for the AIStor™ deployment.",
+    "required": true,
+    "private": true,
+    "minLength": 8,
+    "maxLength": 40
+   }
+  ],
+  "anilink-downloader": [
+   {
+    "env": "Debrid_ApiKey",
+    "label": "Debrid-Link API Key",
+    "type": "string",
+    "group": "AniLink-Downloader Configuration",
+    "description": "Your private Debrid-Link API key.\nCreate one at https://debrid-link.com/webapp/apikey (Debrid-Link Premium is required).",
+    "required": true,
+    "private": true
+   },
+   {
+    "env": "Debrid_Request_Delay",
+    "label": "Debrid-Link Request Delay (ms)",
+    "type": "integer",
+    "group": "AniLink-Downloader Configuration",
+    "description": "Pause in milliseconds between two Debrid-Link requests.\nRaise it if Debrid-Link flags the account for flooding.",
+    "default": 500,
+    "required": true,
+    "minimum": 0,
+    "maximum": 60000
+   },
+   {
+    "env": "Concurrent_Downloads",
+    "label": "Concurrent Downloads",
+    "type": "integer",
+    "group": "AniLink-Downloader Configuration",
+    "description": "How many archive parts are downloaded at the same time.\nThe upper limit is the number of CPU threads available to the container.",
+    "default": 3,
+    "required": true,
+    "minimum": 1,
+    "maximum": 64
+   }
+  ],
+  "arrvantage": [
+   {
+    "env": "FORCE_HTTPS_COOKIES",
+    "label": "Force HTTPS Cookies",
+    "type": "boolean",
+    "group": "arrVantage Configuration",
+    "description": "Makes the login cookie HTTPS-only. Only enable this once you've\nconfirmed a reverse proxy with a valid SSL certificate is in\nfront of arrVantage - leave disabled for plain local-network\nHTTP access, or login will fail.",
+    "default": false
+   }
+  ],
+  "bichon": [
+   {
+    "env": "BICHON_ENCRYPT_PASSWORD",
+    "label": "Encryption Password",
+    "type": "string",
+    "group": "Bichon Configuration",
+    "description": "The password used to encrypt email archives.",
+    "required": true,
+    "private": true
+   }
+  ],
+  "bookshelf": [
+   {
+    "env": "READARR__APP__INSTANCENAME",
+    "label": "Instance Name",
+    "type": "string",
+    "group": "Bookshelf Configuration",
+    "description": "The name of the Bookshelf instance.",
+    "default": "Bookshelf",
+    "required": true
+   }
+  ],
+  "borg-ui": [
+   {
+    "env": "INITIAL_ADMIN_PASSWORD",
+    "label": "Initial Admin Password",
+    "type": "string",
+    "group": "Borg UI Configuration",
+    "description": "Password for the built-in admin user, applied on first start only.\nLeave empty to use the application default (admin123) and change it in the UI.",
+    "private": true
+   }
+  ],
+  "bulwark-webmail": [
+   {
+    "env": "SESSION_SECRET",
+    "label": "Session Secret",
+    "type": "string",
+    "group": "Bulwark Webmail Configuration",
+    "description": "Secret key used for encrypting sessions and syncing settings across devices.\nGenerate one with `openssl rand -base64 32`",
+    "required": true,
+    "private": true,
+    "minLength": 32
+   }
+  ],
+  "byb-budget": [
+   {
+    "env": "BYB_SESSION_TTL_HOURS",
+    "label": "Login Session Length (hours)",
+    "type": "integer",
+    "group": "BYB! Budget Configuration",
+    "default": 720,
+    "required": true,
+    "minimum": 1,
+    "maximum": 8760
+   }
+  ],
+  "calibre-web-automated": [
+   {
+    "env": "DISABLE_LIBRARY_AUTOMOUNT",
+    "label": "Disable Library Auto-Mount",
+    "type": "boolean",
+    "group": "Calibre-Web Automated Configuration",
+    "description": "Prevent CWA from automatically detecting and mounting the configured library at startup.",
+    "default": false
+   },
+   {
+    "env": "CWA_WATCH_MODE",
+    "label": "Watch Mode",
+    "type": "string",
+    "group": "Calibre-Web Automated Configuration",
+    "default": "poll",
+    "enum": [
+     "poll",
+     "inotify"
+    ]
+   },
+   {
+    "env": "HARDCOVER_TOKEN",
+    "label": "Hardcover API Token",
+    "type": "string",
+    "group": "Calibre-Web Automated Configuration",
+    "description": "Optional API token for using Hardcover as a metadata provider.",
+    "private": true
+   }
+  ],
+  "cantinarr": [
+   {
+    "env": "CANTINARR_PUSH_GATEWAY_URL",
+    "label": "Push Gateway URL",
+    "type": "string",
+    "group": "Cantinarr Configuration",
+    "description": "Push gateway for the companion iOS and Android apps.\nThe server enrolls itself on first start with no signup.\nClear the field to disable push entirely, or point it at your own gateway.",
+    "default": "https://push.cantinarr.com",
+    "format": "uri"
+   },
+   {
+    "env": "CANTINARR_ARR_CALLBACK_URL",
+    "label": "Arr Webhook Callback URL",
+    "type": "string",
+    "group": "Cantinarr Configuration",
+    "description": "Origin your Radarr, Sonarr, Chaptarr, and Lidarr containers POST webhooks back to,\nso it has to be reachable from those containers.\nFor example http://192.168.1.10:30472. Leave blank to use whatever address you browse to.\nThis is not the address people reach Cantinarr at; set that in the app under\nSettings, External Address.\nFormerly known \"Public URL\".",
+    "format": "uri"
+   }
+  ],
+  "clamav": [
+   {
+    "env": "CLAMAV_NO_CLAMD",
+    "label": "Disable Clamd",
+    "type": "boolean",
+    "group": "ClamAV Configuration",
+    "description": "Disable Clamd",
+    "default": false
+   },
+   {
+    "env": "CLAMAV_NO_FRESHCLAMD",
+    "label": "Disable Freshclamd",
+    "type": "boolean",
+    "group": "ClamAV Configuration",
+    "description": "Disable Freshclamd",
+    "default": false
+   },
+   {
+    "env": "CLAMAV_NO_MILTERD",
+    "label": "Disable Milterd",
+    "type": "boolean",
+    "group": "ClamAV Configuration",
+    "description": "Disable Milterd",
+    "default": true
+   },
+   {
+    "env": "CLAMD_STARTUP_TIMEOUT",
+    "label": "Clamd Startup Timeout",
+    "type": "integer",
+    "group": "ClamAV Configuration",
+    "description": "Clamd Startup Timeout",
+    "default": 1800,
+    "required": true
+   },
+   {
+    "env": "FRESHCLAMD_CHECKS",
+    "label": "Freshclamd Checks",
+    "type": "integer",
+    "group": "ClamAV Configuration",
+    "description": "Freshclamd Checks",
+    "default": 1,
+    "required": true,
+    "minimum": 1,
+    "maximum": 50
+   }
+  ],
+  "continuwuity": [
+   {
+    "env": "CONTINUWUITY_SERVER_NAME",
+    "label": "Server Name",
+    "type": "string",
+    "group": "Continuwuity Configuration",
+    "description": "The server name to use for your Continuwuity instance.\nThis is used for federation and should be a fully qualified domain name.",
+    "required": true
+   },
+   {
+    "env": "CONTINUWUITY_ALLOW_FEDERATION",
+    "label": "Enable Federation",
+    "type": "boolean",
+    "group": "Continuwuity Configuration",
+    "description": "Allow your Continuwuity instance to federate\nwith other Matrix servers.",
+    "default": false
+   }
+  ],
+  "convertx": [
+   {
+    "env": "HTTP_ALLOWED",
+    "label": "HTTP Allowed",
+    "type": "boolean",
+    "group": "ConvertX Configuration",
+    "description": "Allow HTTP access to ConvertX.",
+    "default": true
+   }
+  ],
+  "ddns-updater": [
+   {
+    "env": "PERIOD",
+    "label": "Update Period",
+    "type": "string",
+    "group": "DDNS Updater Configuration",
+    "description": "Default period of IP address check, following this format:\n5m = 5 minutes\n1h = 1 hour\n1h30m = 1 hour 30 minutes",
+    "default": "5m",
+    "required": true
+   },
+   {
+    "env": "BACKUP_PERIOD",
+    "label": "Backup Period",
+    "type": "string",
+    "group": "DDNS Updater Configuration",
+    "description": "Set to a period to enable zip backups of data/config.json and\ndata/updates.json in a zip file following this format:\n0 = disabled\n10h = 10 hours\n20h30m = 20 hours 30 minutes",
+    "default": "24h",
+    "required": true
+   },
+   {
+    "env": "HTTP_TIMEOUT",
+    "label": "HTTP Timeout",
+    "type": "string",
+    "group": "DDNS Updater Configuration",
+    "description": "Default timeout for HTTP requests, following this format:\n10s = 10 seconds\n1m = 1 minute\n1m30s = 1 minute 30 seconds",
+    "default": "10s",
+    "required": true
+   },
+   {
+    "env": "UPDATE_COOLDOWN_PERIOD",
+    "label": "Update Cooldown Period",
+    "type": "string",
+    "group": "DDNS Updater Configuration",
+    "description": "Duration to cooldown between updates for each record.\nThis is useful to avoid being rate limited or banned,\nfollowing this format:\n5m = 5 minutes\n1h = 1 hour\n1h30m = 1 hour 30 minutes",
+    "default": "5m",
+    "required": true
+   },
+   {
+    "env": "PUBLICIP_DNS_TIMEOUT",
+    "label": "Public IP DNS Timeout",
+    "type": "string",
+    "group": "DDNS Updater Configuration",
+    "description": "Public IP DNS query timeout, following this format:\n3s = 3 seconds\n1m = 1 minute\n1m30s = 1 minute 30 seconds",
+    "default": "3s",
+    "required": true
+   }
+  ],
+  "distribution": [
+   {
+    "env": "REGISTRY_HTTP_SECRET",
+    "label": "HTTP Secret",
+    "type": "string",
+    "group": "Distribution Configuration",
+    "description": "The secret to use for the API.",
+    "required": true,
+    "private": true
+   }
+  ],
+  "dnsalsa-connector": [
+   {
+    "env": "DNSALSA_NAME",
+    "label": "Device Name",
+    "type": "string",
+    "group": "DNSalsa Connector Configuration",
+    "description": "Shown in the DNSalsa dashboard when you enter the pairing code.",
+    "default": "TrueNAS",
+    "required": true,
+    "maxLength": 40
+   }
+  ],
+  "donetick": [
+   {
+    "env": "DT_JWT_SECRET",
+    "label": "JWT Secret",
+    "type": "string",
+    "group": "Donetick Configuration",
+    "required": true,
+    "private": true,
+    "minLength": 32
+   }
+  ],
+  "dropgate-server": [
+   {
+    "env": "SERVER_NAME",
+    "label": "Server Name",
+    "type": "string",
+    "group": "Dropgate Server Configuration",
+    "description": "Display name used by the Web UI and the `GET /api/info` endpoint.",
+    "default": "Dropgate Server",
+    "required": true
+   },
+   {
+    "env": "ENABLE_WEB_UI",
+    "label": "Enable Web UI",
+    "type": "boolean",
+    "group": "Dropgate Server Configuration",
+    "description": "Enables the built-in Web UI at `/`.\nIf disabled, the server will only expose the API.",
+    "default": true
+   },
+   {
+    "env": "ENABLE_UPLOAD",
+    "label": "Enable Hosted Uploads",
+    "type": "boolean",
+    "group": "Hosted Uploads (Classic Mode)",
+    "description": "Enables the hosted upload protocol and routes.\nWhen disabled, only direct transfer (P2P) will be available.",
+    "default": false
+   },
+   {
+    "env": "ENABLE_P2P",
+    "label": "Enable Direct Transfer",
+    "type": "boolean",
+    "group": "Direct Transfer (P2P)",
+    "description": "Enables direct peer-to-peer transfers via WebRTC.",
+    "default": true
+   }
+  ],
+  "dropoff": [
+   {
+    "env": "BASE_URL",
+    "label": "Base URL",
+    "type": "string",
+    "group": "Dropoff Configuration",
+    "description": "The address people use to reach Dropoff, used in share links and emails.\nExample: https://files.example.com, or http://truenas.local:30681 with your server's name and the port below.",
+    "required": true,
+    "format": "uri"
+   },
+   {
+    "env": "TRUSTED_PROXY",
+    "label": "Behind a Reverse Proxy",
+    "type": "boolean",
+    "group": "Dropoff Configuration",
+    "description": "Enable only when Dropoff is reached through Cloudflare or a reverse proxy,\nso it sees visitors' real IP addresses.",
+    "default": false
+   }
+  ],
+  "duplicati": [
+   {
+    "env": "DUPLICATI__WEBSERVICE_PASSWORD",
+    "label": "Password",
+    "type": "string",
+    "group": "Duplicati Configuration",
+    "description": "The password for Duplicati.",
+    "required": true,
+    "private": true
+   }
+  ],
+  "ebbwell": [
+   {
+    "env": "APP_URL",
+    "label": "Public URL",
+    "type": "string",
+    "group": "Ebbwell Configuration",
+    "description": "The address users open. With a reverse proxy, its HTTPS address (for example https://ebbwell.example.com):\npasswords are then never accepted through that domain when sign-in is limited to the local network.\nFor a LAN-only install without a domain, the NAS address (for example http://192.168.1.10:30000).",
+    "required": true,
+    "format": "uri"
+   },
+   {
+    "env": "DATA_ENCRYPTION_KEY",
+    "label": "Data Encryption Key",
+    "type": "string",
+    "group": "Ebbwell Configuration",
+    "description": "Encrypts all health data at rest. 32 random bytes, base64-encoded (create with: openssl rand -base64 32).\nKeep a copy somewhere safe: without it the data and backups cannot be decrypted.",
+    "required": true,
+    "private": true,
+    "minLength": 44,
+    "maxLength": 44
+   },
+   {
+    "env": "BACKUP_RETENTION_DAYS",
+    "label": "Backup Retention (Days)",
+    "type": "integer",
+    "group": "Ebbwell Configuration",
+    "description": "Daily encrypted database backups are kept in the data storage for this many days. 0 disables them.",
+    "default": 14,
+    "required": true,
+    "minimum": 0,
+    "maximum": 365
+   },
+   {
+    "env": "LOCAL_LOGIN",
+    "label": "Password Sign-in (Local Accounts)",
+    "type": "string",
+    "group": "Ebbwell Configuration",
+    "description": "Where local accounts (username + password) may sign in.\n- Disabled: Only single sign-on is available.\n- Local Network: Sign-in from your LAN by the NAS address, never through the public domain (recommended).\n- Everywhere: Sign-in also through the public domain from the internet (not recommended).",
+    "default": "local-network",
+    "required": true,
+    "enum": [
+     "disabled",
+     "local-network",
+     "everywhere"
+    ]
+   }
+  ],
+  "elastic-search": [
+   {
+    "env": "ES_HEAP_SIZE",
+    "label": "Heap Size",
+    "type": "string",
+    "group": "Elastic Search Configuration",
+    "description": "The heap size for Elastic Search.",
+    "default": "512m",
+    "required": true
+   },
+   {
+    "env": "ELASTIC_PASSWORD",
+    "label": "Password",
+    "type": "string",
+    "group": "Elastic Search Configuration",
+    "description": "The password for Elastic Search.",
+    "required": true,
+    "private": true
+   },
+   {
+    "env": "ES_SETTING_NODE_NAME",
+    "label": "Node Name",
+    "type": "string",
+    "group": "Elastic Search Configuration",
+    "description": "The node name for Elastic Search.",
+    "default": "elastic_search_node",
+    "required": true
+   }
+  ],
+  "emuleqt": [
+   {
+    "env": "EMULEQT_WEB_PASSWORD",
+    "label": "Web UI Password",
+    "type": "string",
+    "group": "eMule Qt Configuration",
+    "description": "Admin password of the web UI. Read on the first start only;\nchange it later in the web UI or the desktop GUI.",
+    "required": true,
+    "private": true
+   },
+   {
+    "env": "EMULEQT_NICK",
+    "label": "Nickname",
+    "type": "string",
+    "group": "eMule Qt Configuration",
+    "description": "User name shown to other clients. Read on the first start only."
+   }
+  ],
+  "facet": [
+   {
+    "env": "ADMIN_EMAILS",
+    "label": "Admin Email",
+    "type": "string",
+    "group": "Facet Configuration",
+    "description": "The email of the admin account, created on the first start.\nOnly this email can sign in to the admin area.",
+    "required": true
+   },
+   {
+    "env": "ADMIN_PASSWORD",
+    "label": "Initial Admin Password",
+    "type": "string",
+    "group": "Facet Configuration",
+    "description": "Used once, at the first start. Change it later in the admin area, under Settings.",
+    "required": true,
+    "private": true,
+    "minLength": 8
+   }
+  ],
+  "factorio": [
+   {
+    "env": "GENERATE_NEW_SAVE",
+    "label": "Generate New Save",
+    "type": "boolean",
+    "group": "Factorio Configuration",
+    "description": "Generate a new save if one does not exist before starting the server.",
+    "default": false
+   },
+   {
+    "env": "LOAD_LATEST_SAVE",
+    "label": "Load Latest Save",
+    "type": "boolean",
+    "group": "Factorio Configuration",
+    "description": "Load latest when true. Otherwise it will load \"Name of Save File\".",
+    "default": true
+   },
+   {
+    "env": "SAVE_NAME",
+    "label": "Name of Save File",
+    "type": "string",
+    "group": "Factorio Configuration",
+    "default": "_autosave1"
+   },
+   {
+    "env": "UPDATE_MODS_ON_START",
+    "label": "Update Mods on Start",
+    "type": "boolean",
+    "group": "Factorio Configuration",
+    "description": "If mods should be updated before starting the server.",
+    "default": false
+   },
+   {
+    "env": "DLC_SPACE_AGE",
+    "label": "Enable Mods for DLC Space Age",
+    "type": "boolean",
+    "group": "Factorio Configuration",
+    "default": true
+   },
+   {
+    "env": "USERNAME",
+    "label": "Factorio.com Username",
+    "type": "string",
+    "group": "Factorio Configuration",
+    "required": true
+   },
+   {
+    "env": "TOKEN",
+    "label": "Factorio.com Token",
+    "type": "string",
+    "group": "Factorio Configuration",
+    "required": true,
+    "private": true
+   }
+  ],
+  "faster-whisper": [
+   {
+    "env": "WHISPER_MODEL",
+    "label": "Whisper Model",
+    "type": "string",
+    "group": "Faster Whisper Configuration",
+    "description": "The Whisper model to use for transcription (WHISPER_MODEL).\nUse [auto] to let the server pick a model, or set a model name such as\n[tiny-int8], [base], [small], [medium-int8], [large-v3] or [turbo],\nor a Hugging Face model such as [Systran/faster-whisper-large-v3].\nModels are downloaded into the config storage on first use.",
+    "default": "auto",
+    "required": true
+   },
+   {
+    "env": "WHISPER_LANG",
+    "label": "Language",
+    "type": "string",
+    "group": "Faster Whisper Configuration",
+    "description": "Code of the language that will be spoken (WHISPER_LANG),\nfor example [en] or [en-US]. Use [auto] to detect the language automatically.",
+    "default": "auto",
+    "required": true
+   },
+   {
+    "env": "WHISPER_BEAM",
+    "label": "Beam Size",
+    "type": "integer",
+    "group": "Faster Whisper Configuration",
+    "description": "Number of candidates to consider simultaneously during transcription (WHISPER_BEAM).\nHigher values can improve accuracy, at the cost of speed.\nUse 0 to let the server pick (5 on x86, 1 on ARM).",
+    "default": 1,
+    "required": true,
+    "minimum": 0
+   }
+  ],
+  "fcaptcha": [
+   {
+    "env": "FCAPTCHA_SECRET",
+    "label": "Signing Secret",
+    "type": "string",
+    "group": "FCaptcha Configuration",
+    "description": "The secret used to sign tokens. Must be at least 32 characters.",
+    "required": true,
+    "private": true,
+    "minLength": 32
+   },
+   {
+    "env": "FCAPTCHA_VERIFY_SECRET",
+    "label": "Verification Secret",
+    "type": "string",
+    "group": "FCaptcha Configuration",
+    "description": "The secret your application backend uses to verify tokens.\nMust be at least 32 characters and different from the Signing Secret.",
+    "required": true,
+    "private": true,
+    "minLength": 32
+   }
+  ],
+  "ferret": [
+   {
+    "env": "PUBLIC_URL",
+    "label": "Public URL",
+    "type": "string",
+    "group": "Ferret Configuration",
+    "description": "The address people (and AI assistants, over MCP) use to reach Ferret.\nBehind a reverse proxy, its HTTPS address (for example https://ferret.example.com);\notherwise the NAS address and port (for example http://192.168.1.10:30558).\nInstalling on a phone, the camera and push notifications need HTTPS.",
+    "required": true,
+    "format": "uri"
+   },
+   {
+    "env": "AUTH_SECRET",
+    "label": "Auth Secret",
+    "type": "string",
+    "group": "Ferret Configuration",
+    "description": "Signs sign-ins and seals two-step sign-in. 32 or more random characters (openssl rand -base64 32).",
+    "required": true,
+    "private": true
+   },
+   {
+    "env": "FILES_KEY",
+    "label": "Files Key",
+    "type": "string",
+    "group": "Ferret Configuration",
+    "description": "The key every photo, document and backup is sealed with: 32 random bytes in base64 (openssl rand -base64 32).\nKeep a copy off the server: without it, uploaded files and backups can't be read, and it can't be changed\nonce files are sealed.",
+    "required": true,
+    "private": true
+   },
+   {
+    "env": "ALLOW_SIGNUP",
+    "label": "Allow Sign-up",
+    "type": "boolean",
+    "group": "Ferret Configuration",
+    "description": "Anyone who can reach Ferret may make an account (everyone after the first confirms their email, which needs\nMAIL_URL and APPRISE_URL). Turn it off once your household is in: invited people can still join from their link.",
+    "default": true
+   }
+  ],
+  "filehub": [
+   {
+    "env": "SECURE_COOKIES",
+    "label": "Secure Cookies",
+    "type": "boolean",
+    "group": "Filehub Configuration",
+    "description": "Set to true when the Filehub Web UI is served over HTTPS (for example behind a reverse proxy).\nLeave false (default) so login works over http://IP:port, which is typical for the TrueNAS Apps portal.",
+    "default": false
+   },
+   {
+    "env": "ADMIN_USER",
+    "label": "Admin Username",
+    "type": "string",
+    "group": "Filehub Configuration",
+    "description": "Username for the initial administrator account.",
+    "default": "admin",
+    "required": true
+   },
+   {
+    "env": "ADMIN_PASSWORD",
+    "label": "Admin Password",
+    "type": "string",
+    "group": "Filehub Configuration",
+    "description": "The initial administrator password. Used only on first boot to seed the admin account.\nLater password changes must be made in Settings.",
+    "required": true,
+    "private": true
+   }
+  ],
+  "filex": [
+   {
+    "env": "FILEX_SECRET_KEY",
+    "label": "Secret Key",
+    "type": "string",
+    "group": "filex Configuration",
+    "description": "Encrypts the secrets filex has to read back, such as S3 access keys and saved sign-in provider secrets.\nGenerate one with `openssl rand -hex 32` and keep it with your backups:\nif it changes or is lost, those secrets stop working and have to be created again.",
+    "required": true,
+    "private": true,
+    "minLength": 32
+   },
+   {
+    "env": "FILEX_ADMIN_EMAIL",
+    "label": "Admin Email",
+    "type": "string",
+    "group": "filex Configuration",
+    "description": "Email of the first administrator account, created on the first start only.\nIts user name is always admin, and the sign-in form takes either.",
+    "default": "admin@local",
+    "required": true
+   },
+   {
+    "env": "FILEX_ADMIN_PASSWORD",
+    "label": "Admin Password",
+    "type": "string",
+    "group": "filex Configuration",
+    "description": "Password of the first administrator account. Used only on the first start.\nLater changes are made in filex, under the account settings.",
+    "required": true,
+    "private": true
+   }
+  ],
+  "fireshare": [
+   {
+    "env": "ADMIN_USERNAME",
+    "label": "Admin Username",
+    "type": "string",
+    "group": "Fireshare Configuration",
+    "required": true
+   },
+   {
+    "env": "ADMIN_PASSWORD",
+    "label": "Admin Password",
+    "type": "string",
+    "group": "Fireshare Configuration",
+    "required": true,
+    "private": true
+   },
+   {
+    "env": "SECRET_KEY",
+    "label": "Secret Key",
+    "type": "string",
+    "group": "Fireshare Configuration",
+    "required": true,
+    "private": true
+   },
+   {
+    "env": "MINUTES_BETWEEN_VIDEO_SCANS",
+    "label": "Minutes Between Video Scans",
+    "type": "integer",
+    "group": "Fireshare Configuration",
+    "description": "How often to scan for new videos",
+    "default": 5,
+    "required": true,
+    "minimum": 1
+   },
+   {
+    "env": "THUMBNAIL_VIDEO_LOCATION",
+    "label": "Thumbnail Video Location",
+    "type": "integer",
+    "group": "Fireshare Configuration",
+    "description": "Frame position for video thumbnails (0-100, where 50 is middle)",
+    "default": 0,
+    "required": true,
+    "minimum": 0,
+    "maximum": 100
+   },
+   {
+    "env": "DOMAIN",
+    "label": "Domain",
+    "type": "string",
+    "group": "Fireshare Configuration",
+    "description": "Domain where your instance is hosted\n(without http/https, e.g., v.fireshare.net)"
+   }
+  ],
+  "flame": [
+   {
+    "env": "PASSWORD",
+    "label": "Password",
+    "type": "string",
+    "group": "Flame Configuration",
+    "description": "The password for Flame.",
+    "required": true,
+    "private": true
+   }
+  ],
+  "fontego": [
+   {
+    "env": "FONTEGO_INIT_ADMIN",
+    "label": "Admin Email",
+    "type": "string",
+    "group": "Fontego Configuration",
+    "description": "The email of the server admin, created on the first start.\nOpen the link in the container's log to choose the admin's password.\nIt works once, for an hour; restart the app for a new one.\nOnce the password is chosen, this setting does nothing more.",
+    "required": true
+   }
+  ],
+  "futo-notes": [
+   {
+    "env": "FUTO_NOTES_PASSWORD",
+    "label": "Sync Password",
+    "type": "string",
+    "group": "FUTO Notes Configuration",
+    "description": "The sync password you enter in the FUTO Notes app.\nThe app has no web interface, connect to it from FUTO Notes under\nSettings -> Self-hosted sync.",
+    "required": true,
+    "private": true
+   }
+  ],
+  "gameyfin": [
+   {
+    "env": "APP_KEY",
+    "label": "Application Key",
+    "type": "string",
+    "group": "Gameyfin Configuration",
+    "description": "Used to encrypt sensitive data in the database.\nThe app key must be a 16, 24 or 32 byte long Base64 encoded string,\nwhich can be generated using the following command:\n`openssl rand -base64 32`",
+    "required": true,
+    "private": true,
+    "minLength": 16,
+    "maxLength": 32
+   }
+  ],
+  "handbrake": [
+   {
+    "env": "VNC_PASSWORD",
+    "label": "VNC Password",
+    "type": "string",
+    "group": "Handbrake Configuration",
+    "description": "The password for VNC.",
+    "private": true
+   }
+  ],
+  "harpia-nvr": [
+   {
+    "env": "NVR_DEFAULT_SEGMENT_SECONDS",
+    "label": "Recording Segment Seconds",
+    "type": "integer",
+    "group": "Harpia NVR Configuration",
+    "description": "The default length of each recording segment.",
+    "default": 60,
+    "required": true,
+    "minimum": 10,
+    "maximum": 3600
+   }
+  ],
+  "headscale": [
+   {
+    "env": "HEADSCALE_SERVER_URL",
+    "label": "Headscale Server URL",
+    "type": "string",
+    "group": "Headscale Configuration",
+    "description": "The url clients will connect to.\nExample: https://headscale.example.com:443",
+    "required": true,
+    "format": "uri"
+   },
+   {
+    "env": "HEADSCALE_DNS_BASE_DOMAIN",
+    "label": "Base Domain",
+    "type": "string",
+    "group": "DNS Configuration",
+    "description": "Defines the base domain to create the hostnames for MagicDNS.\nThis domain _must_ be different from the server_url domain.\nBase Domain must be a FQDN, without the trailing dot.\nExample: example.com\nThe FQDN of the hosts will be\n`hostname.base_domain` (e.g., _host.example.com_).",
+    "required": true
+   },
+   {
+    "env": "HEADSCALE_PREFIXES_V4",
+    "label": "IPv4 Prefix",
+    "type": "string",
+    "group": "Address Prefixes",
+    "default": "100.64.0.0/10",
+    "required": true
+   },
+   {
+    "env": "HEADSCALE_PREFIXES_V6",
+    "label": "IPv6 Prefix",
+    "type": "string",
+    "group": "Address Prefixes",
+    "default": "fd7a:115c:a1e0::/48"
+   }
+  ],
+  "hermes-agent": [
+   {
+    "env": "API_SERVER_KEY",
+    "label": "Gateway API Key",
+    "type": "string",
+    "group": "Hermes-Agent Configuration",
+    "description": "The API key used to authenticate against the gateway API server.\nMust be at least 16 characters long.\nGenerate a strong secret with `openssl rand -hex 32`.",
+    "required": true,
+    "private": true,
+    "minLength": 16
+   },
+   {
+    "env": "GATEWAY_ALLOW_ALL_USERS",
+    "label": "Allow All Users Access the Gateway",
+    "type": "boolean",
+    "group": "Hermes-Agent Configuration",
+    "description": "Allow all users to access the gateway.\nThis is only recommended for testing purposes or trusted networks.\nIf no allowlist is set up and this option is disabled, the gateway will not accept any connections.",
+    "default": false
+   }
+  ],
+  "homarr": [
+   {
+    "env": "SECRET_ENCRYPTION_KEY",
+    "label": "Secret Encryption Key",
+    "type": "string",
+    "group": "Homarr Configuration",
+    "required": true,
+    "private": true,
+    "minLength": 64,
+    "maxLength": 64
+   }
+  ],
+  "homebox": [
+   {
+    "env": "HBOX_AUTH_API_KEY_PEPPER",
+    "label": "API Key Pepper",
+    "type": "string",
+    "group": "Homebox Configuration",
+    "description": "Server-side secret HMAC-keyed into stored API key hashes.\nGenerate with openssl rand -base64 48. Must stay stable across restarts,\nrotating it invalidates every issued API key.",
+    "required": true,
+    "private": true
+   }
+  ],
+  "iceberg-catalog-ui": [
+   {
+    "env": "AISTOR_UI_SERVER_PUBLIC_URL",
+    "label": "Public URL",
+    "type": "string",
+    "group": "Iceberg Catalog UI Configuration",
+    "description": "The address people open in the browser, including the port,\nfor example https://truenas.local:30621 or https://192.0.2.10:30621.\nSign-in is only accepted from this address and the additional origins below.",
+    "required": true,
+    "format": "uri"
+   },
+   {
+    "env": "AISTOR_UI_AUTH_BUILTIN_ENABLED",
+    "label": "Access Key Sign-in",
+    "type": "boolean",
+    "group": "Iceberg Catalog UI Configuration",
+    "description": "Let users sign in with their AIStor access key and secret key.\nFor single sign-on, turn this off and set the AISTOR_UI_AUTH_OIDC_* variables\nunder Additional Environment Variables.",
+    "default": true
+   },
+   {
+    "env": "AISTOR_UI_CLUSTER_NAME",
+    "label": "AIStor Display Name",
+    "type": "string",
+    "group": "Iceberg Catalog UI Configuration",
+    "description": "The name shown for this AIStor in the UI.",
+    "default": "AIStor",
+    "required": true
+   },
+   {
+    "env": "AISTOR_UI_SEMANTIC_ENABLED",
+    "label": "Enable Semantic Models",
+    "type": "boolean",
+    "group": "Iceberg Catalog UI Configuration",
+    "description": "Store Apache Ossie semantic models in a bucket on AIStor.\nThe bucket must exist, with versioning enabled.",
+    "default": false
+   },
+   {
+    "env": "AISTOR_UI_SEMANTIC_BUCKET",
+    "label": "Semantic Models Bucket",
+    "type": "string",
+    "group": "Iceberg Catalog UI Configuration",
+    "default": "aistor-semantics",
+    "required": true
+   }
+  ],
+  "ihasmail": [
+   {
+    "env": "APP_SECRET",
+    "label": "App Secret",
+    "type": "string",
+    "group": "ihasmail Configuration",
+    "description": "A long random string the session keys are derived from.\nGenerate one with: openssl rand -base64 48\nChanging it signs everyone out.",
+    "required": true,
+    "private": true,
+    "minLength": 32
+   },
+   {
+    "env": "APP_NAME",
+    "label": "App Name",
+    "type": "string",
+    "group": "ihasmail Configuration",
+    "description": "Branding shown in the UI and reported by the health endpoint.",
+    "default": "ihasmail",
+    "required": true
+   },
+   {
+    "env": "SECURE_COOKIES",
+    "label": "Secure Cookies",
+    "type": "string",
+    "group": "ihasmail Configuration",
+    "description": "Auto marks the session cookie Secure when the request arrived over HTTPS, which is what a reverse proxy gives you.\nForce it on or off only if that detection is wrong for your setup.",
+    "default": "auto",
+    "enum": [
+     "auto",
+     "1",
+     "0"
+    ]
+   }
+  ],
+  "immich-frame": [
+   {
+    "env": "ApiKey",
+    "label": "Immich API Key",
+    "type": "string",
+    "group": "Immich Frame Configuration",
+    "required": true,
+    "private": true
+   }
+  ],
+  "immich-kiosk": [
+   {
+    "env": "KIOSK_IMMICH_API_KEY",
+    "label": "Immich API Key",
+    "type": "string",
+    "group": "Immich Kiosk Configuration",
+    "description": "The API key",
+    "required": true,
+    "private": true
+   }
+  ],
+  "jdownloader2": [
+   {
+    "env": "MYJD_DEVICE_NAME",
+    "label": "MyJdownloader Device Name",
+    "type": "string",
+    "group": "JDownloader2 Configuration",
+    "description": "The device name that will appear on MyJdownloader portal.",
+    "required": true
+   },
+   {
+    "env": "MYJD_USER",
+    "label": "MyJdownloader Username",
+    "type": "string",
+    "group": "JDownloader2 Configuration",
+    "description": "Your MyJDownloader user.",
+    "required": true
+   },
+   {
+    "env": "MYJD_PASSWORD",
+    "label": "MyJdownloader Password",
+    "type": "string",
+    "group": "JDownloader2 Configuration",
+    "description": "Your MyJDownloader password. Do not use special characters, make sure the password is at least 6 characters long.",
+    "required": true,
+    "private": true
+   }
+  ],
+  "keibidrop": [
+   {
+    "env": "KD_PEER",
+    "label": "Peer Code",
+    "type": "string",
+    "group": "KEIBIDROP Configuration",
+    "description": "Your computer's code. In the KEIBIDROP app, keep Local mode off and press Copy my code.",
+    "required": true,
+    "minLength": 86,
+    "maxLength": 86
+   },
+   {
+    "env": "KD_OUTBOUND_PORT",
+    "label": "Outbound Port",
+    "type": "integer",
+    "group": "KEIBIDROP Configuration",
+    "description": "The TCP port that this system dials from.",
+    "default": 26432,
+    "required": true,
+    "minimum": 26000,
+    "maximum": 27000
+   }
+  ],
+  "kinopeer": [
+   {
+    "env": "KINOPEER_PASSWORD",
+    "label": "Password (Optional)",
+    "type": "string",
+    "group": "Kinopeer Configuration",
+    "description": "Kinopeer's password, 8 characters or more.\nLeft empty, the first visitor sets it: open Kinopeer right after installing and set it.\nSet here, it can't be changed from the app.",
+    "private": true
+   },
+   {
+    "env": "QBITTORRENT_URL",
+    "label": "qBittorrent URL (Optional)",
+    "type": "string",
+    "group": "Kinopeer Configuration",
+    "description": "For example http://192.168.1.10:30024 for the qBittorrent app on this TrueNAS.\nLeft empty, Kinopeer asks for it on its first start and can look for it.\nSet here, it can't be changed from the app.",
+    "format": "uri"
+   },
+   {
+    "env": "PROWLARR_URL",
+    "label": "Prowlarr URL (Optional)",
+    "type": "string",
+    "group": "Kinopeer Configuration",
+    "description": "For example http://192.168.1.10:30050 for the Prowlarr app on this TrueNAS.\nLeft empty, Kinopeer asks for it and Prowlarr's API key after qBittorrent's.\nSet here, it can't be changed from the app.",
+    "format": "uri"
+   }
+  ],
+  "ktn-enclosure-manager": [
+   {
+    "env": "KTN_AUTH_REQUIRED",
+    "label": "Require a login",
+    "type": "boolean",
+    "group": "KTN Enclosure Manager Configuration",
+    "description": "Require an account to view the dashboard.\nWhen enabled, you create an administrator on first run.\nWhen disabled, anyone who can reach the port can read everything the\napp can read, including the audit log and raw sg_ses output.",
+    "default": true
+   },
+   {
+    "env": "KTN_ALLOW_ANONYMOUS_IDENT",
+    "label": "Allow Identify without a login",
+    "type": "boolean",
+    "group": "KTN Enclosure Manager Configuration",
+    "description": "Allow the Identify LED to be set without an account.\nOnly applies when Require a login is disabled.",
+    "default": false
+   }
+  ],
+  "languagetool": [
+   {
+    "env": "langtool_pipelinePrewarming",
+    "label": "Pipeline Prewarming",
+    "type": "boolean",
+    "group": "LanguageTool Configuration",
+    "description": "Warm up pipelines during startup.",
+    "default": true
+   }
+  ],
+  "legejo": [
+   {
+    "env": "LEGEJO_ADMIN_USER",
+    "label": "Admin Username",
+    "type": "string",
+    "group": "Legejo Configuration",
+    "description": "The administrator account created on the first start, when the database is empty.\nChanging it later does not rename or create an account.",
+    "default": "admin",
+    "required": true
+   },
+   {
+    "env": "LEGEJO_ADMIN_PASSWORD",
+    "label": "Admin Password",
+    "type": "string",
+    "group": "Legejo Configuration",
+    "description": "The password of the administrator account created on the first start.\nChanging it later does not change the password; do that in Legejo.",
+    "required": true,
+    "private": true
+   }
+  ],
+  "libredb-studio": [
+   {
+    "env": "ADMIN_EMAIL",
+    "label": "Admin Email",
+    "type": "string",
+    "group": "LibreDB Studio Configuration",
+    "description": "Email address for the initial admin account created on first start.",
+    "required": true
+   },
+   {
+    "env": "ADMIN_PASSWORD",
+    "label": "Admin Password",
+    "type": "string",
+    "group": "LibreDB Studio Configuration",
+    "description": "Password for the initial admin account (minimum 8 characters).",
+    "required": true,
+    "private": true,
+    "minLength": 8
+   },
+   {
+    "env": "JWT_SECRET",
+    "label": "JWT Secret",
+    "type": "string",
+    "group": "LibreDB Studio Configuration",
+    "description": "Secret key used to sign authentication tokens (minimum 32 characters).\nSet a long random value.",
+    "required": true,
+    "private": true,
+    "minLength": 32
+   }
+  ],
+  "lldap": [
+   {
+    "env": "LLDAP_KEY_SEED",
+    "label": "Key Seed",
+    "type": "string",
+    "group": "LLDAP Configuration",
+    "description": "Seed for generating encryption keys. Should be a random string of at least 12 characters.",
+    "required": true,
+    "private": true,
+    "minLength": 12
+   },
+   {
+    "env": "LLDAP_JWT_SECRET",
+    "label": "JWT Secret",
+    "type": "string",
+    "group": "LLDAP Configuration",
+    "description": "Secret key for signing JWT tokens. Should be a random string of at least 12 characters.\nChanging this invalidates all user sessions.",
+    "required": true,
+    "private": true,
+    "minLength": 12
+   },
+   {
+    "env": "LLDAP_LDAP_USER_DN",
+    "label": "Admin Username",
+    "type": "string",
+    "group": "LLDAP Configuration",
+    "description": "The username for the built-in admin account.",
+    "required": true
+   },
+   {
+    "env": "LLDAP_LDAP_USER_EMAIL",
+    "label": "Admin Email",
+    "type": "string",
+    "group": "LLDAP Configuration",
+    "description": "Email address for the admin account.",
+    "required": true
+   },
+   {
+    "env": "LLDAP_LDAP_USER_PASS",
+    "label": "Admin Password",
+    "type": "string",
+    "group": "LLDAP Configuration",
+    "description": "Password for the admin account. Must be at least 8 characters.",
+    "required": true,
+    "private": true,
+    "minLength": 8
+   },
+   {
+    "env": "LLDAP_LDAP_BASE_DN",
+    "label": "LDAP Base DN",
+    "type": "string",
+    "group": "LLDAP Configuration",
+    "description": "This is usually your domain name, and is used as a\nnamespace for your users. The choice is arbitrary, but will be needed\nto configure the LDAP integration with other services.",
+    "default": "dc=example,dc=com",
+    "required": true
+   }
+  ],
+  "many-notes": [
+   {
+    "env": "APP_URL",
+    "label": "App URL",
+    "type": "string",
+    "group": "Many Notes Configuration",
+    "description": "The URI for the Many Notes\nExamples:\n- http://example.com\n- https://example.com\n- http://192.168.1.123:30235",
+    "required": true
+   }
+  ],
+  "meilisearch": [
+   {
+    "env": "MEILI_MASTER_KEY",
+    "label": "Master Key",
+    "type": "string",
+    "group": "Meilisearch Configuration",
+    "description": "The master key for Meilisearch.",
+    "required": true,
+    "private": true,
+    "minLength": 16
+   }
+  ],
+  "metube": [
+   {
+    "env": "DEFAULT_THEME",
+    "label": "Default Theme",
+    "type": "string",
+    "group": "MeTube Configuration",
+    "description": "The default theme for MeTube.",
+    "default": "auto",
+    "required": true,
+    "enum": [
+     "auto",
+     "dark",
+     "light"
+    ]
+   }
+  ],
+  "minecraft-bedrock": [
+   {
+    "env": "VERSION",
+    "label": "Version",
+    "type": "string",
+    "group": "Minecraft Bedrock Configuration",
+    "description": "Version of the minecraft server to load on startup :\nLATEST : determines the latest version (can be used to auto-upgrade on start).\nPREVIOUS : uses the previously maintained major version. (Useful when the mobile app is gradually being upgraded across devices.)\notherwise any specific server version can be provided to allow for temporary bug avoidance, etc.\nhttps://github.com/truenas/apps/issues/1641",
+    "default": "LATEST",
+    "required": true
+   },
+   {
+    "env": "SERVER_NAME",
+    "label": "Server Name",
+    "type": "string",
+    "group": "Minecraft Bedrock Configuration",
+    "default": "Minecraft Bedrock Server",
+    "required": true
+   },
+   {
+    "env": "GAMEMODE",
+    "label": "Game Mode",
+    "type": "string",
+    "group": "Minecraft Bedrock Configuration",
+    "default": "survival",
+    "required": true,
+    "enum": [
+     "survival",
+     "creative",
+     "adventure"
+    ]
+   },
+   {
+    "env": "DIFFICULTY",
+    "label": "Difficulty",
+    "type": "string",
+    "group": "Minecraft Bedrock Configuration",
+    "default": "easy",
+    "required": true,
+    "enum": [
+     "peaceful",
+     "easy",
+     "normal",
+     "hard"
+    ]
+   },
+   {
+    "env": "LEVEL_TYPE",
+    "label": "Level Type",
+    "type": "string",
+    "group": "Minecraft Bedrock Configuration",
+    "description": "Type of generation for the world.\nOnly used on world creation during install.\nhttps://minecraft.fandom.com/wiki/Server.properties#Option_keys -> level-type",
+    "default": "DEFAULT",
+    "required": true,
+    "enum": [
+     "DEFAULT",
+     "FLAT",
+     "LEGACY"
+    ]
+   },
+   {
+    "env": "MAX_PLAYERS",
+    "label": "Max Players Number",
+    "type": "integer",
+    "group": "Minecraft Bedrock Configuration",
+    "description": "Maximum number of player that can be connected at the same Time.\nhttps://minecraft.fandom.com/wiki/Server.properties#Option_keys -> max-players",
+    "default": 10,
+    "required": true,
+    "minimum": 1
+   },
+   {
+    "env": "ONLINE_MODE",
+    "label": "Online Mode",
+    "type": "boolean",
+    "group": "Minecraft Bedrock Configuration",
+    "description": "Enable online mode.\nWhen enabled, all connected players must be authenticated to Xbox Live.\nhttps://minecraft.fandom.com/wiki/Server.properties#Option_keys -> Online Mode",
+    "default": true
+   },
+   {
+    "env": "VIEW_DISTANCE",
+    "label": "View Distance",
+    "type": "integer",
+    "group": "Minecraft Bedrock Configuration",
+    "default": 32,
+    "required": true,
+    "minimum": 5
+   },
+   {
+    "env": "TICK_DISTANCE",
+    "label": "Tick Distance",
+    "type": "integer",
+    "group": "Minecraft Bedrock Configuration",
+    "default": 4,
+    "required": true,
+    "minimum": 4,
+    "maximum": 12
+   },
+   {
+    "env": "PLAYER_IDLE_TIMEOUT",
+    "label": "Player Idle Timeout",
+    "type": "integer",
+    "group": "Minecraft Bedrock Configuration",
+    "description": "Number of minutes a player can be idle before being kicked from the server.\n0 to disable.\nhttps://minecraft.fandom.com/wiki/Server.properties#Option_keys -> player-idle-timeout",
+    "default": 30,
+    "required": true,
+    "minimum": 0
+   },
+   {
+    "env": "LEVEL_NAME",
+    "label": "Level Name",
+    "type": "string",
+    "group": "Minecraft Bedrock Configuration",
+    "description": "The name of which level used/generated. Each level has its own folder in /worlds.",
+    "default": "Bedrock level",
+    "required": true
+   },
+   {
+    "env": "DEFAULT_PLAYER_PERMISSION_LEVEL",
+    "label": "Default Player Permission Level",
+    "type": "string",
+    "group": "Minecraft Bedrock Configuration",
+    "description": "Permission level for new players joining for the first time.\nhttps://minecraft.fandom.com/wiki/Server.properties#Option_keys -> default-player-permission-level",
+    "default": "member",
+    "required": true,
+    "enum": [
+     "visitor",
+     "member",
+     "operator"
+    ]
+   }
+  ],
+  "mineos": [
+   {
+    "env": "GROUP_NAME",
+    "label": "Username",
+    "type": "string",
+    "group": "MineOS Configuration",
+    "description": "The username for MineOS.",
+    "required": true
+   },
+   {
+    "env": "USER_NAME",
+    "label": "Username",
+    "type": "string",
+    "group": "MineOS Configuration",
+    "description": "The username for MineOS.",
+    "required": true
+   },
+   {
+    "env": "USER_PASSWORD",
+    "label": "Password",
+    "type": "string",
+    "group": "MineOS Configuration",
+    "description": "The password for MineOS.",
+    "required": true,
+    "private": true
+   }
+  ],
+  "mkfd": [
+   {
+    "env": "PASSKEY",
+    "label": "Passkey",
+    "type": "string",
+    "group": "Mkfd Configuration",
+    "description": "A passkey is used to authenticate requests to the Mkfd API.\nThis ensures only authorized users can access the API.",
+    "required": true,
+    "private": true
+   },
+   {
+    "env": "COOKIE_SECRET",
+    "label": "Cookie Secret",
+    "type": "string",
+    "group": "Mkfd Configuration",
+    "description": "A random string used to sign cookies in the Mkfd application.\nMust be at least 32 characters long.",
+    "required": true,
+    "private": true,
+    "minLength": 32
+   },
+   {
+    "env": "ENCRYPTION_KEY",
+    "label": "Encryption Key",
+    "type": "string",
+    "group": "Mkfd Configuration",
+    "description": "Used to encrypt IMAP passwords before storing them in config files.\nMust be at least 16 characters long.",
+    "required": true,
+    "private": true,
+    "minLength": 16
+   },
+   {
+    "env": "SSL",
+    "label": "Enable SSL",
+    "type": "boolean",
+    "group": "Mkfd Configuration",
+    "description": "Enable SSL for the application",
+    "default": false
+   }
+  ],
+  "momentbackup-hub": [
+   {
+    "env": "MBHUB_PUBLIC_URL",
+    "label": "Hub HTTPS address",
+    "type": "string",
+    "group": "MomentBackup Hub Configuration",
+    "description": "The exact HTTPS origin every computer uses, such as https://truenas.home:8675.\nChanging it later requires enrolling every computer again.",
+    "required": true,
+    "format": "uri"
+   }
+  ],
+  "money": [
+   {
+    "env": "FIREFLY_TOKEN",
+    "label": "Firefly III Personal Access Token",
+    "type": "string",
+    "group": "Money Configuration",
+    "description": "Create one in Firefly III under Profile, Remote access and tokens.\nIt stays on the server and the browser never sees it.",
+    "required": true,
+    "private": true,
+    "maxLength": 65535
+   },
+   {
+    "env": "DASH_PASSWORD",
+    "label": "Sign-in Password",
+    "type": "string",
+    "group": "Money Configuration",
+    "description": "The password you type on the Money sign-in screen.\nUse something long, and don't start it with ~.",
+    "required": true,
+    "private": true,
+    "minLength": 8
+   }
+  ],
+  "mumble": [
+   {
+    "env": "MUMBLE_SUPERUSER_PASSWORD",
+    "label": "Superuser Password",
+    "type": "string",
+    "group": "Mumble Configuration",
+    "description": "The password for the superuser.",
+    "required": true,
+    "private": true
+   },
+   {
+    "env": "MUMBLE_CONFIG_serverpassword",
+    "label": "Server Password",
+    "type": "string",
+    "group": "Mumble Configuration",
+    "description": "The password for the server.",
+    "required": true,
+    "private": true
+   },
+   {
+    "env": "MUMBLE_CONFIG_icesecretread",
+    "label": "Ice Secret Read",
+    "type": "string",
+    "group": "Mumble Configuration",
+    "description": "The password for the ice secret read.",
+    "required": true,
+    "private": true
+   },
+   {
+    "env": "MUMBLE_CONFIG_icesecretwrite",
+    "label": "Ice Secret Write",
+    "type": "string",
+    "group": "Mumble Configuration",
+    "description": "The password for the ice secret write.",
+    "required": true,
+    "private": true
+   },
+   {
+    "env": "MUMBLE_CONFIG_welcometext",
+    "label": "Welcome Text",
+    "type": "string",
+    "group": "Mumble Configuration",
+    "description": "The welcome text for the server.",
+    "required": true
+   },
+   {
+    "env": "MUMBLE_CONFIG_users",
+    "label": "Users",
+    "type": "integer",
+    "group": "Mumble Configuration",
+    "description": "The number of users allowed to connect to the server.",
+    "required": true
+   }
+  ],
+  "naswarden": [
+   {
+    "env": "TRUENAS_API_KEY",
+    "label": "TrueNAS API Key",
+    "type": "string",
+    "group": "NasWarden Configuration",
+    "description": "Create one under <b>Credentials -> Users</b>: open the user and choose <b>Access -> View API Keys</b> and add a key, for a user with the <b>Readonly Admin</b> role.\nNasWarden only reads data; it never changes anything on your system.",
+    "required": true,
+    "private": true
+   }
+  ],
+  "navidrome": [
+   {
+    "env": "ND_UIWELCOMEMESSAGE",
+    "label": "Welcome Message",
+    "type": "string",
+    "group": "Navidrome Configuration",
+    "description": "The welcome message to display on the login page.",
+    "default": "Welcome to Navidrome",
+    "required": true
+   }
+  ],
+  "neoguard": [
+   {
+    "env": "AUTH_USER",
+    "label": "Admin Username",
+    "type": "string",
+    "group": "NeoGuard Configuration",
+    "description": "Username for the NeoGuard Web UI login.",
+    "required": true
+   },
+   {
+    "env": "AUTH_PASS",
+    "label": "Admin Password",
+    "type": "string",
+    "group": "NeoGuard Configuration",
+    "description": "Password for the NeoGuard Web UI login.",
+    "required": true,
+    "private": true
+   }
+  ],
+  "nevu": [
+   {
+    "env": "PLEX_SERVER",
+    "label": "Plex Server URL",
+    "type": "string",
+    "group": "Nevu Configuration",
+    "description": "The URL of the Plex server that Nevu will connect to (e.g., http://your-plex-server:32400)",
+    "required": true
+   },
+   {
+    "env": "DISABLE_TLS_VERIFY",
+    "label": "Disable TLS Verification",
+    "type": "boolean",
+    "group": "Nevu Configuration",
+    "description": "If enabled, the proxy will not check any HTTPS SSL certificates",
+    "default": false
+   },
+   {
+    "env": "DISABLE_NEVU_SYNC",
+    "label": "Disable Nevu Sync",
+    "type": "boolean",
+    "group": "Nevu Configuration",
+    "description": "If enabled, Nevu sync (watch together) will be disabled",
+    "default": false
+   },
+   {
+    "env": "DISABLE_REQUEST_LOGGING",
+    "label": "Disable Request Logging",
+    "type": "boolean",
+    "group": "Nevu Configuration",
+    "description": "If enabled, the server will not log any requests",
+    "default": false
+   },
+   {
+    "env": "DISABLE_GLOBAL_REVIEWS",
+    "label": "Disable Global Reviews",
+    "type": "boolean",
+    "group": "Nevu Configuration",
+    "description": "If enabled, Nevu global reviews will be disabled",
+    "default": false
+   }
+  ],
+  "nexbeat": [
+   {
+    "env": "NEXBEAT_SECRET_KEY",
+    "label": "Secret Key",
+    "type": "string",
+    "group": "nexbeat Configuration",
+    "description": "Signs sessions and encrypts the credentials nexbeat stores, such as\nthe Lidarr API key and the password of the mail server.\nChanging it signs everybody out and makes those credentials\nunreadable, so they have to be entered again.",
+    "required": true,
+    "private": true,
+    "minLength": 16
+   }
+  ],
+  "nexbooks": [
+   {
+    "env": "NEXBOOKS_SECRET_KEY",
+    "label": "Secret Key",
+    "type": "string",
+    "group": "nexbooks Configuration",
+    "description": "Protects the server-side secrets: the OpenID Connect client secret, the mail password and the keys\nof indexers and download programs.\nChanging it makes these unreadable, so they have to be set up again.",
+    "required": true,
+    "private": true,
+    "minLength": 16
+   }
+  ],
+  "nexbrand": [
+   {
+    "env": "NEXBRAND_SECRET_KEY",
+    "label": "Secret Key",
+    "type": "string",
+    "group": "nexbrand Configuration",
+    "description": "Protects the server-side secrets: the OpenID Connect client secret,\nthe mail password, the seeds of the second factor and the key for collecting from GitHub.\nChanging it makes these unreadable, so they have to be set up again.",
+    "required": true,
+    "private": true,
+    "minLength": 16
+   }
+  ],
+  "nexcanvas": [
+   {
+    "env": "NEXCANVAS_SECRET_KEY",
+    "label": "Secret Key",
+    "type": "string",
+    "group": "nexcanvas Configuration",
+    "description": "Protects the server-side secrets: the OpenID Connect client secret,\nthe mail password and the seeds of the second factor.\nChanging it makes these unreadable, so they have to be set up again.",
+    "required": true,
+    "private": true,
+    "minLength": 16
+   }
+  ],
+  "nexcrate": [
+   {
+    "env": "NEXCRATE_SECRET_KEY",
+    "label": "Secret Key",
+    "type": "string",
+    "group": "nexcrate Configuration",
+    "description": "Encrypts the credentials nexcrate stores, such as the API keys of\nindexers and download clients.\nChanging it makes those credentials unreadable, so they have to be\nentered again.",
+    "required": true,
+    "private": true,
+    "minLength": 16
+   }
+  ],
+  "nexdeck": [
+   {
+    "env": "NEXDECK_SECRET_KEY",
+    "label": "Secret Key",
+    "type": "string",
+    "group": "nexdeck Configuration",
+    "description": "Signs sessions and encrypts the API keys and passwords of the services\nnexdeck connects to.\nChanging it signs everyone out and makes the stored credentials\nunreadable, so every connection has to be entered again.",
+    "required": true,
+    "private": true,
+    "minLength": 16
+   }
+  ],
+  "nexdesign": [
+   {
+    "env": "NEXDESIGN_SECRET_KEY",
+    "label": "Secret Key",
+    "type": "string",
+    "group": "nexdesign Configuration",
+    "description": "Protects the server-side secrets: the sessions, the keys of stock photo services and AI providers,\nImmich access, the client secrets of sign-in providers, the mail password and the seeds of second\nfactors.\nChanging it signs everybody out and makes these unreadable, so they have to be set up again.",
+    "required": true,
+    "private": true,
+    "minLength": 16
+   }
+  ],
+  "nexdiary": [
+   {
+    "env": "NEXDIARY_SECRET_KEY",
+    "label": "Secret Key",
+    "type": "string",
+    "group": "nexdiary Configuration",
+    "description": "Protects the server-side secrets: the OpenID Connect client secret and the mail password.\nChanging it makes these unreadable, so they have to be set up again.",
+    "required": true,
+    "private": true,
+    "minLength": 16
+   }
+  ],
+  "nexfolk": [
+   {
+    "env": "NEXFOLK_SECRET_KEY",
+    "label": "Secret Key",
+    "type": "string",
+    "group": "nexfolk Configuration",
+    "description": "Protects the server-side secrets: the passwords of iCloud and other CardDAV accounts read along, the\nGoogle sign-ins, the client secrets of sign-in providers, the mail password and the seeds of second\nfactors.\nChanging it makes these unreadable, so they have to be set up again.",
+    "required": true,
+    "private": true,
+    "minLength": 16
+   }
+  ],
+  "nexlore": [
+   {
+    "env": "NEXLORE_SECRET_KEY",
+    "label": "Secret Key",
+    "type": "string",
+    "group": "nexlore Configuration",
+    "description": "Protects the server-side secrets: the OpenID Connect client secret,\nthe mail password, AI keys and the seeds of the second factor.\nChanging it makes these unreadable, so they have to be set up again.",
+    "required": true,
+    "private": true,
+    "minLength": 16
+   }
+  ],
+  "nexmail": [
+   {
+    "env": "NEXMAIL_SECRET_KEY",
+    "label": "Secret Key",
+    "type": "string",
+    "group": "nexmail Configuration",
+    "description": "Encrypts the mailbox passwords nexmail stores for you.\nChanging it makes the stored passwords unreadable, so every mailbox\nhas to be connected again.",
+    "required": true,
+    "private": true,
+    "minLength": 16
+   }
+  ],
+  "nexmark": [
+   {
+    "env": "NEXMARK_SECRET_KEY",
+    "label": "Secret Key",
+    "type": "string",
+    "group": "nexmark Configuration",
+    "description": "Protects the server-side secrets: the sessions, the client secrets of sign-in providers, the mail\npassword and the seeds of second factors.\nChanging it signs everybody out and makes these unreadable, so they have to be set up again.",
+    "required": true,
+    "private": true,
+    "minLength": 16
+   }
+  ],
+  "nexo-server": [
+   {
+    "env": "NEXO_ORG_NAME",
+    "label": "Organization Name",
+    "type": "string",
+    "group": "Nexo Server Configuration",
+    "description": "Name shown to users in the panel and in the Nexo app.",
+    "required": true
+   },
+   {
+    "env": "NEXO_PUBLIC_HOST",
+    "label": "Public SSH Host",
+    "type": "string",
+    "group": "Nexo Server Configuration",
+    "description": "Host name or IP that users and the Nexo app connect to for the SSH gateway.",
+    "required": true
+   },
+   {
+    "env": "NEXO_PUBLIC_URL",
+    "label": "Public URL",
+    "type": "string",
+    "group": "Nexo Server Configuration",
+    "description": "The address users open in the browser and add to the Nexo app.\nUse the HTTPS address of your reverse proxy, e.g. https://nexo.example.com",
+    "required": true,
+    "format": "uri"
+   },
+   {
+    "env": "NEXO_ADMIN_USER",
+    "label": "First Administrator Username",
+    "type": "string",
+    "group": "Nexo Server Configuration",
+    "description": "Only used on the first start, when there are no users yet.\nIts temporary password is printed in the container logs.",
+    "required": true
+   },
+   {
+    "env": "NEXO_RECORD_DAYS",
+    "label": "Keep Recordings (days)",
+    "type": "integer",
+    "group": "Nexo Server Configuration",
+    "description": "Delete recordings older than this many days. 0 keeps them forever.",
+    "default": 0,
+    "required": true,
+    "minimum": 0
+   },
+   {
+    "env": "NEXO_TOKEN_HOURS",
+    "label": "App Session Duration (hours)",
+    "type": "integer",
+    "group": "Nexo Server Configuration",
+    "description": "How long a login from the Nexo app lasts before asking for 2FA again.",
+    "default": 12,
+    "required": true,
+    "minimum": 1,
+    "maximum": 720
+   },
+   {
+    "env": "NEXO_MASTER_KEY",
+    "label": "Master Key",
+    "type": "string",
+    "group": "Nexo Server Configuration",
+    "description": "32 random bytes in base64 that encrypt the stored server credentials\nGenerate with: openssl rand -base64 32\nDo not change it once servers have been added: their credentials would become unreadable.",
+    "required": true,
+    "private": true,
+    "minLength": 44,
+    "maxLength": 44
+   }
+  ],
+  "nexpaper": [
+   {
+    "env": "NEXPAPER_SECRET_KEY",
+    "label": "Secret Key",
+    "type": "string",
+    "group": "nexpaper Configuration",
+    "description": "Protects the server-side secrets: the OpenID Connect client secret, the mail password, the AI key\nand the addresses of open links.\nChanging it makes these unreadable, so they have to be set up again.",
+    "required": true,
+    "private": true,
+    "minLength": 16
+   }
+  ],
+  "nexpulse": [
+   {
+    "env": "NEXPULSE_SECRET_KEY",
+    "label": "Secret Key",
+    "type": "string",
+    "group": "nexpulse Configuration",
+    "description": "Signs sessions and encrypts stored notification tokens.\nChanging it signs everybody out and makes a stored ntfy, Gotify\nor webhook token unreadable, so it has to be entered again.",
+    "required": true,
+    "private": true,
+    "minLength": 16
+   }
+  ],
+  "nexsift": [
+   {
+    "env": "NEXSIFT_SECRET_KEY",
+    "label": "Secret Key",
+    "type": "string",
+    "group": "nexsift Configuration",
+    "description": "Protects the stored secrets: source tokens, push target credentials,\nthe OpenID Connect client secret and the Web Push keys.\nKeep a copy. Changing it makes these secrets unreadable, and a backup\narchive restores onto another installation only with the same key.",
+    "required": true,
+    "private": true,
+    "minLength": 16
+   }
+  ],
+  "next-explorer": [
+   {
+    "env": "PUBLIC_URL",
+    "label": "Public URL",
+    "type": "string",
+    "group": "Next Explorer Configuration",
+    "description": "The public URL of Next Explorer.",
+    "required": true,
+    "format": "uri"
+   },
+   {
+    "env": "SESSION_SECRET",
+    "label": "Session Secret",
+    "type": "string",
+    "group": "Next Explorer Configuration",
+    "description": "The secret used to sign the session cookie.",
+    "required": true,
+    "private": true
+   }
+  ],
+  "nextasks": [
+   {
+    "env": "NEXTASKS_SECRET_KEY",
+    "label": "Secret Key",
+    "type": "string",
+    "group": "nextasks Configuration",
+    "description": "Protects the server-side secrets: the client secrets of sign-in providers, the mail password, the seeds\nof second factors and the key of web push.\nChanging it makes these unreadable, so they have to be set up again.",
+    "required": true,
+    "private": true,
+    "minLength": 16
+   }
+  ],
+  "nextime": [
+   {
+    "env": "NEXTIME_SECRET_KEY",
+    "label": "Secret Key",
+    "type": "string",
+    "group": "nextime Configuration",
+    "description": "Protects the server-side secrets: the access data of iCloud, Google and other CalDAV accounts, the\nclient secrets of sign-in providers, the mail password and the seeds of second factors.\nChanging it makes these unreadable, so they have to be set up again.",
+    "required": true,
+    "private": true,
+    "minLength": 16
+   }
+  ],
+  "nextrans": [
+   {
+    "env": "NEXTRANS_SECRET_KEY",
+    "label": "Secret Key",
+    "type": "string",
+    "group": "nextrans Configuration",
+    "description": "Protects the server-side secrets: the sessions, the sealed copies of guest links, the client secrets\nof sign-in providers, the mail password and the seeds of second factors.\nChanging it signs everybody out and makes these unreadable, so they have to be set up again.",
+    "required": true,
+    "private": true,
+    "minLength": 16
+   }
+  ],
+  "nextrmnl": [
+   {
+    "env": "NEXTRMNL_SECRET_KEY",
+    "label": "Secret Key",
+    "type": "string",
+    "group": "nextrmnl Configuration",
+    "description": "Protects the server-side secrets: the OpenID Connect client secret\nand the seeds of the second factor.\nThe vaults with keys and passwords do not depend on it, they open\nwith the account's password only. Changing it makes the OpenID\nConnect secret unreadable, so it has to be entered again.",
+    "required": true,
+    "private": true,
+    "minLength": 16
+   }
+  ],
+  "nexview": [
+   {
+    "env": "NEXVIEW_SECRET_KEY",
+    "label": "Secret Key",
+    "type": "string",
+    "group": "Nexview Configuration",
+    "description": "Signs login tokens and encrypts the Radarr, Sonarr and TMDB credentials\nNexview stores for you.\nChanging it signs everyone out and makes already stored credentials\nunreadable, so they have to be entered again.",
+    "required": true,
+    "private": true,
+    "minLength": 16
+   },
+   {
+    "env": "NEXVIEW_ACCESS_TOKEN_MINUTES",
+    "label": "Access Token Lifetime (Minutes)",
+    "type": "integer",
+    "group": "Nexview Configuration",
+    "description": "How long a sign-in stays valid before it is refreshed.",
+    "default": 30,
+    "required": true,
+    "minimum": 5,
+    "maximum": 1440
+   },
+   {
+    "env": "NEXVIEW_REFRESH_TOKEN_DAYS",
+    "label": "Refresh Token Lifetime (Days)",
+    "type": "integer",
+    "group": "Nexview Configuration",
+    "description": "How long someone stays signed in without entering their password again.",
+    "default": 30,
+    "required": true,
+    "minimum": 1,
+    "maximum": 365
+   }
+  ],
+  "node-red": [
+   {
+    "env": "NODE_RED_ENABLE_SAFE_MODE",
+    "label": "Enable Safe Mode",
+    "type": "boolean",
+    "group": "Node-RED Configuration",
+    "description": "Starts Node-RED without starting the flows.\nThis allows you to open the flows in the editor and\nmake changes without the flows running.\nWhen you deploy your changes, the flows are then started.",
+    "default": false
+   },
+   {
+    "env": "NODE_RED_ENABLE_PROJECTS",
+    "label": "Enable Projects",
+    "type": "boolean",
+    "group": "Node-RED Configuration",
+    "description": "Enable projects in Node-RED.\nThis allows you to use the projects feature in Node-RED.",
+    "default": false
+   }
+  ],
+  "notifiarr": [
+   {
+    "env": "DN_API_KEY",
+    "label": "API Key",
+    "type": "string",
+    "group": "Notifiarr Configuration",
+    "description": "The API key for Notifiarr.",
+    "required": true,
+    "private": true,
+    "minLength": 36,
+    "maxLength": 36
+   }
+  ],
+  "ntfy": [
+   {
+    "env": "NTFY_BASE_URL",
+    "label": "Base URL",
+    "type": "string",
+    "group": "ntfy Configuration",
+    "description": "The base URL for ntfy.\nExamples:\nhttps://ntfy.example.com\nhttps://ntfy.example.com:30185\nhttp://192.168.1.100:30184\nhttps://192.168.1.100:30185",
+    "required": true,
+    "format": "uri"
+   }
+  ],
+  "nzbfast": [
+   {
+    "env": "NZBFAST_APIKEY",
+    "label": "API Key",
+    "type": "string",
+    "group": "nzbfast Configuration",
+    "description": "The API key to use for nzbfast.",
+    "required": true,
+    "private": true
+   }
+  ],
+  "octoprint": [
+   {
+    "env": "ENABLE_MJPG_STREAMER",
+    "label": "Enable Video Streamer",
+    "type": "boolean",
+    "group": "Octoprint Configuration",
+    "description": "Enable Octoprint built in MJPG Video Streamer",
+    "default": false
+   }
+  ],
+  "open-terminal": [
+   {
+    "env": "OPEN_TERMINAL_API_KEY",
+    "label": "Terminal API Key",
+    "type": "string",
+    "group": "Open Terminal Configuration",
+    "description": "The Terminal API Key.",
+    "required": true,
+    "private": true
+   }
+  ],
+  "openhabits": [
+   {
+    "env": "TRUST_PROXY",
+    "label": "Trust Proxy",
+    "type": "boolean",
+    "group": "OpenHabits Configuration",
+    "description": "Trust the X-Forwarded-For header sent by a reverse proxy to get the client's real IP.",
+    "default": false
+   },
+   {
+    "env": "PUBLIC_URL",
+    "label": "Public URL",
+    "type": "string",
+    "group": "OpenHabits Configuration",
+    "description": "The public URL of OpenHabits when it is reached through a reverse proxy or tunnel.\nExample: https://habits.example.com",
+    "format": "uri"
+   }
+  ],
+  "openhabittracker": [
+   {
+    "env": "AppSettings__UserName",
+    "label": "Username",
+    "type": "string",
+    "group": "OpenHabitTracker Configuration",
+    "description": "Login username for the single user.",
+    "required": true
+   },
+   {
+    "env": "AppSettings__Email",
+    "label": "Email",
+    "type": "string",
+    "group": "OpenHabitTracker Configuration",
+    "description": "Login email for the single user.",
+    "required": true
+   },
+   {
+    "env": "AppSettings__Password",
+    "label": "Password",
+    "type": "string",
+    "group": "OpenHabitTracker Configuration",
+    "description": "Login password for the single user.",
+    "required": true,
+    "private": true
+   },
+   {
+    "env": "AppSettings__JwtSecret",
+    "label": "JWT Secret",
+    "type": "string",
+    "group": "OpenHabitTracker Configuration",
+    "description": "Secret used to sign login tokens. Use a long random string.",
+    "required": true,
+    "private": true
+   }
+  ],
+  "opentodo": [
+   {
+    "env": "OPENTODO_SETUP_TOKEN",
+    "label": "Setup Token",
+    "type": "string",
+    "group": "OpenTodo Configuration",
+    "description": "Optional, at least 16 characters. When set, creating the first (owner) account\nasks for this token, so a server reachable from the internet cannot be claimed by a stranger.",
+    "private": true
+   },
+   {
+    "env": "OPENTODO_ALLOW_SIGNUP",
+    "label": "Allow Sign-up",
+    "type": "boolean",
+    "group": "OpenTodo Configuration",
+    "description": "Let anyone who can reach the server create an account. Otherwise the owner invites people.",
+    "default": false
+   }
+  ],
+  "ovumcy": [
+   {
+    "env": "SECRET_KEY",
+    "label": "Secret Key",
+    "type": "string",
+    "group": "Ovumcy Configuration",
+    "description": "Signs and encrypts sessions, cookies and stored secrets.\nAt least 32 characters. Generate one with `openssl rand -hex 32`.\nKeep it stable between restarts.",
+    "required": true,
+    "private": true,
+    "minLength": 32
+   },
+   {
+    "env": "COOKIE_SECURE",
+    "label": "Secure Cookies",
+    "type": "boolean",
+    "group": "Ovumcy Configuration",
+    "description": "Enable this when Ovumcy is accessed over HTTPS.\nLeave disabled for direct HTTP access on a local network.",
+    "default": false
+   }
+  ],
+  "papra": [
+   {
+    "env": "AUTH_SECRET",
+    "label": "Authentication Secret",
+    "type": "string",
+    "group": "Papra Configuration",
+    "description": "A secret key used for authentication and security purposes. Generate one using `openssl rand -hex 48`.",
+    "required": true,
+    "private": true,
+    "minLength": 32
+   }
+  ],
+  "pgadmin": [
+   {
+    "env": "PGADMIN_DEFAULT_EMAIL",
+    "label": "Admin Email",
+    "type": "string",
+    "group": "pgAdmin Configuration",
+    "description": "The email address for the pgAdmin admin user.",
+    "required": true
+   },
+   {
+    "env": "PGADMIN_DEFAULT_PASSWORD",
+    "label": "Admin Password",
+    "type": "string",
+    "group": "pgAdmin Configuration",
+    "description": "The password for the pgAdmin admin user.",
+    "required": true,
+    "private": true
+   }
+  ],
+  "photoprism": [
+   {
+    "env": "PHOTOPRISM_ADMIN_PASSWORD",
+    "label": "Admin Password",
+    "type": "string",
+    "group": "Photoprism Configuration",
+    "description": "Set a password for Photoprism.\nIf public access is enabled, a password is required.",
+    "required": true,
+    "private": true
+   },
+   {
+    "env": "PHOTOPRISM_PUBLIC",
+    "label": "Public",
+    "type": "boolean",
+    "group": "Photoprism Configuration",
+    "description": "Enable public access to Photoprism.\nIf enabled, Photoprism will be accessible without authentication.",
+    "default": false
+   }
+  ],
+  "pigallery2": [
+   {
+    "env": "Server-applicationTitle",
+    "label": "Application Title",
+    "type": "string",
+    "group": "PiGallery2 Configuration",
+    "description": "The title of the PiGallery2 application.",
+    "default": "PiGallery 2",
+    "required": true
+   }
+  ],
+  "plainnvr": [
+   {
+    "env": "NVR_DEFAULT_SEGMENT_SECONDS",
+    "label": "Recording Segment Seconds",
+    "type": "integer",
+    "group": "PlainNVR Configuration",
+    "description": "The default length of each recording segment.",
+    "default": 60,
+    "required": true,
+    "minimum": 10,
+    "maximum": 3600
+   }
+  ],
+  "plex": [
+   {
+    "env": "PLEX_CLAIM",
+    "label": "Claim Token",
+    "type": "string",
+    "group": "Plex Configuration",
+    "description": "The claim token for the server to obtain a real server token.\nIf not provided, server is will not be automatically logged in.\nIf server is already logged in, this parameter is ignored.\nYou can obtain a claim token to login your server to your plex account\nby visiting https://www.plex.tv/claim.",
+    "private": true
+   }
+  ],
+  "pocket-id": [
+   {
+    "env": "TRUST_PROXY",
+    "label": "Trust Proxy",
+    "type": "boolean",
+    "group": "Pocket ID Configuration",
+    "description": "Whether the app is behind a reverse proxy.",
+    "default": false
+   },
+   {
+    "env": "ENCRYPTION_KEY",
+    "label": "Encryption Key",
+    "type": "string",
+    "group": "Pocket ID Configuration",
+    "description": "The encryption key used to encrypt sensitive data.\nMust be at least 16 characters long.",
+    "required": true,
+    "private": true,
+    "minLength": 16
+   }
+  ],
+  "printstash": [
+   {
+    "env": "VAULT_SETUP_ADMIN_USERNAME",
+    "label": "Administrator Username",
+    "type": "string",
+    "group": "PrintStash Configuration",
+    "description": "Used once, at first start. Changing it later does not change the account.",
+    "required": true,
+    "minLength": 3,
+    "maxLength": 128
+   },
+   {
+    "env": "VAULT_SETUP_ADMIN_PASSWORD",
+    "label": "Administrator Password",
+    "type": "string",
+    "group": "PrintStash Configuration",
+    "description": "Used once, at first start. Reset it later under Settings, Users.",
+    "required": true,
+    "private": true,
+    "minLength": 8,
+    "maxLength": 256
+   }
+  ],
+  "pulsarr": [
+   {
+    "env": "cookieSecured",
+    "label": "Secure Cookies",
+    "type": "boolean",
+    "group": "Pulsarr Configuration",
+    "description": "Set to true if accessing Pulsarr through HTTPS (reverse proxy)",
+    "default": false
+   },
+   {
+    "env": "authenticationMethod",
+    "label": "authenticationMethod",
+    "type": "string",
+    "group": "Pulsarr Configuration",
+    "description": "Web interface authentication mode",
+    "default": "required",
+    "required": true,
+    "enum": [
+     "required",
+     "requiredExceptLocal",
+     "disabled"
+    ]
+   },
+   {
+    "env": "allowIframes",
+    "label": "Allow IFrames",
+    "type": "boolean",
+    "group": "Pulsarr Configuration",
+    "description": "Allow embedding in Organizr, Homarr, Homepage, etc.",
+    "default": false
+   }
+  ],
+  "qdrant": [
+   {
+    "env": "QDRANT__SERVICE__ENABLE_CORS",
+    "label": "Enable CORS",
+    "type": "boolean",
+    "group": "Qdrant Configuration",
+    "description": "Enable CORS headers in REST API. If enabled, browsers\nare allowed to query REST endpoints regardless of origin.",
+    "default": true
+   }
+  ],
+  "recyclarr": [
+   {
+    "env": "RECYCLARR_API_KEY",
+    "label": "API Key",
+    "type": "string",
+    "group": "Recyclarr Configuration",
+    "description": "The API key for the Recyclarr server.",
+    "required": true,
+    "private": true,
+    "minLength": 32
+   }
+  ],
+  "rotki": [
+   {
+    "env": "ROTKI_SESSION_KEY",
+    "label": "Session Key",
+    "type": "string",
+    "group": "Rotki Configuration",
+    "description": "A random secret of at least 32 characters used to secure browser login sessions.\nGenerate one with: `openssl rand -hex 32`\nChanging it requires users to log in again. It does not encrypt your database.",
+    "required": true,
+    "private": true,
+    "minLength": 32
+   }
+  ],
+  "rowflare": [
+   {
+    "env": "ALLOW_SIGNUP",
+    "label": "Allow Open Sign-Up",
+    "type": "boolean",
+    "group": "Rowflare Configuration",
+    "description": "When disabled, the first account created becomes the owner and everyone else joins by invite.\nWhen enabled, anyone who can reach the app can create an account.",
+    "default": false
+   },
+   {
+    "env": "SECRET_KEY",
+    "label": "Secret Key",
+    "type": "string",
+    "group": "Rowflare Configuration",
+    "description": "A long random string that encrypts the AI service keys and SMTP/Resend credentials workspace owners save.\nGenerate one with: `openssl rand -hex 32`\nChanging it later makes saved credentials unreadable, so owners must enter them again.",
+    "required": true,
+    "private": true,
+    "minLength": 32
+   }
+  ],
+  "rtsp-stream-hub": [
+   {
+    "env": "JWT_SECRET",
+    "label": "JWT Secret",
+    "type": "string",
+    "group": "RTSP Stream Hub Configuration",
+    "description": "Cryptographic secret key (minimum 32 characters) used to sign authentication tokens.\nExample: Generate with <code>openssl rand -hex 32</code>",
+    "required": true,
+    "private": true,
+    "minLength": 32
+   },
+   {
+    "env": "DISABLE_VAAPI",
+    "label": "Disable VAAPI Hardware Acceleration",
+    "type": "boolean",
+    "group": "RTSP Stream Hub Configuration",
+    "description": "Enable this to force software/CPU transcoding instead of VAAPI GPU acceleration.",
+    "default": false
+   }
+  ],
+  "rustatio": [
+   {
+    "env": "AUTH_TOKEN",
+    "label": "Authentication Token",
+    "type": "string",
+    "group": "Rustatio Configuration",
+    "description": "Choose a secret token to access the Rustatio web interface and API.",
+    "required": true,
+    "private": true
+   }
+  ],
+  "rustfs": [
+   {
+    "env": "RUSTFS_ACCESS_KEY",
+    "label": "Account Name",
+    "type": "string",
+    "group": "RustFS Configuration",
+    "required": true,
+    "minLength": 3
+   },
+   {
+    "env": "RUSTFS_SECRET_KEY",
+    "label": "Secret Key",
+    "type": "string",
+    "group": "RustFS Configuration",
+    "required": true,
+    "private": true,
+    "minLength": 8
+   }
+  ],
+  "scryer": [
+   {
+    "env": "SCRYER_ADMIN_USERNAME",
+    "label": "Initial Admin Username",
+    "type": "string",
+    "group": "Scryer Configuration",
+    "description": "Username of the administrator created on first start.",
+    "default": "admin",
+    "required": true
+   },
+   {
+    "env": "SCRYER_ADMIN_PASSWORD",
+    "label": "Initial Admin Password",
+    "type": "string",
+    "group": "Scryer Configuration",
+    "description": "Temporary password for the first sign-in. Scryer asks you to change it.",
+    "required": true,
+    "private": true
+   }
+  ],
+  "searxng": [
+   {
+    "env": "INSTANCE_NAME",
+    "label": "Instance Name",
+    "type": "string",
+    "group": "SearXNG Configuration",
+    "description": "The name of the SearXNG instance.",
+    "default": "SearXNG",
+    "required": true
+   }
+  ],
+  "sftpgo": [
+   {
+    "env": "SFTPGO_GRACE_TIME",
+    "label": "Stop Grace Period",
+    "type": "integer",
+    "group": "SFTPGo Configuration",
+    "description": "The time in seconds given to SFTPGo to stop before it is killed.",
+    "default": 60,
+    "required": true,
+    "minimum": 1
+   }
+  ],
+  "signal-cli-rest-api": [
+   {
+    "env": "MODE",
+    "label": "Mode",
+    "type": "string",
+    "group": "Signal CLI REST API Configuration",
+    "description": "The mode of the Signal CLI REST API.\nhttps://github.com/bbernhard/signal-cli-rest-api?tab=readme-ov-file#execution-modes",
+    "default": "native",
+    "required": true,
+    "enum": [
+     "normal",
+     "native",
+     "json-rpc"
+    ]
+   }
+  ],
+  "silo-s3": [
+   {
+    "env": "MINIO_ROOT_USER",
+    "label": "Silo Root User",
+    "type": "string",
+    "group": "Silo Configuration",
+    "description": "Root user with access to all actions and resources on the deployment.\nIt doubles as the \"access key\" for the Silo deployment.",
+    "required": true,
+    "private": true,
+    "minLength": 5,
+    "maxLength": 20
+   },
+   {
+    "env": "MINIO_ROOT_PASSWORD",
+    "label": "Silo Root Password",
+    "type": "string",
+    "group": "Silo Configuration",
+    "description": "Root password for the Silo root user.\nIt doubles as the \"secret key\" for the Silo deployment.",
+    "required": true,
+    "private": true,
+    "minLength": 8,
+    "maxLength": 40
+   }
+  ],
+  "slskd": [
+   {
+    "env": "SLSKD_SLSK_USERNAME",
+    "label": "Soulseek Username",
+    "type": "string",
+    "group": "slskd Configuration",
+    "description": "Your Soulseek network username.",
+    "required": true
+   },
+   {
+    "env": "SLSKD_SLSK_PASSWORD",
+    "label": "Soulseek Password",
+    "type": "string",
+    "group": "slskd Configuration",
+    "description": "Your Soulseek network password.",
+    "required": true,
+    "private": true
+   },
+   {
+    "env": "SLSKD_REMOTE_CONFIGURATION",
+    "label": "Enable Remote Configuration",
+    "type": "boolean",
+    "group": "slskd Configuration",
+    "description": "Allows configuration to be changed via the web UI.",
+    "default": true
+   }
+  ],
+  "snapshot-visualizer": [
+   {
+    "env": "TRUENAS_API_KEY",
+    "label": "TrueNAS API Key",
+    "type": "string",
+    "group": "Snapshot Visualizer Configuration",
+    "description": "API key used to read datasets and snapshots. The app only performs read-only queries\nunless \"Allow Deleting Snapshots\" is enabled.\nRecommended: create a dedicated user in a group with the Read-Only Administrator privilege\n(Credentials > Users / Groups), then create an API key for it (user menu > My API Keys).",
+    "required": true,
+    "private": true
+   },
+   {
+    "env": "SNAPVIZ_ALLOW_IMPORT",
+    "label": "Allow Import of zfs list Output",
+    "type": "boolean",
+    "group": "Snapshot Visualizer Configuration",
+    "description": "Allow uploading the output of `zfs list` in the web UI to visualise snapshots of other systems. Uploaded data is never stored.",
+    "default": true
+   }
+  ],
+  "speedketchup": [
+   {
+    "env": "SPEEDKETCHUP_INTERVAL",
+    "label": "Test Interval",
+    "type": "integer",
+    "group": "SpeedKetchup Configuration",
+    "description": "Minutes between the speed tests.",
+    "default": 10,
+    "required": true,
+    "minimum": 1
+   },
+   {
+    "env": "SPEEDKETCHUP_SERVER",
+    "label": "Speedtest Server",
+    "type": "string",
+    "group": "SpeedKetchup Configuration",
+    "description": "Speedtest server host[:port] to always test against.\nLeave empty to pick the server with the lowest latency for every test."
+   }
+  ],
+  "speedtest-tracker": [
+   {
+    "env": "APP_KEY",
+    "label": "App Key",
+    "type": "string",
+    "group": "Speedtest Tracker Configuration",
+    "description": "Must be exactly 32 characters long.\nUse `openssl rand -hex 16` to generate a valid key.\nhttps://github.com/truenas/apps/issues/2925",
+    "required": true,
+    "private": true,
+    "minLength": 32,
+    "maxLength": 32
+   }
+  ],
+  "spotify-to-plex": [
+   {
+    "env": "ENCRYPTION_KEY",
+    "label": "Encryption Key",
+    "type": "string",
+    "group": "Spotify to Plex Configuration",
+    "description": "A stable 64-character hexadecimal key used to encrypt stored secrets. Generate one with openssl rand -hex 32 and keep it safe because changing it can make existing secrets unreadable.",
+    "required": true,
+    "private": true,
+    "minLength": 64,
+    "maxLength": 64
+   },
+   {
+    "env": "SPOTIFY_API_CLIENT_ID",
+    "label": "Spotify API Client ID",
+    "type": "string",
+    "group": "Spotify to Plex Configuration",
+    "description": "Create an application in the Spotify Developer Dashboard to obtain its Client ID.",
+    "required": true
+   },
+   {
+    "env": "SPOTIFY_API_CLIENT_SECRET",
+    "label": "Spotify API Client Secret",
+    "type": "string",
+    "group": "Spotify to Plex Configuration",
+    "description": "Enter the Client Secret from the Spotify application in the Spotify Developer Dashboard.",
+    "required": true,
+    "private": true
+   }
+  ],
+  "spottarr": [
+   {
+    "env": "USENET__HOSTNAME",
+    "label": "Usenet hostname",
+    "type": "string",
+    "group": "Usenet Configuration",
+    "description": "The hostname of the Usenet to connect to",
+    "required": true
+   },
+   {
+    "env": "USENET__USERNAME",
+    "label": "Usenet username",
+    "type": "string",
+    "group": "Usenet Configuration",
+    "description": "The username to log in with",
+    "required": true
+   },
+   {
+    "env": "USENET__PASSWORD",
+    "label": "Usenet password",
+    "type": "string",
+    "group": "Usenet Configuration",
+    "description": "The password to log in with",
+    "required": true,
+    "private": true
+   },
+   {
+    "env": "USENET__PORT",
+    "label": "Usenet port",
+    "type": "integer",
+    "group": "Usenet Configuration",
+    "description": "The port to connect to",
+    "default": 563,
+    "required": true,
+    "minimum": 1,
+    "maximum": 65535
+   },
+   {
+    "env": "USENET__USETLS",
+    "label": "Use TLS?",
+    "type": "boolean",
+    "group": "Usenet Configuration",
+    "description": "Connect over TLS",
+    "default": true
+   },
+   {
+    "env": "USENET__MAXCONNECTIONS",
+    "label": "Maximum amount of connections",
+    "type": "integer",
+    "group": "Usenet Configuration",
+    "description": "The maximum amount of connections to the Usenet provider",
+    "default": 10,
+    "required": true
+   },
+   {
+    "env": "SPOTNET__RETRIEVEAFTER",
+    "label": "Retrieve after",
+    "type": "string",
+    "group": "Spotnet Configuration",
+    "description": "The starting point to retrieve spots from",
+    "default": "2024-10-01T00:00:00Z",
+    "required": true
+   }
+  ],
+  "stackyard": [
+   {
+    "env": "ALLOW_PRIVATE_IPS",
+    "label": "Allow Private IPs",
+    "type": "boolean",
+    "group": "Stackyard Configuration",
+    "description": "Lets badges and widgets reach private, LAN and loopback addresses.\nMost homelab installs need it, because their services live on private IPs.",
+    "default": true
+   }
+  ],
+  "stdapi-ai": [
+   {
+    "env": "ENABLE_DOCS",
+    "label": "Enable API Documentation",
+    "type": "boolean",
+    "group": "stdapi.ai Configuration",
+    "description": "Enable interactive Swagger UI at /docs and ReDoc at /redoc.\nNot recommended for production deployments.",
+    "default": false
+   },
+   {
+    "env": "ENABLE_REDOC",
+    "label": "Enable API Documentation",
+    "type": "boolean",
+    "group": "stdapi.ai Configuration",
+    "description": "Enable interactive Swagger UI at /docs and ReDoc at /redoc.\nNot recommended for production deployments.",
+    "default": false
+   },
+   {
+    "env": "AWS_ACCESS_KEY_ID",
+    "label": "AWS Access Key ID",
+    "type": "string",
+    "group": "stdapi.ai Configuration",
+    "description": "See https://stdapi.ai/operations_configuration/#iam-permissions for required AWS permissions.",
+    "required": true,
+    "private": true
+   },
+   {
+    "env": "AWS_SECRET_ACCESS_KEY",
+    "label": "AWS Secret Access Key",
+    "type": "string",
+    "group": "stdapi.ai Configuration",
+    "description": "See https://stdapi.ai/operations_configuration/#iam-permissions for required AWS permissions.",
+    "required": true,
+    "private": true
+   }
+  ],
+  "stirling-pdf": [
+   {
+    "env": "DOCKER_ENABLE_SECURITY",
+    "label": "Enable Security",
+    "type": "boolean",
+    "group": "Stirling PDF Configuration",
+    "description": "Enable security for Stirling PDF.\nSee https://docs.stirlingpdf.com/Advanced%20Configuration/System%20and%20Security",
+    "default": false
+   }
+  ],
+  "storyteller": [
+   {
+    "env": "STORYTELLER_SECRET_KEY",
+    "label": "Secret Key",
+    "type": "string",
+    "group": "Storyteller Configuration",
+    "description": "The secret key for Storyteller.",
+    "required": true,
+    "private": true
+   }
+  ],
+  "strata": [
+   {
+    "env": "STRATA_TRASH_DAYS",
+    "label": "Days to Keep Deleted Files",
+    "type": "integer",
+    "group": "Strata Configuration",
+    "description": "Deleted files stay restorable from the Trash this long.",
+    "default": 30,
+    "required": true,
+    "minimum": 1,
+    "maximum": 3650
+   }
+  ],
+  "swiparr": [
+   {
+    "env": "AUTH_SECRET",
+    "label": "Auth Secret",
+    "type": "string",
+    "group": "Messer Swipe Configuration",
+    "description": "Secret for session encryption (min 32 chars).",
+    "required": true,
+    "private": true,
+    "minLength": 32
+   },
+   {
+    "env": "ADMIN_USERNAME",
+    "label": "Global Admin Username",
+    "type": "string",
+    "group": "Messer Swipe Configuration",
+    "description": "Username to auto-grant admin privileges. First logged-in user becomes admin if unset."
+   },
+   {
+    "env": "PROVIDER",
+    "label": "Media Provider",
+    "type": "string",
+    "group": "Messer Swipe Configuration",
+    "description": "The media provider Swiparr connects to.",
+    "default": "jellyfin",
+    "enum": [
+     "jellyfin",
+     "emby",
+     "plex",
+     "tmdb"
+    ]
+   },
+   {
+    "env": "PROVIDER_LOCK",
+    "label": "Provider Lock",
+    "type": "boolean",
+    "group": "Messer Swipe Configuration",
+    "description": "If enabled, users cannot change the provider at runtime.\nDisable for BYOP (Bring Your Own Provider) mode.",
+    "default": true
+   },
+   {
+    "env": "ALLOW_PRIVATE_PROVIDER_URLS",
+    "label": "Allow Private Provider URLs",
+    "type": "boolean",
+    "group": "Messer Swipe Configuration",
+    "description": "Allow private/LAN URLs for user-supplied provider URLs in BYOP mode. Disabled by default for security.",
+    "default": false
+   },
+   {
+    "env": "JELLYFIN_URL",
+    "label": "Jellyfin URL",
+    "type": "string",
+    "group": "Messer Swipe Configuration",
+    "description": "Internal URL of your Jellyfin server (e.g. http://jellyfin:8096)",
+    "required": true
+   },
+   {
+    "env": "JELLYFIN_PUBLIC_URL",
+    "label": "Jellyfin Public URL",
+    "type": "string",
+    "group": "Messer Swipe Configuration",
+    "description": "Public URL of your Jellyfin server for client-side links (optional)"
+   },
+   {
+    "env": "JELLYFIN_USE_WATCHLIST",
+    "label": "Use Jellyfin Watchlist",
+    "type": "boolean",
+    "group": "Messer Swipe Configuration",
+    "description": "Use Watchlist instead of Favorites (requires Jellyfin Watchlist plugin)",
+    "default": false
+   },
+   {
+    "env": "JELLYFIN_ADMIN_USERNAME",
+    "label": "Jellyfin Admin Username",
+    "type": "string",
+    "group": "Messer Swipe Configuration",
+    "description": "Overrides Global Admin Username for Jellyfin"
+   },
+   {
+    "env": "EMBY_URL",
+    "label": "Emby URL",
+    "type": "string",
+    "group": "Messer Swipe Configuration",
+    "description": "Internal URL of your Emby server (e.g. http://emby:8096)",
+    "required": true
+   },
+   {
+    "env": "EMBY_PUBLIC_URL",
+    "label": "Emby Public URL",
+    "type": "string",
+    "group": "Messer Swipe Configuration",
+    "description": "Public URL of your Emby server for client-side links (optional)"
+   },
+   {
+    "env": "EMBY_ADMIN_USERNAME",
+    "label": "Emby Admin Username",
+    "type": "string",
+    "group": "Messer Swipe Configuration",
+    "description": "Overrides Global Admin Username for Emby"
+   },
+   {
+    "env": "PLEX_URL",
+    "label": "Plex URL",
+    "type": "string",
+    "group": "Messer Swipe Configuration",
+    "description": "Internal URL of your Plex server (e.g. http://plex:32400)",
+    "required": true
+   },
+   {
+    "env": "PLEX_PUBLIC_URL",
+    "label": "Plex Public URL",
+    "type": "string",
+    "group": "Messer Swipe Configuration",
+    "description": "Public URL of your Plex server for client-side links (optional)"
+   },
+   {
+    "env": "PLEX_TOKEN",
+    "label": "Plex Token",
+    "type": "string",
+    "group": "Messer Swipe Configuration",
+    "description": "Plex Admin/Access Token",
+    "private": true
+   },
+   {
+    "env": "PLEX_ADMIN_USERNAME",
+    "label": "Plex Admin Username",
+    "type": "string",
+    "group": "Messer Swipe Configuration",
+    "description": "Overrides Global Admin Username for Plex"
+   },
+   {
+    "env": "TMDB_ACCESS_TOKEN",
+    "label": "TMDB Access Token",
+    "type": "string",
+    "group": "Messer Swipe Configuration",
+    "description": "TMDB API Read-Only Access Token. Get one at https://www.themoviedb.org/settings/api",
+    "private": true
+   },
+   {
+    "env": "TMDB_DEFAULT_REGION",
+    "label": "TMDB Default Region",
+    "type": "string",
+    "group": "Messer Swipe Configuration",
+    "description": "Default TMDB region for streaming availability and certifications (ISO 3166-1, e.g. US, SE, DE)"
+   }
+  ],
+  "tdarr": [
+   {
+    "env": "internalNode",
+    "label": "Internal Node",
+    "type": "boolean",
+    "group": "Tdarr Configuration",
+    "description": "If disabled, Tdarr will run only the server and webUI.\nIf enabled, Tdarr will also start an internal node in the same container.",
+    "default": true
+   },
+   {
+    "env": "nodeName",
+    "label": "Node Name",
+    "type": "string",
+    "group": "Tdarr Configuration",
+    "description": "The name of the internal Tdarr node.",
+    "default": "Tdarr",
+    "required": true
+   }
+  ],
+  "tempo-ai": [
+   {
+    "env": "TEMPO_FORECAST_TIME",
+    "label": "Daily Forecast Time",
+    "type": "string",
+    "group": "Tempo AI Configuration",
+    "description": "Time (HH:MM, Europe/Paris) of the daily forecast stored for self-evaluation.\nRTE publishes the color of the next day around 10:40, so keep it after 11:00.",
+    "default": "12:00",
+    "required": true
+   },
+   {
+    "env": "TEMPO_RETRAIN_DAYS",
+    "label": "Retrain Every (days)",
+    "type": "integer",
+    "group": "Tempo AI Configuration",
+    "description": "Retrain the models when the last training is older than this. 0 disables automatic retraining.",
+    "default": 30,
+    "required": true,
+    "minimum": 0,
+    "maximum": 365
+   }
+  ],
+  "tiny-media-manager": [
+   {
+    "env": "PASSWORD",
+    "label": "Password (Optional)",
+    "type": "string",
+    "group": "Tiny Media Manager Configuration",
+    "description": "The password for Tiny Media Manager.",
+    "private": true
+   }
+  ],
+  "tmodloader": [
+   {
+    "env": "TMOD_WORLDNAME",
+    "label": "World Name",
+    "type": "string",
+    "group": "tModLoader Configuration",
+    "description": "Selects an existing world by name or creates it if it does not exist.",
+    "default": "Docker",
+    "required": true
+   },
+   {
+    "env": "TMOD_WORLDSIZE",
+    "label": "World Size",
+    "type": "integer",
+    "group": "tModLoader Configuration",
+    "description": "Only applies to newly generated worlds.",
+    "default": 1,
+    "required": true,
+    "enum": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "env": "TMOD_DIFFICULTY",
+    "label": "World Difficulty",
+    "type": "integer",
+    "group": "tModLoader Configuration",
+    "description": "Only applies to newly generated worlds.",
+    "default": 0,
+    "required": true,
+    "enum": [
+     0,
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  "tracefinity": [
+   {
+    "env": "GOOGLE_API_KEY",
+    "label": "Google API Key (Optional)",
+    "type": "string",
+    "group": "Tracefinity Configuration",
+    "description": "Enables cloud-based tracing with Gemini for better\ndetection results (e.g. reflective/chrome tools).\nLeave blank to use the local IS-Net model instead.",
+    "private": true
+   },
+   {
+    "env": "FAL_KEY",
+    "label": "fal.ai API Key (Optional)",
+    "type": "string",
+    "group": "Tracefinity Configuration",
+    "description": "Use fal.ai as a remote saliency/tracing provider instead of the local model.",
+    "private": true
+   },
+   {
+    "env": "REPLICATE_API_TOKEN",
+    "label": "Replicate API Token (Optional)",
+    "type": "string",
+    "group": "Tracefinity Configuration",
+    "description": "Use Replicate as a remote saliency/tracing provider instead of the local model.",
+    "private": true
+   },
+   {
+    "env": "AUTO_NAMING",
+    "label": "Automatic Tool Naming",
+    "type": "string",
+    "group": "Tracefinity Configuration",
+    "description": "Set to \"Ollama\" to use a local Ollama instance for naming, or leave blank to disable.",
+    "required": true,
+    "enum": [
+     "",
+     "ollama"
+    ]
+   },
+   {
+    "env": "AUTH_SECRET",
+    "label": "Shared Auth Secret (Optional)",
+    "type": "string",
+    "group": "Tracefinity Configuration",
+    "description": "Shared secret for a trusted multi-user reverse proxy setup.\nLeave blank for normal standalone use.",
+    "private": true
+   }
+  ],
+  "travelbuff": [
+   {
+    "env": "JWT_SECRET",
+    "label": "JWT Secret",
+    "type": "string",
+    "group": "TravelBuff Configuration",
+    "description": "Cryptographic secret for user auth tokens.",
+    "required": true,
+    "private": true,
+    "minLength": 16
+   }
+  ],
+  "trek": [
+   {
+    "env": "COOKIE_SECURE",
+    "label": "Secure Cookies",
+    "type": "boolean",
+    "group": "TREK Configuration",
+    "description": "Enable this when TREK is accessed over HTTPS.\nLeave disabled for direct HTTP access.",
+    "default": false
+   },
+   {
+    "env": "ADMIN_EMAIL",
+    "label": "Initial Admin Email",
+    "type": "string",
+    "group": "TREK Configuration",
+    "description": "TREK creates the initial administrator with this email.\nChanging it after setup does not change the existing account.",
+    "required": true
+   },
+   {
+    "env": "ADMIN_PASSWORD",
+    "label": "Initial Admin Password",
+    "type": "string",
+    "group": "TREK Configuration",
+    "description": "TREK creates the initial administrator with this password.\nChanging it after setup does not change the existing password.",
+    "required": true,
+    "private": true
+   }
+  ],
+  "tuwunel": [
+   {
+    "env": "TUWUNEL_SERVER_NAME",
+    "label": "Server Name",
+    "type": "string",
+    "group": "Tuwunel Configuration",
+    "description": "The server name to use for your Tuwunel instance.\nThis is used for federation and should be a fully qualified domain name.",
+    "required": true
+   },
+   {
+    "env": "TUWUNEL_FEDERATION__ENABLE",
+    "label": "Enable Federation",
+    "type": "boolean",
+    "group": "Tuwunel Configuration",
+    "description": "Allow your Tuwunel instance to federate\nwith other Matrix servers.",
+    "default": false
+   }
+  ],
+  "twofactor-auth": [
+   {
+    "env": "APP_KEY",
+    "label": "App Key",
+    "type": "string",
+    "group": "2FAuth Configuration",
+    "description": "The app key for 2FAuth.",
+    "required": true,
+    "private": true,
+    "minLength": 32,
+    "maxLength": 32
+   },
+   {
+    "env": "APP_NAME",
+    "label": "App Name",
+    "type": "string",
+    "group": "2FAuth Configuration",
+    "description": "The app name for 2FAuth.",
+    "default": "2FAuth",
+    "required": true
+   },
+   {
+    "env": "APP_URL",
+    "label": "App URL",
+    "type": "string",
+    "group": "2FAuth Configuration",
+    "description": "The app URL for 2FAuth.\nSetting this wrong will show a blank page.\nExamples:\nhttps://2fauth.example.com\nhttp://192.168.1.100:30081",
+    "required": true,
+    "format": "uri"
+   },
+   {
+    "env": "SITE_OWNER",
+    "label": "Site Owner Email",
+    "type": "string",
+    "group": "2FAuth Configuration",
+    "description": "The email address of the site owner.",
+    "required": true
+   },
+   {
+    "env": "AUTHENTICATION_GUARD",
+    "label": "Authentication Guard",
+    "type": "string",
+    "group": "2FAuth Configuration",
+    "description": "When using 'reverse-proxy-guard' 2FAuth only look for the dedicated headers and skip all\nother built-in authentication checks. That means your proxy is fully responsible of the\nauthentication process, 2FAuth will trust him as long as headers are presents.",
+    "default": "web-guard",
+    "required": true,
+    "enum": [
+     "web-guard",
+     "reverse-proxy-guard"
+    ]
+   },
+   {
+    "env": "WEBAUTHN_USER_VERIFICATION",
+    "label": "WebAuthn User Verification",
+    "type": "string",
+    "group": "2FAuth Configuration",
+    "description": "Most authenticators and smartphones will ask the user to actively verify\nthemselves for log in. For example, through a touch plus pin code,\npassword entry, or biometric recognition (e.g., presenting a fingerprint).\nThe intent is to distinguish one user from any other.",
+    "default": "preferred",
+    "required": true,
+    "enum": [
+     "preferred",
+     "required",
+     "discouraged"
+    ]
+   }
+  ],
+  "ultra-explorer": [
+   {
+    "env": "ULTRA_ADMIN_PASSWORD",
+    "label": "Admin Password",
+    "type": "string",
+    "group": "Ultra Explorer Configuration",
+    "description": "The password to sign in to the web interface, at least 12 characters.\nLeave it empty to create the password in the web interface instead: the first browser\nthat opens the app within 15 minutes of its start creates it.\nA password set here can only be changed here.",
+    "private": true
+   },
+   {
+    "env": "ULTRA_SECURE_COOKIES",
+    "label": "Secure Cookies",
+    "type": "boolean",
+    "group": "Ultra Explorer Configuration",
+    "description": "Mark the session cookie as HTTPS only.\nEnable it only when Ultra Explorer is reached through an HTTPS reverse proxy.",
+    "default": false
+   }
+  ],
+  "vaultbridge": [
+   {
+    "env": "API_KEY",
+    "label": "API Key",
+    "type": "string",
+    "group": "VaultBridge Configuration",
+    "description": "Required Bearer credential for the API and Web UI. Use a long random value and store it securely.",
+    "required": true,
+    "private": true,
+    "minLength": 32
+   },
+   {
+    "env": "API_KEY_PREVIOUS",
+    "label": "Previous API Key",
+    "type": "string",
+    "group": "VaultBridge Configuration",
+    "description": "Optional old key for a brief rotation overlap. Clear it after all clients use the new API Key.",
+    "private": true
+   },
+   {
+    "env": "SEMANTIC_WATCH_ENABLED",
+    "label": "Filesystem Watcher",
+    "type": "boolean",
+    "group": "VaultBridge Configuration",
+    "description": "Watch external Markdown changes. Startup synchronization still reconciles changes made while VaultBridge is stopped.",
+    "default": false
+   }
+  ],
+  "waha": [
+   {
+    "env": "WHATSAPP_DEFAULT_ENGINE",
+    "label": "WhatsApp Engine",
+    "type": "string",
+    "group": "WAHA Configuration",
+    "description": "The default engine used for new sessions.\n- WEBJS: Runs WhatsApp Web in a browser (most compatible, heaviest).\n- NOWEB: Connects over websocket from Node.js (lighter, no browser).\n- GOWS: Connects over websocket from Go (lightest, fastest).\nExisting sessions keep the engine they were created with.",
+    "default": "WEBJS",
+    "required": true,
+    "enum": [
+     "WEBJS",
+     "NOWEB",
+     "GOWS"
+    ]
+   },
+   {
+    "env": "WAHA_API_KEY",
+    "label": "API Key",
+    "type": "string",
+    "group": "WAHA Configuration",
+    "description": "Key that clients must send in the X-Api-Key header to use the API.\nIt is hashed by WAHA on startup.",
+    "required": true,
+    "private": true,
+    "minLength": 16
+   },
+   {
+    "env": "WAHA_DASHBOARD_ENABLED",
+    "label": "Enable Dashboard and Swagger",
+    "type": "boolean",
+    "group": "WAHA Configuration",
+    "description": "Enable the web dashboard (/dashboard) and the Swagger API docs (/).",
+    "default": true
+   },
+   {
+    "env": "WHATSAPP_SWAGGER_ENABLED",
+    "label": "Enable Dashboard and Swagger",
+    "type": "boolean",
+    "group": "WAHA Configuration",
+    "description": "Enable the web dashboard (/dashboard) and the Swagger API docs (/).",
+    "default": true
+   }
+  ],
+  "wealthfolio": [
+   {
+    "env": "WF_SECRET_KEY",
+    "label": "Secret Key",
+    "type": "string",
+    "group": "Wealthfolio Configuration",
+    "description": "A base64-encoded 32-byte key used for secrets encryption and JWT signing.\nMust decode to exactly 32 bytes.\nGenerate one with: openssl rand -base64 32",
+    "required": true,
+    "private": true,
+    "minLength": 44
+   },
+   {
+    "env": "WF_AUTH_PASSWORD_HASH",
+    "label": "Password Hash (Optional)",
+    "type": "string",
+    "group": "Wealthfolio Configuration",
+    "description": "Argon2id PHC string to enable password-only authentication.\nGenerate with: printf 'your-password' | argon2 yoursalt16chars! -id -e",
+    "required": true,
+    "private": true
+   },
+   {
+    "env": "WF_AUTH_REQUIRED",
+    "label": "Require Authentication",
+    "type": "boolean",
+    "group": "Wealthfolio Configuration",
+    "description": "When enabled (default), authentication is required to access the web app.\nSet to false only when a reverse proxy handles authentication.",
+    "default": true
+   }
+  ],
+  "wyze-bridge": [
+   {
+    "env": "ENABLE_AUDIO",
+    "label": "Enable Camera Audio",
+    "type": "boolean",
+    "group": "Wyze Bridge Configuration",
+    "description": "Optional - Enable Audio from Cameras",
+    "default": false
+   },
+   {
+    "env": "WB_AUTH",
+    "label": "Wyze Bridge Authentication Enabled",
+    "type": "boolean",
+    "group": "Wyze Bridge Configuration",
+    "description": "Wyze Bridge Authentication Enabled",
+    "default": true,
+    "required": true
+   }
+  ],
+  "zerobyte": [
+   {
+    "env": "APP_SECRET",
+    "label": "Application Secret",
+    "type": "string",
+    "group": "Zerobyte Configuration",
+    "description": "You can generate a random secret using the following command: `openssl rand -hex 32`",
+    "required": true,
+    "private": true,
+    "minLength": 32,
+    "maxLength": 64
+   }
+  ],
+  "zigbee2mqtt": [
+   {
+    "env": "ZIGBEE2MQTT_CONFIG_MQTT_BASE_TOPIC",
+    "label": "Topic",
+    "type": "string",
+    "group": "MQTT Configuration",
+    "description": "The MQTT topic to use for Zigbee2MQTT.",
+    "required": true
+   },
+   {
+    "env": "ZIGBEE2MQTT_CONFIG_MQTT_SERVER",
+    "label": "Server",
+    "type": "string",
+    "group": "MQTT Configuration",
+    "description": "The MQTT server to use for Zigbee2MQTT.\nExample: mqtt://server.ip:1883",
+    "required": true
+   },
+   {
+    "env": "ZIGBEE2MQTT_CONFIG_MQTT_USER",
+    "label": "User",
+    "type": "string",
+    "group": "MQTT Configuration",
+    "description": "The MQTT user to use for Zigbee2MQTT.",
+    "required": true
+   },
+   {
+    "env": "ZIGBEE2MQTT_CONFIG_MQTT_PASSWORD",
+    "label": "Password",
+    "type": "string",
+    "group": "MQTT Configuration",
+    "description": "The MQTT password to use for Zigbee2MQTT.",
+    "required": true,
+    "private": true
+   },
+   {
+    "env": "ZIGBEE2MQTT_CONFIG_SERIAL_PORT",
+    "label": "Port",
+    "type": "string",
+    "group": "Serial Configuration",
+    "description": "The serial port to use.\nExamples:\n- `/dev/serial/by-id/usb-Silicon_Labs_CP2102_USB_to_UART_Bridge_Controller_0001-if00-port0`\n- `tcp://192.168.1.100:6638`",
+    "required": true
+   },
+   {
+    "env": "ZIGBEE2MQTT_CONFIG_SERIAL_ADAPTER",
+    "label": "Adapter",
+    "type": "string",
+    "group": "Serial Configuration",
+    "description": "The serial adapter type.",
+    "required": true,
+    "enum": [
+     "zstack",
+     "deconz",
+     "ember",
+     "zigate",
+     ""
+    ]
+   }
+  ],
+  "zurg": [
+   {
+    "env": "TOKEN",
+    "label": "Real-Debrid API Token",
+    "type": "string",
+    "group": "zurg Configuration",
+    "description": "Your token from https://real-debrid.com/apitoken.\nIt is written to config.yml on the first start.\nTo change it later, edit config.yml or use the dashboard's Config page.",
+    "required": true,
+    "private": true
+   }
+  ]
+ }
+}

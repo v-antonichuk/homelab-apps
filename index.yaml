@@ -214,6 +214,33 @@ entries:
     urls:
     - https://v-antonichuk.github.io/homelab-apps/anki-sync-server-1.2.22.tgz
     version: 1.2.22
+  app-store:
+  - annotations:
+      homelab-apps/category: Management
+      homelab-apps/display-name: App Store
+      homelab-apps/tier: curated
+    apiVersion: v2
+    appVersion: 0.7.0
+    created: "2026-12-23T04:19:44.605464849Z"
+    dependencies:
+    - name: common
+      repository: file://../../library/common
+      version: 0.2.0
+    description: 'App Store for this catalog: browse apps and install or configure
+      them through Portainer with forms.'
+    digest: de2c387b87995e15558f0912bb69c104d3d5cb7a6ccf6165608760e773375c3e
+    home: https://github.com/v-antonichuk/homelab-apps/tree/main/store
+    keywords:
+    - catalog
+    - portainer
+    - helm
+    name: app-store
+    sources:
+    - https://github.com/v-antonichuk/homelab-apps/tree/main/store
+    type: application
+    urls:
+    - https://v-antonichuk.github.io/homelab-apps/app-store-0.1.0.tgz
+    version: 0.1.0
   archivebox:
   - annotations:
       homelab-apps/category: Productivity
@@ -8653,4 +8680,4 @@ entries:
     urls:
     - https://v-antonichuk.github.io/homelab-apps/zurg-1.0.1.tgz
     version: 1.0.1
-generated: "2026-12-22T19:29:55.480250537Z"
+generated: "2026-12-23T04:19:44.604804232Z"
