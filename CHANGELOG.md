@@ -1,5 +1,12 @@
 # Changelog
 
+## [v0.7.3] - 23 Dec 2026
+
+### Security
+- App Store sign-in limiter: separate bounded tables for addresses and usernames; a full table evicts the
+  unlocked record with the fewest failures, never the current attempt's, until each new key fits (0.7.2 could
+  grow past its cap and let address churn reset a username's lockout). Chart `app-store` 0.1.3.
+
 ## [v0.7.2] - 23 Dec 2026
 
 ### Security

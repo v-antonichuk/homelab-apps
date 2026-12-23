@@ -63,21 +63,54 @@ func TestLimiterRefundAndExpiry(t *testing.T) {
 	}
 }
 
+func (l *Limiter) tracked() int {
+	n := 0
+	for _, t := range l.tables {
+		n = max(n, len(t))
+	}
+	return n
+}
+
+// Two fresh keys per attempt, as every sign-in with a forged address and a new username has.
 func TestLimiterBoundedMemory(t *testing.T) {
 	l := newLimiter(5, 15*time.Minute)
-	for range 5 {
-		l.reserve("user:locked")
-	}
-	for i := range maxTracked + 10 {
-		if !l.reserve(fmt.Sprintf("user:u%d", i)) {
-			t.Fatalf("attempt %d refused: a full table of unlocked records must evict", i)
+	for i := range maxTracked + 100 {
+		if !l.reserve(fmt.Sprintf("ip:10.%d", i), fmt.Sprintf("user:u%d", i)) {
+			t.Fatalf("attempt %d refused while unlocked records could be evicted", i)
+		}
+		if n := l.tracked(); n > maxTracked {
+			t.Fatalf("attempt %d: %d keys in one table", i, n)
 		}
 	}
-	if len(l.failures) > maxTracked {
-		t.Fatalf("%d keys tracked", len(l.failures))
+}
+
+// Forged addresses must not push a username's failures out and reset its lockout.
+func TestLimiterAddressChurnKeepsUsernameCounter(t *testing.T) {
+	l := newLimiter(5, 15*time.Minute)
+	for i := range 4 {
+		l.reserve(fmt.Sprintf("ip:192.168.0.%d", i), "user:admin")
 	}
-	if l.reserve("user:locked") {
-		t.Fatal("eviction dropped a lockout")
+	for i := range maxTracked + 10 {
+		l.reserve(fmt.Sprintf("ip:10.%d", i), "user:spray")
+	}
+	l.reserve("ip:192.168.0.50", "user:admin")
+	if l.reserve("ip:192.168.0.51", "user:admin") {
+		t.Fatal("admin's 4 failures were evicted: 6th guess allowed")
+	}
+}
+
+// Username churn evicts the records with the fewest failures first, never the target's.
+func TestLimiterUsernameChurnEvictsFewestFailures(t *testing.T) {
+	l := newLimiter(5, 15*time.Minute)
+	for range 4 {
+		l.reserve("user:admin")
+	}
+	for i := range maxTracked + 10 {
+		l.reserve(fmt.Sprintf("user:u%d", i))
+	}
+	l.reserve("user:admin")
+	if l.reserve("user:admin") {
+		t.Fatal("admin's failures were evicted")
 	}
 }
 

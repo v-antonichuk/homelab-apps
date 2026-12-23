@@ -6,7 +6,7 @@
 # STORE_TRUSTED_PROXIES (pod network Traefik connects from). See store/README.md.
 image:
   repository: ghcr.io/v-antonichuk/homelab-store
-  tag: 0.7.2
+  tag: 0.7.3
 env:
   STORE_REPO_URL: https://v-antonichuk.github.io/homelab-apps
   STORE_PORTAINER_URL: https://portainer.portainer.svc:9443

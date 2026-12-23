@@ -9,7 +9,6 @@ import (
 	"strings"
 	"sync"
 	"time"
-	"unicode"
 )
 
 // Session is one signed-in browser. JWT is the user's Portainer token; it never leaves the server.
@@ -71,102 +70,6 @@ func (s *Sessions) delete(id string) {
 	delete(s.byID, id)
 }
 
-// Limiter locks a key (client address, username) out after repeated failed sign-ins.
-// An attempt is counted when it starts, under the lock, so parallel guesses can't exceed the limit;
-// it is refunded only when Portainer did not reject the password.
-type Limiter struct {
-	mu       sync.Mutex
-	max      int
-	lockout  time.Duration
-	now      func() time.Time
-	failures map[string]*failure
-}
-
-type failure struct {
-	count int
-	until time.Time // locked until; zero while count < max
-	last  time.Time
-}
-
-// maxTracked bounds memory when an attacker cycles through usernames or forged addresses. When it is
-// full, the oldest record that isn't locked out goes; only a table of lockouts refuses sign-ins.
-const maxTracked = 65536
-
-func newLimiter(maxFailures int, lockout time.Duration) *Limiter {
-	return &Limiter{max: maxFailures, lockout: lockout, now: time.Now, failures: map[string]*failure{}}
-}
-
-// reserve counts an attempt for every key, or for none if any key is locked out.
-func (l *Limiter) reserve(keys ...string) bool {
-	l.mu.Lock()
-	defer l.mu.Unlock()
-	now := l.now()
-	for _, k := range keys {
-		if f := l.current(k, now); f != nil && f.count >= l.max {
-			return false
-		}
-	}
-	if len(l.failures) >= maxTracked {
-		l.prune(now)
-	}
-	if len(l.failures) >= maxTracked && !l.evictUnlocked() {
-		return false
-	}
-	for _, k := range keys {
-		f := l.current(k, now)
-		if f == nil {
-			f = &failure{}
-			l.failures[k] = f
-		}
-		f.count++
-		f.last = now
-		if f.count >= l.max {
-			f.until = now.Add(l.lockout)
-		}
-	}
-	return true
-}
-
-// refund takes back an attempt reserve counted that was not a wrong password.
-func (l *Limiter) refund(keys ...string) {
-	l.mu.Lock()
-	defer l.mu.Unlock()
-	for _, k := range keys {
-		if f, ok := l.failures[k]; ok {
-			if f.count--; f.count <= 0 {
-				delete(l.failures, k)
-			} else if f.count < l.max {
-				f.until = time.Time{}
-			}
-		}
-	}
-}
-
-// current is the key's live record; records whose lockout or idle window passed are dropped.
-func (l *Limiter) current(k string, now time.Time) *failure {
-	f, ok := l.failures[k]
-	if ok && l.stale(f, now) {
-		delete(l.failures, k)
-		return nil
-	}
-	return f
-}
-
-func (l *Limiter) stale(f *failure, now time.Time) bool {
-	if !f.until.IsZero() {
-		return now.After(f.until)
-	}
-	return now.Sub(f.last) > l.lockout
-}
-
-func (l *Limiter) prune(now time.Time) {
-	for k, f := range l.failures {
-		if l.stale(f, now) {
-			delete(l.failures, k)
-		}
-	}
-}
-
 // clientIP is the peer address, or, when the peer is a trusted proxy (Traefik), the right-most
 // X-Forwarded-For address that is not itself a trusted proxy.
 func clientIP(r *http.Request, trusted []netip.Prefix) string {
@@ -198,30 +101,4 @@ func isTrusted(a netip.Addr, trusted []netip.Prefix) bool {
 		}
 	}
 	return false
-}
-
-func (l *Limiter) evictUnlocked() bool {
-	var oldest string
-	for k, f := range l.failures {
-		if f.until.IsZero() && (oldest == "" || f.last.Before(l.failures[oldest].last)) {
-			oldest = k
-		}
-	}
-	if oldest == "" {
-		return false
-	}
-	delete(l.failures, oldest)
-	return true
-}
-
-// foldKey maps every rune to the smallest rune of its case-folding orbit, the equivalence
-// strings.EqualFold uses, so "Admin", "ADMIN" and "ſam" (long s) / "sam" share one key.
-func foldKey(s string) string {
-	return strings.Map(func(r rune) rune {
-		lo := r
-		for f := unicode.SimpleFold(r); f != r; f = unicode.SimpleFold(f) {
-			lo = min(lo, f)
-		}
-		return lo
-	}, s)
 }
