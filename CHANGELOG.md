@@ -1,5 +1,12 @@
 # Changelog
 
+## [v0.7.4] - 23 Dec 2026
+
+### Security
+- App Store sign-in limiter: a key entering a full table inherits the evicted record's count (Space-Saving),
+  so a username pushed out by a flood of new ones is never counted lower than its real failures. Chart
+  `app-store` 0.1.4.
+
 ## [v0.7.3] - 23 Dec 2026
 
 ### Security

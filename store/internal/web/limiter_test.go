@@ -127,3 +127,24 @@ func TestFoldKeyMatchesEqualFold(t *testing.T) {
 		t.Error("different names share a key")
 	}
 }
+
+// The reviewer's attack: fill the table with count-2 records, then alternate admin guesses with new
+// usernames so admin is always the record with the fewest failures. Admin must still lock after 5.
+func TestLimiterEvictedUsernameKeepsItsCount(t *testing.T) {
+	l := newLimiter(5, 15*time.Minute)
+	for i := range maxTracked {
+		k := fmt.Sprintf("user:fill%d", i)
+		l.reserve(k)
+		l.reserve(k)
+	}
+	allowed := 0
+	for i := range 20 {
+		if l.reserve("user:admin") {
+			allowed++
+		}
+		l.reserve(fmt.Sprintf("user:new%d", i))
+	}
+	if allowed > 5 {
+		t.Fatalf("admin got %d guesses through evictions, want at most 5", allowed)
+	}
+}

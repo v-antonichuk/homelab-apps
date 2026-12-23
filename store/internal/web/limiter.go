@@ -27,7 +27,8 @@ type failure struct {
 }
 
 // maxTracked bounds each table. When one is full, stale records go first, then the unlocked record
-// with the fewest failures (oldest on a tie); a table holding only lockouts refuses new keys.
+// with the fewest failures (oldest on a tie), whose count the new key inherits; a table holding only
+// lockouts refuses new keys.
 const maxTracked = 65536
 
 func newLimiter(maxFailures int, lockout time.Duration) *Limiter {
@@ -58,6 +59,7 @@ func (l *Limiter) reserve(keys ...string) bool {
 			return false
 		}
 	}
+	inherit := map[string]int{}
 	for _, k := range keys {
 		t := l.table(k)
 		if _, ok := t[k]; ok {
@@ -67,16 +69,18 @@ func (l *Limiter) reserve(keys ...string) bool {
 			l.prune(t, now)
 		}
 		for len(t) >= maxTracked {
-			if !l.evict(t, keys) {
+			n, ok := l.evict(t, keys)
+			if !ok {
 				return false
 			}
+			inherit[k] = max(inherit[k], n)
 		}
 	}
 	for _, k := range keys {
 		t := l.table(k)
 		f, ok := t[k]
 		if !ok {
-			f = &failure{}
+			f = &failure{count: inherit[k]}
 			t[k] = f
 		}
 		f.count++
@@ -130,8 +134,11 @@ func (l *Limiter) prune(t map[string]*failure, now time.Time) {
 	}
 }
 
-// evict drops the unlocked record with the fewest failures, never one of the current attempt's keys.
-func (l *Limiter) evict(t map[string]*failure, keep []string) bool {
+// evict drops the unlocked record with the fewest failures, never one of the current attempt's keys,
+// and returns its count. The key that takes its place starts from that count (Space-Saving), so a
+// key pushed out and back in is never counted lower than its real failures; under a flood of new
+// keys this can lock someone out early, never late.
+func (l *Limiter) evict(t map[string]*failure, keep []string) (int, bool) {
 	var victim string
 	var vf *failure
 	for k, f := range t {
@@ -143,10 +150,10 @@ func (l *Limiter) evict(t map[string]*failure, keep []string) bool {
 		}
 	}
 	if vf == nil {
-		return false
+		return 0, false
 	}
 	delete(t, victim)
-	return true
+	return vf.count, true
 }
 
 // foldKey maps every rune to the smallest rune of its case-folding orbit, the equivalence
