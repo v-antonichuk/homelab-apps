@@ -1,0 +1,55 @@
+{{define "title"}}{{if .P.Configure}}Configure {{.P.Name}}{{else}}Install {{.P.App.Title}}{{end}}{{end}}
+{{define "content"}}
+{{$p := .P}}
+<h1>{{if $p.Configure}}Configure {{$p.Name}}{{else}}Install {{$p.App.Title}}{{end}}</h1>
+{{with $p.Error}}<p class="alert" role="alert">{{.}}</p>{{end}}
+<form method="post" action="{{if $p.Configure}}/configure{{else}}/install{{end}}" class="form wide" novalidate>
+  <input type="hidden" name="csrf" value="{{.Session.CSRF}}">
+  <input type="hidden" name="app" value="{{$p.App.Name}}">
+  <fieldset><legend>General</legend>
+  {{if $p.Configure}}
+    <input type="hidden" name="release" value="{{$p.Name}}">
+    <input type="hidden" name="namespace" value="{{$p.Namespace}}">
+    <p class="small">{{$p.App.Title}} · namespace <strong>{{$p.Namespace}}</strong></p>
+    <label for="version">Chart version</label>
+    <select id="version" name="version">{{range $p.Versions}}<option value="{{.}}" {{if eq . $p.Version}}selected{{end}}>{{.}}{{if ne . (index $p.Versions 0)}} (latest){{end}}</option>{{end}}</select>
+  {{else}}
+    <label for="release">Name</label>
+    <input id="release" name="release" value="{{$p.Name}}" required maxlength="53" autocomplete="off" aria-describedby="release-help">
+    <p class="help" id="release-help">Also the default web address: https://&lt;name&gt;.&lt;domain&gt;.</p>
+    <label for="namespace">Namespace</label>
+    <select id="namespace" name="namespace">{{range $p.Namespaces}}<option value="{{.}}" {{if eq . $p.Namespace}}selected{{end}}>{{.}}</option>{{end}}</select>
+  {{end}}
+  </fieldset>
+  {{range $p.Form.Sections}}
+  {{if .Advanced}}<details><summary>{{.Title}}</summary>{{else}}<fieldset><legend>{{.Title}}</legend>{{end}}
+    {{range .Fields}}{{template "field" .}}{{end}}
+  {{if .Advanced}}</details>{{else}}</fieldset>{{end}}
+  {{end}}
+  <div class="buttons">
+    <button type="submit">{{if $p.Configure}}Save{{else}}Install{{end}}</button>
+    <a href="{{if $p.Configure}}/installed{{else}}/app?name={{$p.App.Name}}{{end}}">Cancel</a>
+  </div>
+</form>
+{{end}}
+{{define "field"}}
+{{$id := print "f-" .Name}}
+{{if eq .Kind "checkbox"}}
+  <label class="check" for="{{$id}}"><input type="checkbox" id="{{$id}}" name="{{.Name}}" {{if eq .Value "true"}}checked{{end}}
+    {{if or .Help .Error}}aria-describedby="{{$id}}-help"{{end}}> {{.Label}}</label>
+{{else}}
+  <label for="{{$id}}">{{.Label}}{{if .Required}} <span aria-hidden="true">*</span>{{end}}</label>
+  {{if eq .Kind "select"}}
+  <select id="{{$id}}" name="{{.Name}}" {{if .Error}}aria-invalid="true"{{end}} {{if or .Help .Error}}aria-describedby="{{$id}}-help"{{end}}>
+    {{if not .Required}}<option value="">—</option>{{end}}
+    {{$v := .Value}}{{range .Options}}<option value="{{.}}" {{if eq . $v}}selected{{end}}>{{.}}</option>{{end}}
+  </select>
+  {{else if eq .Kind "textarea"}}
+  <textarea id="{{$id}}" name="{{.Name}}" rows="5" placeholder="{{.Placeholder}}" {{if .Error}}aria-invalid="true"{{end}} {{if or .Help .Error}}aria-describedby="{{$id}}-help"{{end}}>{{.Value}}</textarea>
+  {{else}}
+  <input id="{{$id}}" name="{{.Name}}" type="{{.Kind}}" value="{{.Value}}" placeholder="{{.Placeholder}}" autocomplete="{{if eq .Kind "password"}}new-password{{else}}off{{end}}"
+    {{if .Required}}required aria-required="true"{{end}} {{if .Error}}aria-invalid="true"{{end}} {{if or .Help .Error}}aria-describedby="{{$id}}-help"{{end}}>
+  {{end}}
+{{end}}
+{{if or .Help .Error}}<div id="{{$id}}-help">{{with .Error}}<p class="field-error">{{.}}</p>{{end}}{{with .Help}}<p class="help">{{.}}</p>{{end}}</div>{{end}}
+{{end}}

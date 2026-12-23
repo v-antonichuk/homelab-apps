@@ -11,6 +11,7 @@ from dataclasses import dataclass, field
 
 import yaml
 
+from questions import field as question_field
 from sources import Sources, lookup, parse_questions, split_args
 
 STATEMENT = re.compile(r"\{%-?\s*(.*?)\s*-?%\}", re.S)
@@ -62,6 +63,7 @@ class Spec:
     volumes: list[Volume] = field(default_factory=list)
     blockers: list[str] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
+    questions: list[dict] = field(default_factory=list)  # install-form fields (questions.py)
 
 
 def translate(name: str, ix_values: str, questions: str, template: str,
@@ -169,6 +171,8 @@ def _call(spec: Spec, method: str, args: list[str], src: Sources, state: dict) -
         value, ok_value = src.resolve(args[1])
         if not ok_key:
             return
+        if (q := question_field(key, args[1], src.questions)) and all(x["env"] != key for x in spec.questions):
+            spec.questions.append(q)
         if ok_value:
             spec.env[key] = value
         else:

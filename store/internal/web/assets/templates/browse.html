@@ -1,0 +1,34 @@
+{{define "title"}}Apps{{end}}
+{{define "content"}}
+<h1>Apps</h1>
+<form method="get" action="/" class="search" role="search">
+  <label for="q" class="visually-hidden">Search apps</label>
+  <input id="q" name="q" value="{{.Q}}" placeholder="Search apps" autocomplete="off">
+  <label for="category" class="visually-hidden">Category</label>
+  <select id="category" name="category">
+    <option value="">All categories</option>
+    {{range .Categories}}<option value="{{.}}" {{if eq . $.Category}}selected{{end}}>{{.}}</option>{{end}}
+  </select>
+  <button type="submit">Search</button>
+</form>
+{{if .Groups}}
+<p class="muted small">{{.Total}} apps. <span class="badge">Curated</span> apps are tuned and tested here; the others are generated from the TrueNAS catalog and unverified.</p>
+{{range .Groups}}
+<h2 class="category">{{.Name}} <span class="muted small">{{len .Apps}}</span></h2>
+<ul class="apps-grid">
+  {{range .Apps}}
+  <li><a class="app-card" href="/app?name={{.Name}}">
+    {{if .Icon}}<img src="/icon?name={{.Name}}" alt="" width="48" height="48" loading="lazy">{{else}}<span class="icon-blank"></span>{{end}}
+    <span class="app-card-text"><strong>{{.Title}}</strong>
+      <span class="muted small">{{.Version}}{{with .AppVersion}} · app {{.}}{{end}}</span>
+      <span class="small clamp">{{.Description}}</span>
+      {{if eq .Tier "curated"}}<span class="badge">Curated</span>{{end}}</span>
+  </a></li>
+  {{end}}
+</ul>
+{{end}}
+{{else}}
+<p class="muted">No app matches. <a href="/">Show all</a>.</p>
+{{end}}
+<p class="muted small">Generated apps come from the <a href="https://github.com/truenas/apps" rel="noopener noreferrer">TrueNAS apps catalog</a> (LGPL-3.0); TrueNAS itself is not involved.</p>
+{{end}}

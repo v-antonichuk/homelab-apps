@@ -1,0 +1,34 @@
+---
+# App Store on the homelab cluster: helm install app-store <repo>/app-store -n app-store \
+#   -f clusters/homelab/global.yaml -f clusters/homelab/app-store.yaml (store/README.md). No secrets here.
+ingress:
+  className: traefik
+env:
+  STORE_PORTAINER_SERVER_NAME: portainer.avpit.net
+  STORE_NAMESPACES: media,tools
+  # Pod network: Traefik reaches the store from here, so X-Forwarded-For is trusted only from it.
+  STORE_TRUSTED_PROXIES: 10.244.0.0/16
+  # Public CA certificate that signed Portainer's certificate ("avpit homelab Omni CA").
+  STORE_PORTAINER_CA_PEM: |
+    -----BEGIN CERTIFICATE-----
+    MIIBtTCCAVqgAwIBAgIUMDeAd+O9izhdsVP5wCfdeY5ggZQwCgYIKoZIzj0EAwIw
+    ODEWMBQGA1UECgwNYXZwaXQgaG9tZWxhYjEeMBwGA1UEAwwVYXZwaXQgaG9tZWxh
+    YiBPbW5pIENBMB4XDTI2MTIxOTEzMTIwMloXDTM2MTIxNjEzMTIwMlowODEWMBQG
+    A1UECgwNYXZwaXQgaG9tZWxhYjEeMBwGA1UEAwwVYXZwaXQgaG9tZWxhYiBPbW5p
+    IENBMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAELQqLQdIf4s9xUmrBO3M4vWVk
+    TRH440TU/fYCRXWFOjjtqwNR07q92SeI2ZzhToujuahJVsePCrdMDgzVQRyAwqNC
+    MEAwHQYDVR0OBBYEFEr/Rtvwdq7NjZh1YbknNrC47tzLMA8GA1UdEwEB/wQFMAMB
+    Af8wDgYDVR0PAQH/BAQDAgEGMAoGCCqGSM49BAMCA0kAMEYCIQCjF0bCePh9CZHW
+    GfAx4quANVau0ZKxsVRPJvwId7BfmgIhAJatplSbv3rWm3uWTbG79ywoo4cP5HGm
+    3sn5zHz7ED39
+    -----END CERTIFICATE-----
+  # Values every app installed from the store starts with: global.yaml plus the ingress class.
+  STORE_BASE_VALUES: |
+    global:
+      domain: avpit.net
+      timezone: America/New_York
+      puid: 1000
+      pgid: 1000
+      storageClass: fast
+    ingress:
+      className: traefik

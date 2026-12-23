@@ -8,8 +8,8 @@ Unraid Community Apps and TrueNAS Apps, built on plain Helm.
 - **Generated apps** (`catalog/generated/`) are converted automatically from the
   [TrueNAS apps catalog](https://github.com/truenas/apps) and marked *unverified* until reviewed. The
   full list, including apps that cannot run here and why: [docs/catalog/truenas.md](docs/catalog/truenas.md).
-- **App Store UI** (`ui/`, planned) lists every chart with its icon and description and installs
-  it through a form built from the chart's `values.schema.json`.
+- **App Store** (`store/`) lists every chart with its icon and description and installs, configures
+  and removes apps through Portainer with a TrueNAS-style form (ADR 0004).
 
 ## How it fits together
 
@@ -22,6 +22,7 @@ tools/sync.py              regenerates each chart's schema and template from the
 tools/truenas/             TrueNAS catalog -> catalog/generated/<app> charts + docs/catalog/truenas.md
 catalog/generated/<app>/   generated charts (do not edit; regenerate)
 scripts/                   install, lint and vendor-common helpers
+store/                     App Store web app (Go); chart in charts/apps/app-store/
 ```
 
 Every app chart is small: it declares its image, ports, volumes and probes, and the `common`
@@ -116,6 +117,23 @@ Secrets are created by hand and never committed: `external-dns/external-dns-opns
 `cert-manager/cloudflare-api-token` (Cloudflare token: Zone DNS Write + Zone Read on `avpit.net` only).
 Apply `infra/cert-manager/issuers.yaml` and `certificate.yaml` with `kubectl apply` after installing cert-manager.
 See ADR 0003.
+
+## App Store
+
+`https://app-store.<domain>`: sign in with your Portainer account, pick an app, fill in the form
+(the TrueNAS questions for generated apps, plus web access, storage, resources and image tag) and
+install. *Installed* lists the releases in Portainer; those installed from this repo can be
+reconfigured, upgraded and uninstalled there (volumes are kept). Every action runs as your Portainer
+user, so Portainer's access rules apply and its activity log shows who did what.
+
+```bash
+kubectl create namespace app-store
+kubectl label namespace app-store pod-security.kubernetes.io/enforce=restricted
+helm install app-store homelab-apps/app-store -n app-store \
+  -f clusters/homelab/global.yaml -f clusters/homelab/app-store.yaml
+```
+
+Settings and limits: [store/README.md](store/README.md).
 
 ## TrueNAS apps (generated)
 

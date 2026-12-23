@@ -1,5 +1,16 @@
 # Changelog
 
+## [v0.7.0] - 22 Dec 2026
+
+### Added
+- App Store (`store/`, chart `app-store`): browse the catalog, install with a TrueNAS-style form, configure,
+  upgrade and uninstall through Portainer as the signed-in Portainer user (ADR 0004).
+- `catalog/questions.json`: TrueNAS install questions (150 apps), published to the Helm repo as `questions.json`.
+- CI: Go vet and tests for `store/`; release builds `ghcr.io/<owner>/homelab-store:<version>`.
+
+### Changed
+- TROUBLESHOOTING: apps running but missing from Portainer and `helm list` (lost release records).
+
 ## [v0.6.0] - 22 Dec 2026
 
 ### Added

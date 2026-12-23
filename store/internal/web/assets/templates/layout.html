@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{block "title" .}}{{end}} · App Store</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <span class="brand">App Store <span class="muted">homelab</span></span>
+  {{if .Session.User}}
+  <nav aria-label="Main">
+    <a href="/" {{if or (eq .Page "browse") (eq .Page "app")}}aria-current="page"{{end}}>Apps</a>
+    <a href="/installed" {{if eq .Page "installed"}}aria-current="page"{{end}}>Installed</a>
+  </nav>
+  <form method="post" action="/logout" class="logout">
+    <input type="hidden" name="csrf" value="{{.Session.CSRF}}">
+    <button type="submit">Sign out {{.Session.User}}</button>
+  </form>
+  {{end}}
+</header>
+<main id="main">
+{{with .Warning}}<div class="warn-box" role="status"><p class="small">{{.}}</p></div>{{end}}
+{{block "content" .}}{{end}}
+</main>
+<footer class="muted">App Store {{.Version}} · installs through Portainer with your Portainer account</footer>
+</body>
+</html>

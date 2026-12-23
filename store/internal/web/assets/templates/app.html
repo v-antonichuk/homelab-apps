@@ -1,0 +1,14 @@
+{{define "title"}}{{.App.Title}}{{end}}
+{{define "content"}}
+<div class="app-head">
+  {{if .App.Icon}}<img src="/icon?name={{.App.Name}}" alt="" width="64" height="64">{{end}}
+  <div><h1>{{.App.Title}}</h1>
+  <p class="muted small">{{.App.Category}} · chart {{.App.Version}}{{with .App.AppVersion}} · app {{.}}{{end}}
+    · {{if eq .App.Tier "curated"}}<span class="badge">Curated</span>{{else}}generated from {{.App.Source}}, unverified{{end}}</p></div>
+</div>
+<section class="card">
+  <p>{{.App.Description}}</p>
+  {{if .Questions}}<p class="small muted">The install form asks {{.Questions}} app-specific question(s) from the TrueNAS catalog.</p>{{end}}
+  <p><a class="button" href="/install?name={{.App.Name}}">Install</a></p>
+</section>
+{{end}}

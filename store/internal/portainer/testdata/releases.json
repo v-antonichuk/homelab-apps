@@ -1,0 +1,137 @@
+[
+  {
+    "name": "bazarr",
+    "namespace": "media",
+    "revision": "1",
+    "updated": "2026-12-23 03:32:59.714223813 +0000 UTC",
+    "status": "deployed",
+    "chart": "bazarr-0.2.0",
+    "appVersion": "1.6.3"
+  },
+  {
+    "name": "cert-manager",
+    "namespace": "cert-manager",
+    "revision": "1",
+    "updated": "2026-12-22 22:14:45.997570768 +0000 UTC",
+    "status": "deployed",
+    "chart": "cert-manager-v1.22.0",
+    "appVersion": "v1.22.0"
+  },
+  {
+    "name": "external-dns-opnsense",
+    "namespace": "external-dns",
+    "revision": "5",
+    "updated": "2026-12-22 22:02:40.921798573 +0000 UTC",
+    "status": "deployed",
+    "chart": "external-dns-1.24.0",
+    "appVersion": "0.24.0"
+  },
+  {
+    "name": "flaresolverr",
+    "namespace": "media",
+    "revision": "1",
+    "updated": "2026-12-23 03:33:01.270447215 +0000 UTC",
+    "status": "deployed",
+    "chart": "flaresolverr-0.1.1",
+    "appVersion": "3.5.2"
+  },
+  {
+    "name": "it-tools",
+    "namespace": "tools",
+    "revision": "1",
+    "updated": "2026-12-23 03:32:39.859496732 +0000 UTC",
+    "status": "deployed",
+    "chart": "it-tools-1.1.16",
+    "appVersion": "2024.10.22-7ca5933"
+  },
+  {
+    "name": "jellyfin",
+    "namespace": "media",
+    "revision": "1",
+    "updated": "2026-12-23 03:32:58.02751313 +0000 UTC",
+    "status": "deployed",
+    "chart": "jellyfin-0.1.0",
+    "appVersion": "12.4"
+  },
+  {
+    "name": "lidarr",
+    "namespace": "media",
+    "revision": "1",
+    "updated": "2026-12-23 03:32:55.527186466 +0000 UTC",
+    "status": "deployed",
+    "chart": "lidarr-0.1.0",
+    "appVersion": "3.1.6.5079"
+  },
+  {
+    "name": "metrics-server",
+    "namespace": "kube-system",
+    "revision": "1",
+    "updated": "2026-12-20 08:59:06.253584 -0500 -0500",
+    "status": "deployed",
+    "chart": "metrics-server-3.14.0",
+    "appVersion": "0.9.0"
+  },
+  {
+    "name": "portainer",
+    "namespace": "portainer",
+    "revision": "4",
+    "updated": "2026-12-21 21:39:17.39763 -0500 -0500",
+    "status": "deployed",
+    "chart": "portainer-245.6.0",
+    "appVersion": "ce-latest-ee-2.45.6"
+  },
+  {
+    "name": "prowlarr",
+    "namespace": "media",
+    "revision": "1",
+    "updated": "2026-12-23 03:32:56.349936589 +0000 UTC",
+    "status": "deployed",
+    "chart": "prowlarr-0.1.0",
+    "appVersion": "3.2.1.5871"
+  },
+  {
+    "name": "qbittorrent",
+    "namespace": "media",
+    "revision": "1",
+    "updated": "2026-12-23 03:32:57.173486282 +0000 UTC",
+    "status": "deployed",
+    "chart": "qbittorrent-0.1.0",
+    "appVersion": "5.3.1"
+  },
+  {
+    "name": "radarr",
+    "namespace": "media",
+    "revision": "1",
+    "updated": "2026-12-23 03:32:53.887469107 +0000 UTC",
+    "status": "deployed",
+    "chart": "radarr-0.1.0",
+    "appVersion": "7.0.3.10918"
+  },
+  {
+    "name": "sabnzbd",
+    "namespace": "media",
+    "revision": "1",
+    "updated": "2026-12-23 03:33:00.504452418 +0000 UTC",
+    "status": "deployed",
+    "chart": "sabnzbd-0.2.0",
+    "appVersion": "5.2.0"
+  },
+  {
+    "name": "seerr",
+    "namespace": "media",
+    "revision": "1",
+    "updated": "2026-12-23 03:32:58.896071701 +0000 UTC",
+    "status": "deployed",
+    "chart": "seerr-0.1.0",
+    "appVersion": "3.5.2"
+  },
+  {
+    "name": "sonarr",
+    "namespace": "media",
+    "revision": "1",
+    "updated": "2026-12-23 03:32:54.742487882 +0000 UTC",
+    "status": "deployed",
+    "chart": "sonarr-0.1.0",
+    "appVersion": "4.0.20.3014"
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "name": "it-tools",
+  "info": {
+    "first_deployed": "0001-01-01T00:00:00Z",
+    "last_deployed": "2026-12-23T03:32:39.859496732Z",
+    "deleted": "0001-01-01T00:00:00Z",
+    "description": "Install complete",
+    "status": "deployed"
+  },
+  "chart": {
+    "metadata": {
+      "name": "it-tools",
+      "version": "1.1.16",
+      "appVersion": "2024.10.22-7ca5933"
+    }
+  },
+  "version": 1,
+  "namespace": "tools",
+  "chartReference": {
+    "chartPath": "it-tools",
+    "repoURL": "https://v-antonichuk.github.io/homelab-apps"
+  },
+  "values": {
+    "userSuppliedValues": "global:\n    domain: avpit.net\n    pgid: 1000\n    puid: 1000\n    storageClass: fast\n    timezone: America/New_York\ningress:\n    className: traefik\n    enabled: true\n",
+    "computedValues": "common:\n    global: {}\nenv:\n    UMASK: \"002\"\n    UMASK_SET: \"002\"\nglobal:\n    domain: avpit.net\n    pgid: 1000\n    puid: 1000\n    storageClass: fast\n    timezone: America/New_York\nimage:\n    repository: ghcr.io/corentinth/it-tools\n    tag: 2024.10.22-7ca5933@sha256:8b8128748339583ca951af03dfe02a9a4d7363f61a216226fc28030731a5a61f\ningress:\n    className: traefik\n    enabled: true\nsecurityContext:\n    capabilities:\n        add:\n            - CHOWN\n            - DAC_OVERRIDE\n            - FOWNER\n            - NET_BIND_SERVICE\n            - SETGID\n            - SETUID\n        drop:\n            - ALL\nservice:\n    ports:\n        http:\n            port: 80\n"
+  }
+}

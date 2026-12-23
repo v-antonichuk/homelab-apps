@@ -1,0 +1,128 @@
+[
+  {
+    "Id": "a87aa93a-910a-4a87-87f9-4d15e569ead8",
+    "Name": "cert-manager",
+    "IsSystem": false,
+    "IsDefault": false,
+    "Status": {
+      "phase": "Active"
+    }
+  },
+  {
+    "Id": "fcb985e1-beb1-4aaa-96c7-f0bc6f88ae6e",
+    "Name": "default",
+    "IsSystem": false,
+    "IsDefault": true,
+    "Status": {
+      "phase": "Active"
+    }
+  },
+  {
+    "Id": "b6559e48-a116-47e0-a639-9ee80b358c78",
+    "Name": "external-dns",
+    "IsSystem": false,
+    "IsDefault": false,
+    "Status": {
+      "phase": "Active"
+    }
+  },
+  {
+    "Id": "5197b97b-1fb2-4c60-9127-931b5227b749",
+    "Name": "kube-node-lease",
+    "IsSystem": true,
+    "IsDefault": false,
+    "Status": {
+      "phase": "Active"
+    }
+  },
+  {
+    "Id": "31c4397a-7901-4650-b5cc-8337e755d472",
+    "Name": "kube-public",
+    "IsSystem": true,
+    "IsDefault": false,
+    "Status": {
+      "phase": "Active"
+    }
+  },
+  {
+    "Id": "3c9cd5d1-f805-446d-8826-cb4778fc61fb",
+    "Name": "kube-system",
+    "IsSystem": true,
+    "IsDefault": false,
+    "Status": {
+      "phase": "Active"
+    }
+  },
+  {
+    "Id": "aedb53b0-a11f-4336-b919-0d9ab17023d2",
+    "Name": "local-path-storage",
+    "IsSystem": false,
+    "IsDefault": false,
+    "Status": {
+      "phase": "Active"
+    }
+  },
+  {
+    "Id": "3888e3c7-8b70-4f20-a882-367a4d60e869",
+    "Name": "media",
+    "IsSystem": false,
+    "IsDefault": false,
+    "Status": {
+      "phase": "Active"
+    }
+  },
+  {
+    "Id": "366f797b-0c8a-45e0-b2b0-10ba7b463fc9",
+    "Name": "metallb-system",
+    "IsSystem": false,
+    "IsDefault": false,
+    "Status": {
+      "phase": "Active"
+    }
+  },
+  {
+    "Id": "6988b15e-8216-44d1-872a-35fb9c8b59ff",
+    "Name": "monitoring",
+    "IsSystem": false,
+    "IsDefault": false,
+    "Status": {
+      "phase": "Active"
+    }
+  },
+  {
+    "Id": "673e83bb-d970-4526-9889-386519ce627f",
+    "Name": "omni",
+    "IsSystem": false,
+    "IsDefault": false,
+    "Status": {
+      "phase": "Active"
+    }
+  },
+  {
+    "Id": "14daa30e-2087-402f-9efd-b9f674c3f145",
+    "Name": "portainer",
+    "IsSystem": true,
+    "IsDefault": false,
+    "Status": {
+      "phase": "Active"
+    }
+  },
+  {
+    "Id": "618feffe-7382-4408-9542-06cb9d1127e8",
+    "Name": "tools",
+    "IsSystem": false,
+    "IsDefault": false,
+    "Status": {
+      "phase": "Active"
+    }
+  },
+  {
+    "Id": "6f35de33-8d6c-40e2-b222-315500992f6f",
+    "Name": "traefik",
+    "IsSystem": false,
+    "IsDefault": false,
+    "Status": {
+      "phase": "Active"
+    }
+  }
+]

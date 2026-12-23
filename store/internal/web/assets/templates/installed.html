@@ -1,0 +1,24 @@
+{{define "title"}}Installed{{end}}
+{{define "content"}}
+<h1>Installed apps</h1>
+{{with .Done}}<p class="notice" role="status">Sent {{.}} to Portainer. It can take a minute until it runs.</p>{{end}}
+<section class="card">
+<table>
+  <thead><tr><th scope="col">Name</th><th scope="col">Namespace</th><th scope="col">Chart</th><th scope="col">Status</th><th scope="col">Updated</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>
+  <tbody>
+  {{range .Rows}}
+  <tr>
+    <th scope="row">{{.Name}}</th><td>{{.Namespace}}</td>
+    <td>{{.Chart}}{{if .Update}} <span class="badge">{{.App.Version}} available</span>{{end}}</td>
+    <td>{{if eq .Status "deployed"}}<span class="ok">{{.Status}}</span>{{else}}<span class="warn">{{.Status}}</span>{{end}}</td>
+    <td class="small">{{.Updated}}</td>
+    <td class="actions">{{if .App}}<a href="/configure?namespace={{.Namespace}}&amp;name={{.Name}}">Configure</a><a class="danger" href="/uninstall?namespace={{.Namespace}}&amp;name={{.Name}}">Uninstall</a>{{else}}<span class="muted small">managed in Portainer</span>{{end}}</td>
+  </tr>
+  {{else}}
+  <tr><td colspan="6" class="muted">Nothing installed yet.</td></tr>
+  {{end}}
+  </tbody>
+</table>
+</section>
+<p class="muted small">Every Helm release Portainer manages is listed; Configure and Uninstall work for apps from this store's catalog.</p>
+{{end}}

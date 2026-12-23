@@ -97,3 +97,11 @@ and restart the deployment. `hostAliases` names must be lowercase (Portainer upg
 **Cause**: secret `traefik/traefik-default-tls` is missing or stale; usually the Cloudflare token was revoked or expired.
 **Fix**: `kubectl -n traefik describe certificate wildcard-avpit-net` and `kubectl -n traefik get challenges`; replace
 `cert-manager/cloudflare-api-token` (key `api-token`) with a new token (Zone DNS Write + Zone Read on avpit.net).
+
+## Problem: apps run but Portainer and `helm list` no longer show them
+**Symptom**: Deployments, PVCs and Ingresses exist; Portainer → Helm lists nothing for the namespace;
+no `sh.helm.release.v1.*` Secrets there.
+**Cause**: the Helm release Secrets were deleted (e.g. a cleanup of "unused" Secrets: no pod mounts them).
+**Fix**: reinstall each release in Portainer with the same name, chart version and values; Helm adopts the
+objects through their `meta.helm.sh/release-*` annotations, nothing restarts. Check first that only those
+annotations differ: `helm template <app> homelab-apps/<app> --version <ver> -n <ns> -f clusters/<cluster>/global.yaml | kubectl -n <ns> diff --server-side --field-manager=portainer --force-conflicts -f -`.

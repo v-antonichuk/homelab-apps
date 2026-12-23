@@ -64,6 +64,23 @@ jobs:
             fi
             push "$pkg"
           done
+      - name: Build and push the App Store image
+        env:
+          OWNER: ${{ github.repository_owner }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#v}"
+          image="ghcr.io/${OWNER,,}/homelab-store:${version}"
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          # Same rule as charts: a published image tag is never overwritten.
+          if docker manifest inspect "$image" >/dev/null 2>&1; then
+            echo "skip $image (already in GHCR)"; exit 0
+          fi
+          docker build store --build-arg "VERSION=${version}" -t "$image" \
+            --label "org.opencontainers.image.source=https://github.com/${REPO}" \
+            --label "org.opencontainers.image.version=${version}"
+          docker push "$image"
       - name: Publish Helm repo index to gh-pages
         env:
           OWNER: ${{ github.repository_owner }}
@@ -86,16 +103,20 @@ jobs:
           for pkg in dist/*.tgz; do
             [ -e "pages/$(basename "$pkg")" ] || cp "$pkg" new/
           done
-          if [ -z "$(ls -A new)" ]; then
-            echo "no new chart versions; gh-pages unchanged"
-            exit 0
+          if [ -n "$(ls -A new)" ]; then
+            merge=()
+            [ -f pages/index.yaml ] && merge=(--merge pages/index.yaml)
+            helm repo index new --url "$url" "${merge[@]}"
+            mv new/* pages/
           fi
-          merge=()
-          [ -f pages/index.yaml ] && merge=(--merge pages/index.yaml)
-          helm repo index new --url "$url" "${merge[@]}"
-          mv new/* pages/
+          # App Store install-form questions follow the tagged commit (not versioned like charts).
+          cp catalog/questions.json pages/questions.json
           touch pages/.nojekyll
           git -C pages add -A
+          if git -C pages diff --cached --quiet; then
+            echo "no new chart versions or questions; gh-pages unchanged"
+            exit 0
+          fi
           git -C pages commit --quiet -m "chore: publish charts for ${GITHUB_REF_NAME}"
           git -C pages push origin HEAD:gh-pages
           echo "Helm repo: $url"

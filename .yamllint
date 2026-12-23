@@ -9,3 +9,4 @@ ignore: |
   catalog/generated/*/templates/
   charts/*/*/charts/
   tools/truenas/testdata/
+  store/internal/*/testdata/

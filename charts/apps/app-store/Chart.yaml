@@ -1,0 +1,18 @@
+apiVersion: v2
+name: app-store
+description: "App Store for this catalog: browse apps and install or configure them through Portainer with forms."
+type: application
+version: 0.1.0
+appVersion: "0.7.0"
+home: https://github.com/v-antonichuk/homelab-apps/tree/main/store
+sources:
+  - https://github.com/v-antonichuk/homelab-apps/tree/main/store
+keywords: [catalog, portainer, helm]
+dependencies:
+  - name: common
+    version: 0.2.0
+    repository: file://../../library/common
+annotations:
+  homelab-apps/display-name: App Store
+  homelab-apps/category: Management
+  homelab-apps/tier: curated

@@ -1,0 +1,163 @@
+apiVersion: v1
+entries:
+  actual-budget:
+  - annotations:
+      homelab-apps/category: Financial
+      homelab-apps/display-name: Actual Budget
+      homelab-apps/source: truenas/community
+      homelab-apps/tier: generated
+    apiVersion: v2
+    appVersion: 26.12.0
+    created: '2026-12-22T19:29:55.481055615Z'
+    dependencies:
+    - name: common
+      repository: file://../../../charts/library/common
+      version: 0.2.0
+    description: Actual Budget is a super fast and privacy-focused app for managing
+      your finances.
+    digest: 045a940ea2a856c2d9459155ee153eccd5aa7c18c4c239b679e5e1f714e75ee4
+    home: https://actualbudget.org
+    icon: https://media.sys.truenas.net/apps/actual-budget/icons/icon.png
+    keywords:
+    - financial
+    name: actual-budget
+    sources:
+    - https://github.com/truenas/apps/tree/master/ix-dev/community/actual-budget
+    type: application
+    urls:
+    - https://v-antonichuk.github.io/homelab-apps/actual-budget-1.4.29.tgz
+    version: 1.4.29
+  agent-hub:
+  - annotations:
+      homelab-apps/category: Monitoring
+      homelab-apps/display-name: Agent Hub
+      homelab-apps/source: truenas/community
+      homelab-apps/tier: generated
+    apiVersion: v2
+    appVersion: 0.8.0
+    created: '2026-12-22T19:29:55.482081586Z'
+    dependencies:
+    - name: common
+      repository: file://../../../charts/library/common
+      version: 0.2.0
+    description: Watch the AI coding agents (Claude Code, Codex, Gemini CLI and more)
+      running on your PCs live, from one dashboard on your NAS.
+    digest: 1846e5caa444e3b7cbb78610c1080893191e140e71be5c2275e26c6cd99786c4
+    home: https://github.com/UurDemir/agent-hub-ui
+    icon: https://media.sys.truenas.net/apps/agent-hub/icons/icon.svg
+    keywords:
+    - monitoring
+    name: agent-hub
+    sources:
+    - https://github.com/truenas/apps/tree/master/ix-dev/community/agent-hub
+    type: application
+    urls:
+    - https://v-antonichuk.github.io/homelab-apps/agent-hub-1.1.0.tgz
+    version: 1.1.0
+  anki-sync-server:
+  - annotations:
+      homelab-apps/category: Productivity
+      homelab-apps/display-name: Anki Sync Server
+      homelab-apps/source: truenas/community
+      homelab-apps/tier: generated
+    apiVersion: v2
+    appVersion: 26.09.5
+    created: '2026-12-22T19:29:55.483233718Z'
+    dependencies:
+    - name: common
+      repository: file://../../../charts/library/common
+      version: 0.2.0
+    description: Self-hosted Anki sync server with multi-user support, automated backups,
+      and monitoring. Built from official Anki source.
+    digest: e329ae5fc7e7967ec6aba0913f9a5ff343f492c8c8bd4f3f90676e7cc9744d4c
+    home: https://github.com/chrislongros/anki-sync-server-enhanced
+    icon: https://media.sys.truenas.net/apps/anki-sync-server/icons/icon.svg
+    keywords:
+    - productivity
+    name: anki-sync-server
+    sources:
+    - https://github.com/truenas/apps/tree/master/ix-dev/community/anki-sync-server
+    type: application
+    urls:
+    - https://v-antonichuk.github.io/homelab-apps/anki-sync-server-1.2.22.tgz
+    version: 1.2.22
+  bazarr:
+  - annotations:
+      homelab-apps/category: Media Management
+      homelab-apps/display-name: Bazarr
+      homelab-apps/tier: curated
+    apiVersion: v2
+    appVersion: 1.6.3
+    created: '2026-12-22T14:33:29.225100317Z'
+    dependencies:
+    - name: common
+      repository: file://../../library/common
+      version: 0.1.0
+    description: Subtitle manager for Sonarr and Radarr libraries.
+    digest: 20e2dc0ed6a53329fafbea7a2a513f68e7f08b815ff737b99e37037f6ce98849
+    home: https://www.bazarr.media
+    icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/bazarr.svg
+    keywords:
+    - arr
+    - subtitles
+    name: bazarr
+    sources:
+    - https://github.com/morpheus65535/bazarr
+    type: application
+    urls:
+    - https://v-antonichuk.github.io/homelab-apps/bazarr-0.2.0.tgz
+    version: 0.2.0
+  it-tools:
+  - annotations:
+      homelab-apps/category: Productivity
+      homelab-apps/display-name: IT Tools
+      homelab-apps/source: truenas/community
+      homelab-apps/tier: generated
+    apiVersion: v2
+    appVersion: 2024.10.22-7ca5933
+    created: '2026-12-22T19:29:55.515193595Z'
+    dependencies:
+    - name: common
+      repository: file://../../../charts/library/common
+      version: 0.2.0
+    description: Collection of handy online tools for developers, with great UX.
+    digest: 00d07102ec2c35a1b6cdb3c0faeb488c558743bdc0c0c77f015040de2591e187
+    home: https://it-tools.tech
+    icon: https://media.sys.truenas.net/apps/it-tools/icons/icon.svg
+    keywords:
+    - productivity
+    name: it-tools
+    sources:
+    - https://github.com/truenas/apps/tree/master/ix-dev/community/it-tools
+    type: application
+    urls:
+    - https://v-antonichuk.github.io/homelab-apps/it-tools-1.1.16.tgz
+    version: 1.1.16
+  radarr:
+  - annotations:
+      homelab-apps/category: Media Management
+      homelab-apps/display-name: Radarr
+      homelab-apps/tier: curated
+    apiVersion: v2
+    appVersion: 7.0.3.10918
+    created: '2026-12-22T14:33:29.227970797Z'
+    dependencies:
+    - name: common
+      repository: file://../../library/common
+      version: 0.1.0
+    description: 'Movie collection manager: finds, downloads and organises movies
+      via Usenet and torrents.'
+    digest: 369be9011ab71300691f88c2cb71eff2c9c9777cd9d2581bec96d4a940760e86
+    home: https://radarr.video
+    icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/radarr.svg
+    keywords:
+    - arr
+    - movies
+    name: radarr
+    sources:
+    - https://github.com/Radarr/Radarr
+    type: application
+    urls:
+    - https://v-antonichuk.github.io/homelab-apps/radarr-0.1.0.tgz
+    version: 0.1.0
+generated: '2026-12-22T19:29:55.480250537Z'

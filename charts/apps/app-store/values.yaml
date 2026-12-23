@@ -1,0 +1,32 @@
+---
+# App Store: installs apps through Portainer with the signed-in user's Portainer account (ADR 0004).
+# All keys and defaults: charts/library/common/templates/_defaults.tpl
+# Cluster settings go in clusters/<cluster>/app-store.yaml: STORE_PORTAINER_URL, STORE_PORTAINER_SERVER_NAME,
+# STORE_PORTAINER_CA_PEM (Portainer's CA certificate, public), STORE_BASE_VALUES, STORE_NAMESPACES,
+# STORE_TRUSTED_PROXIES (pod network Traefik connects from). See store/README.md.
+image:
+  repository: ghcr.io/v-antonichuk/homelab-store
+  tag: 0.7.0
+env:
+  STORE_REPO_URL: https://v-antonichuk.github.io/homelab-apps
+  STORE_PORTAINER_URL: https://portainer.portainer.svc:9443
+  STORE_PORTAINER_ENDPOINT: "1"
+service:
+  ports:
+    http: {port: 8080}
+ingress:
+  enabled: true
+probes:
+  type: http
+  path: /healthz
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 65532
+  runAsGroup: 65532
+securityContext:
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop: [ALL]
+resources:
+  requests: {cpu: 10m, memory: 32Mi}
+  limits: {memory: 128Mi}

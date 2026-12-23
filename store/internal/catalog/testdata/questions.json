@@ -1,0 +1,41 @@
+{
+  "source": "truenas/apps 2ce6529",
+  "apps": {
+    "agent-hub": [
+      {
+        "env": "AGENT_HUB_VIEWER_PASSWORD",
+        "label": "Viewer Password",
+        "type": "string",
+        "group": "Agent Hub Configuration",
+        "description": "Password for the dashboard (any user name). The dashboard shows the activity of every\nreporting machine, so it can't be turned off.\nIt is sent in clear text unless a TLS reverse proxy or VPN carries it.",
+        "required": true,
+        "private": true,
+        "minLength": 8
+      }
+    ],
+    "aistor": [
+      {
+        "env": "MINIO_ROOT_USER",
+        "label": "AIStor™ Root User",
+        "type": "string",
+        "group": "AIStor™ Configuration",
+        "description": "Root user with access to all actions and resources on the deployment.\nIt doubles as the \"access key\" for the AIStor™ deployment.",
+        "required": true,
+        "private": true,
+        "minLength": 5,
+        "maxLength": 20
+      },
+      {
+        "env": "MINIO_ROOT_PASSWORD",
+        "label": "AIStor™ Root Password",
+        "type": "string",
+        "group": "AIStor™ Configuration",
+        "description": "Root password for the AIStor™ root user.\nIt doubles as the \"secret key\" for the AIStor™ deployment.",
+        "required": true,
+        "private": true,
+        "minLength": 8,
+        "maxLength": 40
+      }
+    ]
+  }
+}

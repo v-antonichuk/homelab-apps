@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate catalog/generated/<app> charts and docs/catalog/truenas.md from a truenas/apps checkout.
+"""Generate catalog/generated/<app> charts, catalog/questions.json and docs/catalog/truenas.md from truenas/apps.
 
     tools/truenas/fetch.sh /tmp/truenas-apps          # sparse clone of truenas/apps
     python3 -P tools/truenas/generate.py /tmp/truenas-apps
@@ -26,6 +26,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUT = ROOT / "catalog" / "generated"
 CURATED = ROOT / "charts" / "apps"
 DOC = ROOT / "docs" / "catalog" / "truenas.md"
+QUESTIONS = ROOT / "catalog" / "questions.json"  # App Store form fields, published next to index.yaml
 TRAINS = ("stable", "community")
 SAFE_NAME = re.compile(r"^[a-z0-9]([a-z0-9-]{0,51}[a-z0-9])?$")
 SOURCE_MARK = "homelab-apps/source: truenas/"
@@ -92,6 +93,14 @@ def write_charts(rows: list[dict], commit: str) -> int:
     return removed
 
 
+def write_questions(rows: list[dict], commit: str) -> int:
+    apps = {r["meta"].name: r["spec"].questions for r in rows
+            if r["status"] == "generated" and r["spec"].questions}
+    doc = {"source": f"truenas/apps {commit}", "apps": dict(sorted(apps.items()))}
+    QUESTIONS.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
+    return sum(len(v) for v in apps.values())
+
+
 HEADINGS = {"Ai": "AI"}
 
 
@@ -145,8 +154,10 @@ def main() -> int:
     rows = load(args.source)
     removed = write_charts(rows, commit)
     write_doc(rows, commit)
+    fields = write_questions(rows, commit)
     count = {s: sum(r["status"] == s for r in rows) for s in ("generated", "curated", "blocked")}
-    print(f"truenas/apps {commit}: {len(rows)} apps, {count}, removed {removed} stale chart(s)")
+    print(f"truenas/apps {commit}: {len(rows)} apps, {count}, removed {removed} stale chart(s), "
+          f"{fields} form question(s)")
     return 0
 
 

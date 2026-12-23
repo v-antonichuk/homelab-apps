@@ -1,0 +1,18 @@
+{{define "title"}}Uninstall {{.D.Name}}{{end}}
+{{define "content"}}
+<h1>Uninstall {{.D.Name}}</h1>
+{{with .Error}}<p class="alert" role="alert">{{.}}</p>{{end}}
+<section class="card form">
+  <p>This removes {{.App.Title}} (<strong>{{.D.Name}}</strong> in namespace <strong>{{.D.Namespace}}</strong>).
+    Its volumes are kept, so installing it again with the same name and namespace finds its data;
+    delete the volumes in Portainer once you no longer need them.</p>
+  <form method="post" action="/uninstall">
+    <input type="hidden" name="csrf" value="{{.Session.CSRF}}">
+    <input type="hidden" name="release" value="{{.D.Name}}">
+    <input type="hidden" name="namespace" value="{{.D.Namespace}}">
+    <label for="confirm">Type <strong>{{.D.Name}}</strong> to confirm</label>
+    <input id="confirm" name="confirm" required autocomplete="off">
+    <div class="buttons"><button type="submit" class="danger">Uninstall</button><a href="/installed">Cancel</a></div>
+  </form>
+</section>
+{{end}}
