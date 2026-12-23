@@ -220,6 +220,32 @@ entries:
       homelab-apps/display-name: App Store
       homelab-apps/tier: curated
     apiVersion: v2
+    appVersion: 0.7.4
+    created: "2026-12-23T12:23:07.874933011Z"
+    dependencies:
+    - name: common
+      repository: file://../../library/common
+      version: 0.2.0
+    description: 'App Store for this catalog: browse apps and install or configure
+      them through Portainer with forms.'
+    digest: 984ff710fee6d239e2202af3e749db55d2b581734e4045de25056ae7ae761f5a
+    home: https://github.com/v-antonichuk/homelab-apps/tree/main/store
+    keywords:
+    - catalog
+    - portainer
+    - helm
+    name: app-store
+    sources:
+    - https://github.com/v-antonichuk/homelab-apps/tree/main/store
+    type: application
+    urls:
+    - https://v-antonichuk.github.io/homelab-apps/app-store-0.1.4.tgz
+    version: 0.1.4
+  - annotations:
+      homelab-apps/category: Management
+      homelab-apps/display-name: App Store
+      homelab-apps/tier: curated
+    apiVersion: v2
     appVersion: 0.7.3
     created: "2026-12-23T12:13:42.092807512Z"
     dependencies:
@@ -8758,4 +8784,4 @@ entries:
     urls:
     - https://v-antonichuk.github.io/homelab-apps/zurg-1.0.1.tgz
     version: 1.0.1
-generated: "2026-12-23T12:13:42.092279392Z"
+generated: "2026-12-23T12:23:07.874220512Z"
