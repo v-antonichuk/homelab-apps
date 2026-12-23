@@ -1,5 +1,11 @@
 # Changelog
 
+## [v0.7.6] - 23 Dec 2026
+
+### Changed
+- TROUBLESHOOTING: lost Helm release records were a bulk Portainer removal of "unused" Secrets and ConfigMaps;
+  how to find such deletions in the audit log and restore the releases.
+
 ## [v0.7.5] - 23 Dec 2026
 
 ### Security

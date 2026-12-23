@@ -101,7 +101,14 @@ and restart the deployment. `hostAliases` names must be lowercase (Portainer upg
 ## Problem: apps run but Portainer and `helm list` no longer show them
 **Symptom**: Deployments, PVCs and Ingresses exist; Portainer → Helm lists nothing for the namespace;
 no `sh.helm.release.v1.*` Secrets there.
-**Cause**: the Helm release Secrets were deleted (e.g. a cleanup of "unused" Secrets: no pod mounts them).
-**Fix**: reinstall each release in Portainer with the same name, chart version and values; Helm adopts the
-objects through their `meta.helm.sh/release-*` annotations, nothing restarts. Check first that only those
-annotations differ: `helm template <app> homelab-apps/<app> --version <ver> -n <ns> -f clusters/<cluster>/global.yaml | kubectl -n <ns> diff --server-side --field-manager=portainer --force-conflicts -f -`.
+**Cause**: the Helm release Secrets were deleted. On 22 Dec 2026 20:11–20:13 UTC a bulk *Remove* in Portainer's
+ConfigMaps & Secrets view (user `admin`) deleted 42 Secrets and 45 ConfigMaps in every namespace: Portainer marks
+them "unused" because no pod mounts them. Lost with them: Traefik's `traefik-default-tls`, the Grafana dashboard
+ConfigMaps and Alertmanager config of kube-prometheus-stack. Find who deleted what in the API server audit log:
+`talosctl -n <node> read /var/log/audit/kube/kube-apiserver.log | grep '"verb":"delete"' | grep '"resource":"secrets"'`
+(older files beside it; about a day is kept), and Portainer's activity log (`GET /api/useractivity/logs`).
+**Fix**: reinstall each release with the same name, chart version and values; Helm adopts the objects through
+their `meta.helm.sh/release-*` annotations and recreates deleted ones; nothing restarts. Check first that only
+those annotations differ: `helm template <app> homelab-apps/<app> --version <ver> -n <ns> -f clusters/<cluster>/global.yaml | kubectl -n <ns> diff --server-side --field-manager=portainer --force-conflicts -f -`
+(add `--no-hooks`; hooks run on install anyway). "conflict with <manager>" on a field the diff doesn't change:
+retry with `--force-conflicts`. Never bulk-remove "unused" Secrets or ConfigMaps in Portainer.
