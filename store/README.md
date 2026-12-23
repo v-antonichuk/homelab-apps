@@ -49,7 +49,8 @@ The homelab values are in `clusters/homelab/app-store.yaml`.
 
 - Sessions live in memory (8 h, lost on restart); the Portainer token never reaches the browser.
   The cookie is `Secure`, `HttpOnly`, `SameSite=Strict`; every form carries a CSRF token.
-- 5 failed sign-ins from one address lock it out for 15 minutes.
+- 5 failed sign-ins lock out the address and, separately, the username for 15 minutes; attempts are
+  counted before Portainer is asked, so parallel guesses can't exceed the limit.
 - No JavaScript; the CSP allows only the app's own stylesheet and images.
 - Portainer is reached over TLS 1.3 and its certificate is verified.
 - Icons are fetched server-side only from `STORE_ICON_HOSTS`, images only, at most 512 KiB.

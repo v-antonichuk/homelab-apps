@@ -6,7 +6,8 @@ ingress:
 env:
   STORE_PORTAINER_SERVER_NAME: portainer.avpit.net
   STORE_NAMESPACES: media,tools
-  # Pod network: Traefik reaches the store from here, so X-Forwarded-For is trusted only from it.
+  # Pod network: Traefik reaches the store from here, so X-Forwarded-For is trusted only from it. Any pod
+  # can forge it (flannel enforces no NetworkPolicy); the per-username lockout doesn't depend on it.
   STORE_TRUSTED_PROXIES: 10.244.0.0/16
   # Public CA certificate that signed Portainer's certificate ("avpit homelab Omni CA").
   STORE_PORTAINER_CA_PEM: |

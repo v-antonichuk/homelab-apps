@@ -70,7 +70,9 @@ func (s *Sessions) delete(id string) {
 	delete(s.byID, id)
 }
 
-// Limiter locks a client out after repeated failed sign-ins.
+// Limiter locks a key (client address, username) out after repeated failed sign-ins.
+// An attempt is counted when it starts, under the lock, so parallel guesses can't exceed the limit;
+// it is refunded only when Portainer did not reject the password.
 type Limiter struct {
 	mu       sync.Mutex
 	max      int
@@ -81,38 +83,87 @@ type Limiter struct {
 
 type failure struct {
 	count int
-	until time.Time
+	until time.Time // locked until; zero while count < max
+	last  time.Time
 }
+
+// maxTracked bounds memory when an attacker cycles through usernames or forged addresses; when it is
+// full of live records, sign-ins are refused until records expire (fail closed).
+const maxTracked = 65536
 
 func newLimiter(maxFailures int, lockout time.Duration) *Limiter {
 	return &Limiter{max: maxFailures, lockout: lockout, now: time.Now, failures: map[string]*failure{}}
 }
 
-func (l *Limiter) allowed(client string) bool {
+// reserve counts an attempt for every key, or for none if any key is locked out.
+func (l *Limiter) reserve(keys ...string) bool {
 	l.mu.Lock()
 	defer l.mu.Unlock()
-	f, ok := l.failures[client]
-	return !ok || f.count < l.max || l.now().After(f.until)
+	now := l.now()
+	for _, k := range keys {
+		if f := l.current(k, now); f != nil && f.count >= l.max {
+			return false
+		}
+	}
+	if len(l.failures) >= maxTracked {
+		l.prune(now)
+		if len(l.failures) >= maxTracked {
+			return false
+		}
+	}
+	for _, k := range keys {
+		f := l.current(k, now)
+		if f == nil {
+			f = &failure{}
+			l.failures[k] = f
+		}
+		f.count++
+		f.last = now
+		if f.count >= l.max {
+			f.until = now.Add(l.lockout)
+		}
+	}
+	return true
 }
 
-func (l *Limiter) fail(client string) {
+// refund takes back an attempt reserve counted that was not a wrong password.
+func (l *Limiter) refund(keys ...string) {
 	l.mu.Lock()
 	defer l.mu.Unlock()
-	f, ok := l.failures[client]
-	if !ok || (f.count >= l.max && l.now().After(f.until)) {
-		f = &failure{}
-		l.failures[client] = f
-	}
-	f.count++
-	if f.count >= l.max {
-		f.until = l.now().Add(l.lockout)
+	for _, k := range keys {
+		if f, ok := l.failures[k]; ok {
+			if f.count--; f.count <= 0 {
+				delete(l.failures, k)
+			} else if f.count < l.max {
+				f.until = time.Time{}
+			}
+		}
 	}
 }
 
-func (l *Limiter) succeed(client string) {
-	l.mu.Lock()
-	defer l.mu.Unlock()
-	delete(l.failures, client)
+// current is the key's live record; records whose lockout or idle window passed are dropped.
+func (l *Limiter) current(k string, now time.Time) *failure {
+	f, ok := l.failures[k]
+	if ok && l.stale(f, now) {
+		delete(l.failures, k)
+		return nil
+	}
+	return f
+}
+
+func (l *Limiter) stale(f *failure, now time.Time) bool {
+	if !f.until.IsZero() {
+		return now.After(f.until)
+	}
+	return now.Sub(f.last) > l.lockout
+}
+
+func (l *Limiter) prune(now time.Time) {
+	for k, f := range l.failures {
+		if l.stale(f, now) {
+			delete(l.failures, k)
+		}
+	}
 }
 
 // clientIP is the peer address, or, when the peer is a trusted proxy (Traefik), the right-most

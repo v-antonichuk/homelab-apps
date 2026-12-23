@@ -1,5 +1,15 @@
 # Changelog
 
+## [v0.7.1] - 22 Dec 2026
+
+### Security
+- App Store sign-in: attempts are reserved before Portainer is asked (parallel guesses could pass the limit),
+  and failures are also limited per username, so a forged `X-Forwarded-For` can't reset the lockout.
+
+### Fixed
+- Store test chart packages were excluded by `*.tgz` in `.gitignore`; CI tests failed.
+- Release retries the App Store image push when a new GHCR package refuses the first tag.
+
 ## [v0.7.0] - 22 Dec 2026
 
 ### Added

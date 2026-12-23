@@ -80,7 +80,13 @@ jobs:
           docker build store --build-arg "VERSION=${version}" -t "$image" \
             --label "org.opencontainers.image.source=https://github.com/${REPO}" \
             --label "org.opencontainers.image.version=${version}"
-          docker push "$image"
+          # A new GHCR package can refuse the first tag push ("denied") moments after accepting its blobs.
+          for attempt in 1 2 3; do
+            docker push "$image" && exit 0
+            echo "push of $image failed, retry $attempt in $((attempt * 10))s" >&2
+            sleep $((attempt * 10))
+          done
+          exit 1
       - name: Publish Helm repo index to gh-pages
         env:
           OWNER: ${{ github.repository_owner }}

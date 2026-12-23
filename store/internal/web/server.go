@@ -121,29 +121,30 @@ func (s *Server) loginPage(w http.ResponseWriter, r *http.Request) {
 
 func (s *Server) login(w http.ResponseWriter, r *http.Request) {
 	client := clientIP(r, s.Cfg.TrustedProxies)
-	if !s.limiter.allowed(client) {
-		s.Log.Warn("sign-in refused: locked out", "client", client)
-		s.render(w, r, "login", http.StatusTooManyRequests, map[string]any{"Error": "Too many failed attempts. Try again in 15 minutes."})
-		return
-	}
 	user, pass := r.PostFormValue("username"), r.PostFormValue("password")
 	if user == "" || len(user) > 128 || pass == "" || len(pass) > 256 {
 		s.render(w, r, "login", http.StatusUnauthorized, map[string]any{"Error": "Wrong username or password."})
 		return
 	}
+	// The username key holds even when the address is forged; Portainer usernames are case-insensitive.
+	keys := []string{"ip:" + client, "user:" + strings.ToLower(user)}
+	if !s.limiter.reserve(keys...) {
+		s.Log.Warn("sign-in refused: locked out", "client", client, "user", user)
+		s.render(w, r, "login", http.StatusTooManyRequests, map[string]any{"Error": "Too many failed attempts. Try again in 15 minutes."})
+		return
+	}
 	jwt, err := s.Portainer.Login(r.Context(), user, pass)
 	if errors.Is(err, portainer.ErrUnauthorized) {
-		s.limiter.fail(client)
-		s.Log.Warn("sign-in failed", "client", client)
+		s.Log.Warn("sign-in failed", "client", client, "user", user)
 		s.render(w, r, "login", http.StatusUnauthorized, map[string]any{"Error": "Wrong username or password."})
 		return
 	}
+	s.limiter.refund(keys...)
 	if err != nil {
 		s.Log.Error("sign-in: portainer unreachable", "err", err)
 		s.render(w, r, "login", http.StatusBadGateway, map[string]any{"Error": "Portainer cannot be reached; see the store log."})
 		return
 	}
-	s.limiter.succeed(client)
 	id := s.sessions.create(user, jwt)
 	http.SetCookie(w, &http.Cookie{Name: cookieName, Value: id, Path: "/", HttpOnly: true, Secure: true,
 		SameSite: http.SameSiteStrictMode, MaxAge: int(sessionTTL.Seconds())})

@@ -3,3 +3,4 @@ catalog/*/*/charts/
 *.tgz
 .DS_Store
 __pycache__/
+!store/internal/*/testdata/*.tgz
