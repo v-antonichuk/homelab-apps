@@ -92,6 +92,14 @@ and restart the deployment. `hostAliases` names must be lowercase (Portainer upg
 **Cause**: external-dns with `registry: noop` (the webhook README example) and `policy: sync` treats every record as its own.
 **Fix**: keep `registry: txt` as in `infra/external-dns/values.yaml`; it only deletes records with a `homelab` TXT owner record.
 
+## Problem: a LoadBalancer Service gets no OPNsense record
+**Symptom**: the Service is annotated with a hostname, but `dig <name> @192.168.0.1` is empty and the logs say
+"All records are already up to date".
+**Cause**: external-dns v0.24 reads only the `external-dns.kubernetes.io/` prefix (`EnableLegacyAnnotationPrefix:false`
+in its startup config); `external-dns.alpha.kubernetes.io/hostname` from older docs is ignored.
+**Fix**: annotate `external-dns.kubernetes.io/hostname: <name>.avpit.net`; `service` must be in `sources`. On the Mac,
+a name looked up before the record existed stays unresolvable until `sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder`.
+
 ## Problem: browser shows "TRAEFIK DEFAULT CERT" or the certificate expired
 **Symptom**: `https://<app>.avpit.net` warns about the certificate.
 **Cause**: secret `traefik/traefik-default-tls` is missing or stale; usually the Cloudflare token was revoked or expired.

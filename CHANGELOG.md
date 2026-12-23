@@ -1,5 +1,11 @@
 # Changelog
 
+## [v0.7.9] - 23 Dec 2026
+
+### Changed
+- TROUBLESHOOTING: a Service gets no OPNsense record when annotated with the `external-dns.alpha.` prefix,
+  which external-dns v0.24 ignores.
+
 ## [v0.7.8] - 23 Dec 2026
 
 ### Added
