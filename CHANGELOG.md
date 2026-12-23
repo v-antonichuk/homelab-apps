@@ -1,5 +1,11 @@
 # Changelog
 
+## [v0.7.8] - 23 Dec 2026
+
+### Added
+- external-dns also reads nodes: each node's name under avpit.net gets an OPNsense record for its InternalIP
+  (`talos.avpit.net` -> 192.168.0.114).
+
 ## [v0.7.7] - 23 Dec 2026
 
 ### Added

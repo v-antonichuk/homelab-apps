@@ -1,4 +1,4 @@
-# external-dns -> OPNsense Unbound host overrides for every Ingress, and annotated Service, under avpit.net.
+# external-dns -> OPNsense Unbound host overrides for every Ingress, annotated Service and node under avpit.net.
 # Chart: external-dns/external-dns 1.24.0 (https://kubernetes-sigs.github.io/external-dns/).
 # Secret external-dns-opnsense-secret (api_key, api_secret) is created by hand, never committed.
 fullnameOverride: external-dns-opnsense
@@ -55,7 +55,8 @@ extraVolumes:
 extraArgs:
   - --ignore-ingress-tls-spec
 # service: only Services annotated external-dns.kubernetes.io/hostname (Omni's LoadBalancer).
-sources: ["ingress", "service"]
+# node: each node's name (talos.avpit.net) -> its InternalIP.
+sources: ["ingress", "service", "node"]
 domainFilters: ["avpit.net"]
 # sync deletes records whose Ingress is gone; the txt registry limits that to records it created.
 policy: sync
